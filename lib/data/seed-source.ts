@@ -1,0 +1,86 @@
+import "server-only";
+/**
+ * Read-only catalog built from supabase/seed-data — used when Supabase isn't configured
+ * (local preview / design work). Same shape as the database source.
+ */
+import { createHash } from "node:crypto";
+import { brands, categories, vatRates } from "@/supabase/seed-data/catalog";
+import { products } from "@/supabase/seed-data/products";
+import { reviews } from "@/supabase/seed-data/community";
+import type { Locale } from "@/lib/i18n/routing";
+import type { CatalogSnapshot } from "@/lib/catalog/types";
+
+const uuid = (key: string) => {
+  const h = createHash("md5").update(key).digest("hex");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
+};
+const DAY = 86_400_000;
+// Fixed "now" so prerendered pages are stable across builds within a day.
+const NOW = Math.floor(Date.now() / DAY) * DAY;
+
+export function seedSnapshot(locale: Locale): CatalogSnapshot {
+  const parentOf = Object.fromEntries(categories.map((c) => [c.slug, c.parent ?? null]));
+  const root = (slug: string): string => (parentOf[slug] ? root(parentOf[slug]!) : slug);
+
+  return {
+    locale,
+    brands: brands.map((b) => ({ slug: b.slug, name: b.name })),
+    categories: categories.map((c) => ({
+      id: uuid(`category:${c.slug}`),
+      slug: c.slug,
+      parentSlug: c.parent ?? null,
+      sortOrder: c.sort,
+      name: c.name[locale],
+      description: c.description?.[locale] ?? null,
+      imageUrl: `/images/placeholders/${root(c.slug)}.svg`,
+      specSchema: c.specSchema ?? [],
+    })),
+    settings: {
+      freeShippingThreshold: 10000,
+      flatShippingRate: 590,
+      expressShippingRate: 1290,
+      usdRate: 1.08,
+      homeCountry: "DE",
+      homeVatRate: vatRates.DE,
+    },
+    products: products.map((p) => {
+      const [name, description, features] = p.copy[locale];
+      const approved = reviews.filter((r) => r.product === p.slug && r.approved !== false);
+      const rating = approved.length ? approved.reduce((s, r) => s + r.rating, 0) / approved.length : 0;
+      const brand = brands.find((b) => b.slug === p.brand)!;
+      const variants = p.variants.map(([colorKey, colorHex, size, stock, override], i) => ({
+        id: uuid(`variant:${p.slug}:${colorKey ?? ""}|${size ?? ""}`),
+        sku: `NK-${p.slug.slice(0, 6).toUpperCase()}-${String(i + 1).padStart(2, "0")}`,
+        colorKey,
+        colorHex,
+        size,
+        price: override ?? p.price,
+        stock,
+        lowStockThreshold: 3,
+      }));
+      return {
+        id: uuid(`product:${p.slug}`),
+        slug: p.slug,
+        name,
+        description,
+        features,
+        brand: { slug: brand.slug, name: brand.name },
+        categorySlug: p.category,
+        rootCategorySlug: root(p.category),
+        price: Math.min(...variants.map((v) => v.price)),
+        compareAt: p.compareAt ?? null,
+        images: [{ url: `/images/placeholders/${root(p.category)}.svg`, alt: name }],
+        rating: Math.round(rating * 100) / 100,
+        ratingCount: approved.length,
+        badges: p.badges ?? [],
+        specs: p.specs,
+        model3d: p.model,
+        weightG: p.weightG,
+        featured: !!p.featured,
+        soldCount: approved.length * 7 + (p.badges?.includes("bestseller") ? 50 : 0),
+        createdAt: new Date(NOW - p.daysAgo * DAY).toISOString(),
+        variants,
+      };
+    }),
+  };
+}

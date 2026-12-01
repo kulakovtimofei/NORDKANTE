@@ -18,7 +18,8 @@
     "test:db": "vitest run tests/db",
     "db:seed:generate": "tsx scripts/generate-seed.ts",
     "db:types:local": "supabase gen types typescript --db-url \"$DATABASE_URL\" --schema public > types/database.ts && prettier --write types/database.ts",
-    "db:admin": "tsx --env-file=.env.local scripts/create-admin.ts"
+    "db:admin": "tsx --env-file=.env.local scripts/create-admin.ts",
+    "db:bundle": "tsx scripts/bundle-sql.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

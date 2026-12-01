@@ -7,11 +7,60 @@
       "en": "English",
       "de": "Deutsch",
       "ru": "Русский"
+    },
+    "actions": {
+      "close": "Schließen",
+      "open": "Öffnen",
+      "viewAll": "Alle ansehen",
+      "back": "Zurück",
+      "apply": "Anwenden",
+      "save": "Speichern",
+      "learnMore": "Mehr erfahren"
+    },
+    "currency": {
+      "label": "Währung",
+      "EUR": "Euro (€)",
+      "USD": "US-Dollar ($)",
+      "chargedInEur": "USD-Preise sind Richtwerte. Abgerechnet wird in EUR."
+    },
+    "items": "{count, plural, one {# Artikel} other {# Artikel}}",
+    "reviews": "{count, plural, one {# Bewertung} other {# Bewertungen}}",
+    "ratingLabel": "Bewertet mit {rating} von 5",
+    "skipToContent": "Zum Inhalt springen",
+    "comingSoon": "Bald verfügbar",
+    "colors": {
+      "slate": "Schiefer",
+      "sand": "Sand",
+      "black": "Schwarz",
+      "aqua": "Aqua",
+      "orange": "Orange",
+      "olive": "Oliv",
+      "navy": "Marine",
+      "silver": "Silber",
+      "gold": "Gold",
+      "red": "Rot",
+      "perch": "Barsch",
+      "white": "Weiß",
+      "grey": "Grau"
+    },
+    "badges": {
+      "new": "Neu",
+      "bestseller": "Bestseller",
+      "sale": "Sale",
+      "3d": "3D"
+    },
+    "stock": {
+      "in_stock": "Auf Lager",
+      "low_stock": "Nur noch {count} verfügbar",
+      "low_stock_short": "Fast ausverkauft",
+      "out_of_stock": "Ausverkauft"
     }
   },
   "meta": {
     "title": "NORDKANTE — Outdoor- & Angelausrüstung",
-    "description": "Hochwertiges Angelzubehör, Zelte, Schlafsäcke und Wanderausrüstung. Ausrüstung für die stillen Stunden."
+    "description": "Hochwertiges Angelzubehör, Zelte, Schlafsäcke und Wanderausrüstung. Ausrüstung für die stillen Stunden.",
+    "catalog": "Alle Ausrüstung",
+    "catalogDescription": "Angelruten, Rollen, Köder, Zelte, Schlafsäcke, Rucksäcke und Trail-Ausrüstung — ausgewählt für die stillen Stunden."
   },
   "home": {
     "placeholder": {
@@ -30,11 +79,322 @@
       "back": "Zur Startseite"
     }
   },
-  "nav": {},
-  "catalog": {},
-  "product": {},
+  "nav": {
+    "main": "Hauptnavigation",
+    "home": "Startseite",
+    "catalog": "Alle Produkte",
+    "brands": "Marken",
+    "sale": "Sale",
+    "allIn": "Alles in {category}",
+    "featured": "Empfohlen",
+    "search": "Suche",
+    "wishlist": "Merkliste",
+    "cart": "Warenkorb",
+    "cartCount": "Warenkorb, {count, plural, =0 {leer} one {# Artikel} other {# Artikel}}",
+    "account": "Konto",
+    "login": "Anmelden",
+    "menu": "Menü",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "catalog": {
+    "title": "Die Ausrüstungskammer",
+    "breadcrumb": "Brotkrumen-Navigation",
+    "results": "{count, plural, =0 {Keine Produkte} one {# Produkt} other {# Produkte}}",
+    "showing": "{shown} von {total} angezeigt",
+    "loadMore": "Mehr laden",
+    "filters": "Filter",
+    "filterSort": "Filtern & sortieren",
+    "applyResults": "{count, plural, =0 {Keine Ergebnisse} one {# Ergebnis zeigen} other {# Ergebnisse zeigen}}",
+    "clearAll": "Alle löschen",
+    "removeFilter": "Filter entfernen: {label}",
+    "empty": {
+      "title": "Keine Ausrüstung passt zu diesen Filtern",
+      "body": "Entferne ein, zwei Filter — der Weg wird breiter.",
+      "reset": "Filter zurücksetzen"
+    },
+    "view": {
+      "label": "Ansicht",
+      "grid": "Rasteransicht",
+      "list": "Listenansicht"
+    },
+    "columns": "{count} pro Reihe",
+    "sort": {
+      "label": "Sortieren nach",
+      "featured": "Empfohlen",
+      "newest": "Neueste",
+      "price_asc": "Preis aufsteigend",
+      "price_desc": "Preis absteigend",
+      "rating": "Beste Bewertung",
+      "lightest": "Leichteste"
+    },
+    "facets": {
+      "category": "Kategorie",
+      "price": "Preis",
+      "priceMin": "Mindestpreis",
+      "priceMax": "Höchstpreis",
+      "from": "von",
+      "to": "bis",
+      "brand": "Marke",
+      "brandSearch": "Marken suchen",
+      "availability": "Verfügbarkeit",
+      "inStock": "Nur auf Lager",
+      "onSale": "Im Angebot",
+      "rating": "Bewertung",
+      "ratingAtLeast": "ab {rating}★",
+      "color": "Farbe",
+      "range": "{min} – {max}"
+    },
+    "specs": {
+      "length_m": "Länge",
+      "casting_weight_g": "Wurfgewicht",
+      "casting_weight_max_g": "Max. Wurfgewicht",
+      "action": "Aktion",
+      "sections": "Teile",
+      "material": "Material",
+      "size": "Größe",
+      "gear_ratio": "Übersetzung",
+      "bearings": "Kugellager",
+      "max_drag_kg": "Max. Bremskraft",
+      "length_cm": "Länge",
+      "weight_g": "Gewicht",
+      "target_species": "Zielfisch",
+      "capacity": "Personen",
+      "season": "Jahreszeiten",
+      "weight_kg": "Gewicht",
+      "hydrostatic_head_mm": "Wassersäule",
+      "packed_size_cm": "Packmaß",
+      "comfort_temp_c": "Komforttemperatur",
+      "limit_temp_c": "Grenztemperatur",
+      "fill": "Füllung",
+      "lumens": "Helligkeit",
+      "runtime_h": "Laufzeit",
+      "battery": "Akku",
+      "volume_l": "Volumen",
+      "compartments": "Fächer",
+      "handle_length_m": "Stiellänge",
+      "hoop_cm": "Bügelgröße",
+      "diameter_mm": "Durchmesser",
+      "breaking_strain_kg": "Tragkraft",
+      "output_w": "Leistung",
+      "boil_time_min": "Kochzeit (1 l)",
+      "fuel": "Brennstoff",
+      "pieces": "Teile",
+      "declination": "Missweisung",
+      "waterproof_mm": "Wassersäule",
+      "breathability_g": "Atmungsaktivität",
+      "pockets": "Taschen"
+    },
+    "specValues": {
+      "action": {
+        "fast": "Schnell",
+        "moderate": "Mittel",
+        "slow": "Langsam",
+        "extra_fast": "Extra schnell"
+      },
+      "season": {
+        "3": "3 Jahreszeiten",
+        "4": "4 Jahreszeiten"
+      },
+      "fill": {
+        "down": "Daune",
+        "synthetic": "Kunstfaser"
+      }
+    }
+  },
+  "product": {
+    "quickView": "Schnellansicht",
+    "quickViewOf": "Schnellansicht: {name}",
+    "addToCart": "In den Warenkorb",
+    "cartSoon": "Der Warenkorb folgt im nächsten Update",
+    "addToWishlist": "Zur Merkliste",
+    "viewDetails": "Alle Details ansehen",
+    "from": "ab {price}",
+    "oldPrice": "Vorher {price}",
+    "salePrice": "Jetzt {price}",
+    "discount": "−{percent} %",
+    "color": "Farbe",
+    "size": "Größe",
+    "colorsAvailable": "{count, plural, one {# Farbe} other {# Farben}}",
+    "sku": "Art.-Nr.",
+    "features": "Highlights",
+    "specifications": "Technische Daten",
+    "vatIncluded": "inkl. MwSt.",
+    "notifyMe": "Benachrichtigen",
+    "interimNote": "Die vollständige Produktseite mit 3D-Ansicht, Galerie und Bewertungen ist in Arbeit."
+  },
   "cart": {},
   "checkout": {},
   "account": {},
-  "cookies": {}
+  "cookies": {
+    "bannerTitle": "Cookies – ehrlich erklärt",
+    "bannerText": "Wir nutzen notwendige Cookies für den Shop (Warenkorb, Sprache, Login). Mit deiner Erlaubnis merken wir uns außerdem Einstellungen und messen, was funktioniert. Du entscheidest.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Nur notwendige",
+    "customize": "Anpassen",
+    "dialogTitle": "Cookie-Einstellungen",
+    "dialogText": "Wähle, welche optionalen Cookies wir verwenden dürfen. Du kannst das jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
+    "save": "Auswahl speichern",
+    "alwaysOn": "Immer aktiv",
+    "policyLink": "Cookie-Richtlinie lesen",
+    "categories": {
+      "necessary": {
+        "name": "Notwendig",
+        "description": "Login-Sitzung, Warenkorb, Sprache, Währung und diese Einwilligung. Ohne sie funktioniert der Shop nicht."
+      },
+      "preferences": {
+        "name": "Präferenzen",
+        "description": "Zuletzt angesehene Produkte sowie deine letzten Filter und Ansicht."
+      },
+      "analytics": {
+        "name": "Statistik",
+        "description": "Anonyme, zusammengefasste Statistiken, die uns helfen, den Shop zu verbessern."
+      },
+      "marketing": {
+        "name": "Marketing",
+        "description": "Misst unsere Werbung, damit wir weniger und bessere zeigen."
+      }
+    },
+    "table": {
+      "name": "Name",
+      "purpose": "Zweck",
+      "duration": "Dauer",
+      "category": "Kategorie"
+    },
+    "durations": {
+      "12months": "12 Monate",
+      "30days": "30 Tage",
+      "90days": "90 Tage",
+      "session": "Sitzung / bis zu 1 Woche",
+      "none": "Kein Cookie (cookielos)"
+    },
+    "purposes": {
+      "consent": "Speichert deine Cookie-Auswahl",
+      "cart": "Speichert deinen Gast-Warenkorb",
+      "locale": "Merkt sich deine Sprache",
+      "currency": "Merkt sich die Anzeigewährung",
+      "auth": "Hält dich angemeldet",
+      "recent": "Zuletzt angesehene Produkte",
+      "view": "Raster-/Listenansicht und letzte Filter",
+      "analytics": "Datenschutzfreundliche Besuchsstatistik",
+      "marketing": "Messung von Werbeerfolg"
+    }
+  },
+  "announcement": {
+    "label": "Shop-Hinweise",
+    "freeShipping": "Kostenloser Versand ab {amount}",
+    "returns": "30 Tage Rückgabe, ohne Wenn und Aber",
+    "advice": "Fachberatung an 7 Tagen pro Woche",
+    "dismiss": "Hinweis ausblenden"
+  },
+  "search": {
+    "title": "Shop durchsuchen",
+    "placeholder": "Ruten, Zelte, Laternen…",
+    "empty": "Nichts gefunden für „{query}“.",
+    "hint": "Mindestens 2 Zeichen eingeben",
+    "seeAll": "Alle {count} Ergebnisse anzeigen",
+    "popular": "Beliebte Suchen",
+    "loading": "Suche läuft…"
+  },
+  "footer": {
+    "shop": "Shop",
+    "help": "Hilfe",
+    "company": "Unternehmen",
+    "shipping": "Versand & Rückgabe",
+    "sizeGuide": "Größentabelle",
+    "warranty": "Garantie",
+    "contact": "Kontakt",
+    "about": "Über uns",
+    "journal": "Feldtagebuch",
+    "careers": "Karriere",
+    "privacy": "Datenschutz",
+    "cookies": "Cookie-Richtlinie",
+    "terms": "AGB",
+    "cookieSettings": "Cookie-Einstellungen",
+    "newsletterTitle": "Notizen vom Wasser",
+    "newsletterText": "Neue Ausrüstung, Praxistipps und Geschichten aus den stillen Stunden. Einmal im Monat, ohne Lärm.",
+    "newsletterSoon": "Die Newsletter-Anmeldung startet in Kürze.",
+    "emailLabel": "E-Mail-Adresse",
+    "subscribe": "Abonnieren",
+    "payments": "Zahlungsarten",
+    "paymentMethods": "Banküberweisung · Nachnahme",
+    "social": "Folge uns",
+    "rights": "© {year} NORDKANTE. Alle Rechte vorbehalten."
+  },
+  "legal": {
+    "reviewNote": "Platzhaltertext — vor dem Start vom Shopbetreiber und einem Anwalt zu prüfen.",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "sections": {
+        "s0": {
+          "heading": "Wer wir sind",
+          "body": "NORDKANTE Outdoor (Platzhalter für Firmendaten) betreibt diesen Shop und ist Verantwortlicher für deine personenbezogenen Daten."
+        },
+        "s1": {
+          "heading": "Was wir erheben",
+          "body": "Konto- und Bestelldaten (Name, E-Mail, Adressen, Bestellhistorie), technische Daten für den Betrieb des Shops und — nur mit Einwilligung — Statistik- und Marketingdaten."
+        },
+        "s2": {
+          "heading": "Zweck und Rechtsgrundlage",
+          "body": "Zur Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO), zur Erfüllung gesetzlicher Pflichten wie Aufbewahrung (lit. c) und für Statistik/Marketing nur mit deiner Einwilligung (lit. a)."
+        },
+        "s3": {
+          "heading": "Deine Rechte",
+          "body": "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch. Du kannst dein Konto im Kundenbereich löschen oder uns kontaktieren."
+        }
+      }
+    },
+    "terms": {
+      "title": "Allgemeine Geschäftsbedingungen",
+      "sections": {
+        "s0": {
+          "heading": "Geltungsbereich",
+          "body": "Diese AGB gelten für alle Bestellungen von Verbrauchern in der EU in diesem Shop."
+        },
+        "s1": {
+          "heading": "Preise und Zahlung",
+          "body": "Alle Preise sind in Euro und enthalten die Mehrwertsteuer deines Lieferlandes. Zahlung per Überweisung oder Nachnahme."
+        },
+        "s2": {
+          "heading": "Widerrufsrecht",
+          "body": "Du kannst innerhalb von 14 Tagen nach Lieferung ohne Angabe von Gründen widerrufen; wir verlängern auf 30 Tage."
+        },
+        "s3": {
+          "heading": "Gewährleistung",
+          "body": "Es gilt die gesetzliche Gewährleistung von 2 Jahren."
+        }
+      }
+    },
+    "shipping": {
+      "title": "Versand & Rückgabe",
+      "sections": {
+        "s0": {
+          "heading": "Wohin wir liefern",
+          "body": "Wir liefern in alle 27 EU-Länder."
+        },
+        "s1": {
+          "heading": "Kosten und Lieferzeit",
+          "body": "Standardversand {flat}, kostenlos ab {free}; 2–5 Werktage. Express {express}, 1–2 Werktage."
+        },
+        "s2": {
+          "heading": "Rückgabe",
+          "body": "30 Tage Rückgaberecht für unbenutzte Artikel in Originalverpackung. Starte die Rückgabe im Konto oder kontaktiere uns."
+        }
+      }
+    },
+    "cookies": {
+      "title": "Cookie-Richtlinie",
+      "sections": {
+        "s0": {
+          "heading": "Was Cookies sind",
+          "body": "Kleine Textdateien, die dein Browser speichert. Nicht notwendige Cookies setzen wir nur mit deiner Zustimmung."
+        },
+        "s1": {
+          "heading": "Welche Cookies wir verwenden",
+          "body": "Die Tabelle unten listet jedes Cookie mit Zweck, Dauer und Kategorie."
+        }
+      }
+    }
+  }
 }

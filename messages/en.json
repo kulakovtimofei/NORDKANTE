@@ -7,11 +7,60 @@
       "en": "English",
       "de": "Deutsch",
       "ru": "Русский"
+    },
+    "actions": {
+      "close": "Close",
+      "open": "Open",
+      "viewAll": "View all",
+      "back": "Back",
+      "apply": "Apply",
+      "save": "Save",
+      "learnMore": "Learn more"
+    },
+    "currency": {
+      "label": "Currency",
+      "EUR": "Euro (€)",
+      "USD": "US dollar ($)",
+      "chargedInEur": "Prices in USD are approximate. You are charged in EUR."
+    },
+    "items": "{count, plural, one {# item} other {# items}}",
+    "reviews": "{count, plural, one {# review} other {# reviews}}",
+    "ratingLabel": "Rated {rating} out of 5",
+    "skipToContent": "Skip to content",
+    "comingSoon": "Coming soon",
+    "colors": {
+      "slate": "Slate",
+      "sand": "Sand",
+      "black": "Black",
+      "aqua": "Aqua",
+      "orange": "Orange",
+      "olive": "Olive",
+      "navy": "Navy",
+      "silver": "Silver",
+      "gold": "Gold",
+      "red": "Red",
+      "perch": "Perch",
+      "white": "White",
+      "grey": "Grey"
+    },
+    "badges": {
+      "new": "New",
+      "bestseller": "Bestseller",
+      "sale": "Sale",
+      "3d": "3D"
+    },
+    "stock": {
+      "in_stock": "In stock",
+      "low_stock": "Only {count} left",
+      "low_stock_short": "Low stock",
+      "out_of_stock": "Out of stock"
     }
   },
   "meta": {
     "title": "NORDKANTE — Outdoor & Fishing Supply",
-    "description": "Premium fishing tackle, tents, sleeping bags and hiking gear. Gear for the quiet hours."
+    "description": "Premium fishing tackle, tents, sleeping bags and hiking gear. Gear for the quiet hours.",
+    "catalog": "Shop all gear",
+    "catalogDescription": "Fishing rods, reels, lures, tents, sleeping bags, backpacks and trail gear — curated for the quiet hours."
   },
   "home": {
     "placeholder": {
@@ -30,12 +79,323 @@
       "back": "Back to the homepage"
     }
   },
-  "nav": {},
-  "catalog": {},
-  "product": {},
+  "nav": {
+    "main": "Main navigation",
+    "home": "Home",
+    "catalog": "Shop all",
+    "brands": "Brands",
+    "sale": "Sale",
+    "allIn": "All {category}",
+    "featured": "Featured",
+    "search": "Search",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "cartCount": "Cart, {count, plural, =0 {empty} one {# item} other {# items}}",
+    "account": "Account",
+    "login": "Log in",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "catalog": {
+    "title": "The gear room",
+    "breadcrumb": "Breadcrumb",
+    "results": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "showing": "Showing {shown} of {total}",
+    "loadMore": "Load more",
+    "filters": "Filters",
+    "filterSort": "Filter & sort",
+    "applyResults": "Show {count, plural, =0 {no results} one {# result} other {# results}}",
+    "clearAll": "Clear all",
+    "removeFilter": "Remove filter: {label}",
+    "empty": {
+      "title": "No gear matches these filters",
+      "body": "Try removing a filter or two — the trail widens.",
+      "reset": "Reset filters"
+    },
+    "view": {
+      "label": "View",
+      "grid": "Grid view",
+      "list": "List view"
+    },
+    "columns": "{count} per row",
+    "sort": {
+      "label": "Sort by",
+      "featured": "Featured",
+      "newest": "Newest",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low",
+      "rating": "Best rated",
+      "lightest": "Lightest"
+    },
+    "facets": {
+      "category": "Category",
+      "price": "Price",
+      "priceMin": "Minimum price",
+      "priceMax": "Maximum price",
+      "from": "from",
+      "to": "to",
+      "brand": "Brand",
+      "brandSearch": "Search brands",
+      "availability": "Availability",
+      "inStock": "In stock only",
+      "onSale": "On sale",
+      "rating": "Rating",
+      "ratingAtLeast": "{rating}★ & up",
+      "color": "Color",
+      "range": "{min} – {max}"
+    },
+    "specs": {
+      "length_m": "Length",
+      "casting_weight_g": "Casting weight",
+      "casting_weight_max_g": "Max. casting weight",
+      "action": "Action",
+      "sections": "Sections",
+      "material": "Material",
+      "size": "Size",
+      "gear_ratio": "Gear ratio",
+      "bearings": "Bearings",
+      "max_drag_kg": "Max. drag",
+      "length_cm": "Length",
+      "weight_g": "Weight",
+      "target_species": "Target species",
+      "capacity": "Capacity (persons)",
+      "season": "Seasons",
+      "weight_kg": "Weight",
+      "hydrostatic_head_mm": "Waterproofing",
+      "packed_size_cm": "Packed size",
+      "comfort_temp_c": "Comfort temperature",
+      "limit_temp_c": "Limit temperature",
+      "fill": "Fill",
+      "lumens": "Brightness",
+      "runtime_h": "Runtime",
+      "battery": "Battery",
+      "volume_l": "Volume",
+      "compartments": "Compartments",
+      "handle_length_m": "Handle length",
+      "hoop_cm": "Hoop size",
+      "diameter_mm": "Diameter",
+      "breaking_strain_kg": "Breaking strain",
+      "output_w": "Output",
+      "boil_time_min": "Boil time (1 l)",
+      "fuel": "Fuel",
+      "pieces": "Pieces",
+      "declination": "Declination",
+      "waterproof_mm": "Waterproofing",
+      "breathability_g": "Breathability",
+      "pockets": "Pockets"
+    },
+    "specValues": {
+      "action": {
+        "fast": "Fast",
+        "moderate": "Moderate",
+        "slow": "Slow",
+        "extra_fast": "Extra fast"
+      },
+      "season": {
+        "3": "3-season",
+        "4": "4-season"
+      },
+      "fill": {
+        "down": "Down",
+        "synthetic": "Synthetic"
+      }
+    }
+  },
+  "product": {
+    "quickView": "Quick view",
+    "quickViewOf": "Quick view: {name}",
+    "addToCart": "Add to cart",
+    "cartSoon": "Cart opens in the next update",
+    "addToWishlist": "Add to wishlist",
+    "viewDetails": "View full details",
+    "from": "from {price}",
+    "oldPrice": "Was {price}",
+    "salePrice": "Now {price}",
+    "discount": "−{percent}%",
+    "color": "Color",
+    "size": "Size",
+    "colorsAvailable": "{count, plural, one {# color} other {# colors}}",
+    "sku": "SKU",
+    "features": "Highlights",
+    "specifications": "Specifications",
+    "vatIncluded": "incl. VAT",
+    "notifyMe": "Notify me",
+    "interimNote": "Full product page with 3D view, gallery and reviews is on its way."
+  },
   "cart": {},
   "checkout": {},
   "account": {},
-  "cookies": {},
-  "admin": {}
+  "cookies": {
+    "bannerTitle": "Cookies, the honest version",
+    "bannerText": "We use necessary cookies to run the store (cart, language, login). With your permission we'd also remember your preferences and measure what works. You decide.",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject non-essential",
+    "customize": "Customize",
+    "dialogTitle": "Cookie settings",
+    "dialogText": "Choose which optional cookies we may use. You can change this any time via “Cookie settings” in the footer.",
+    "save": "Save choices",
+    "alwaysOn": "Always on",
+    "policyLink": "Read the cookie policy",
+    "categories": {
+      "necessary": {
+        "name": "Necessary",
+        "description": "Login session, cart, language, currency and this consent choice. The store can't work without them."
+      },
+      "preferences": {
+        "name": "Preferences",
+        "description": "Recently viewed products and your last filters and view mode."
+      },
+      "analytics": {
+        "name": "Analytics",
+        "description": "Anonymous, aggregated statistics that help us improve the store."
+      },
+      "marketing": {
+        "name": "Marketing",
+        "description": "Measures our ads so we show fewer, better ones."
+      }
+    },
+    "table": {
+      "name": "Name",
+      "purpose": "Purpose",
+      "duration": "Duration",
+      "category": "Category"
+    },
+    "durations": {
+      "12months": "12 months",
+      "30days": "30 days",
+      "90days": "90 days",
+      "session": "Session / up to 1 week",
+      "none": "No cookie (cookieless)"
+    },
+    "purposes": {
+      "consent": "Stores your cookie choices",
+      "cart": "Keeps your guest cart",
+      "locale": "Remembers your language",
+      "currency": "Remembers display currency",
+      "auth": "Keeps you logged in",
+      "recent": "Recently viewed products",
+      "view": "Grid/list view and last filters",
+      "analytics": "Privacy-friendly visit statistics",
+      "marketing": "Ad conversion measurement"
+    }
+  },
+  "admin": {},
+  "announcement": {
+    "label": "Store announcements",
+    "freeShipping": "Free shipping over {amount}",
+    "returns": "30-day returns, no questions asked",
+    "advice": "Expert advice 7 days a week",
+    "dismiss": "Dismiss announcement"
+  },
+  "search": {
+    "title": "Search the store",
+    "placeholder": "Rods, tents, lanterns…",
+    "empty": "Nothing found for “{query}”.",
+    "hint": "Type at least 2 characters",
+    "seeAll": "See all {count} results",
+    "popular": "Popular searches",
+    "loading": "Searching…"
+  },
+  "footer": {
+    "shop": "Shop",
+    "help": "Help",
+    "company": "Company",
+    "shipping": "Shipping & returns",
+    "sizeGuide": "Size guide",
+    "warranty": "Warranty",
+    "contact": "Contact",
+    "about": "Our story",
+    "journal": "Field journal",
+    "careers": "Careers",
+    "privacy": "Privacy",
+    "cookies": "Cookie policy",
+    "terms": "Terms",
+    "cookieSettings": "Cookie settings",
+    "newsletterTitle": "Notes from the water",
+    "newsletterText": "Gear drops, field tips and quiet-hour stories. Once a month, no noise.",
+    "newsletterSoon": "Newsletter signup opens soon.",
+    "emailLabel": "Email address",
+    "subscribe": "Subscribe",
+    "payments": "Payment methods",
+    "paymentMethods": "Bank transfer · Cash on delivery",
+    "social": "Follow us",
+    "rights": "© {year} NORDKANTE. All rights reserved."
+  },
+  "legal": {
+    "reviewNote": "Placeholder text — to be reviewed by the store owner and a lawyer before launch.",
+    "updated": "Last updated: {date}",
+    "privacy": {
+      "title": "Privacy policy",
+      "sections": {
+        "s0": {
+          "heading": "Who we are",
+          "body": "NORDKANTE Outdoor (placeholder company details) operates this store and is the controller of your personal data."
+        },
+        "s1": {
+          "heading": "What we collect",
+          "body": "Account and order data (name, email, addresses, order history), technical data needed to run the store, and — only with consent — analytics and marketing data."
+        },
+        "s2": {
+          "heading": "Why and on what basis",
+          "body": "To fulfil your orders (Art. 6(1)(b) GDPR), to meet legal obligations such as tax records (Art. 6(1)(c)), and for analytics/marketing only with your consent (Art. 6(1)(a))."
+        },
+        "s3": {
+          "heading": "Your rights",
+          "body": "You can request access, correction, deletion, restriction or portability of your data and object to processing. You can delete your account from the account page or contact us."
+        }
+      }
+    },
+    "terms": {
+      "title": "Terms and conditions",
+      "sections": {
+        "s0": {
+          "heading": "Scope",
+          "body": "These terms apply to all orders placed in this store by consumers in the EU."
+        },
+        "s1": {
+          "heading": "Prices and payment",
+          "body": "All prices are in euros and include VAT of your delivery country. Payment by bank transfer or cash on delivery."
+        },
+        "s2": {
+          "heading": "Right of withdrawal",
+          "body": "You may withdraw from your purchase within 14 days of delivery without giving reasons; we extend this to 30 days."
+        },
+        "s3": {
+          "heading": "Warranty",
+          "body": "Statutory warranty of 2 years applies to all products."
+        }
+      }
+    },
+    "shipping": {
+      "title": "Shipping & returns",
+      "sections": {
+        "s0": {
+          "heading": "Where we ship",
+          "body": "We ship to all 27 EU countries."
+        },
+        "s1": {
+          "heading": "Costs and times",
+          "body": "Standard shipping {flat}, free over {free}; 2–5 working days. Express {express}, 1–2 working days."
+        },
+        "s2": {
+          "heading": "Returns",
+          "body": "30 days to return unused items in original packaging. Start a return from your account or contact us."
+        }
+      }
+    },
+    "cookies": {
+      "title": "Cookie policy",
+      "sections": {
+        "s0": {
+          "heading": "What cookies are",
+          "body": "Small text files stored by your browser. We only set non-essential cookies after you agree."
+        },
+        "s1": {
+          "heading": "Cookies we use",
+          "body": "The table below lists every cookie, its purpose, duration and category."
+        }
+      }
+    }
+  }
 }
