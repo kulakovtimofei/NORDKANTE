@@ -18,10 +18,14 @@ npm run dev
 | `npm run test:e2e` | Playwright e2e (builds must exist: `npm run build` first) |
 | `npm run i18n:check` | fails if any message key is missing in a locale |
 
+## Running without Supabase
+
+If `.env.local` has no Supabase keys (or the schema isn't applied yet), the store runs on built-in seed data (read-only). Everything browsable works; cart/checkout need the database.
+
 ## Database (Supabase)
 
 1. Create a project at supabase.com (free tier is fine). In **Project Settings → API** copy the URL, `anon` key and `service_role` key into `.env.local` (see `.env.example`). Also set `SUPABASE_PROJECT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
-2. Apply migrations and seed — either:
+2. Apply migrations and seed — easiest: open **SQL Editor** in Supabase, paste the whole `supabase/setup-all.sql` and click **Run** (fresh project only). Alternatives:
    - **CLI:** `npx supabase login`, `npx supabase link --project-ref <id>`, `npx supabase db push`, then run `supabase/seed.sql` in the SQL editor (or `npx supabase db reset --linked` on a fresh project — this wipes data);
    - **Dashboard:** paste each file from `supabase/migrations/` in order into **SQL Editor**, then `supabase/seed.sql`.
 3. Create the admin: `npm run db:admin`.

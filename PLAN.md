@@ -265,3 +265,12 @@ Palette rebuilt around Pantone 14-4812 Aqua Splash to stand out from typical cam
 - `catalog_facets()` (filter option counts) moved to Phase 4 together with the catalog query builder.
 - Seed is generated from TypeScript data (`supabase/seed-data`) for maintainability; product images are SVG placeholders until real photos are uploaded.
 - SQL tested against plain Postgres 16 with `supabase/tests/supabase-shim.sql` (auth.uid(), roles). Storage buckets, Realtime publication and pg_cron are created only when present (i.e. on real Supabase) — verify these on the hosted project.
+
+## 10. Implementation notes (Phases 3–4)
+- **Data source fallback:** `lib/data/catalog.ts` reads Supabase when `NEXT_PUBLIC_SUPABASE_*` are set; otherwise (or while the schema isn't applied, PostgREST `PGRST205`) it serves the same seed data read-only from `supabase/seed-data`. Lets the storefront run before Supabase is set up.
+- **Catalog engine** (`lib/catalog/query.ts`): filters/sort/facets run in TypeScript over the cached catalog snapshot (tag `catalog`, 5 min revalidate). Fine up to a few thousand products; beyond that, move to a SQL `catalog_facets()` RPC with the same interface.
+- Filter state lives in the URL (`brand`, `color`, `min`/`max` in display currency, `stock`, `sale`, `rating`, `s.<spec>` options, `r.<spec>` ranges, `sort`, `page`, `q`).
+- Interim pages until their phases: product page (simple buy box), cart/wishlist/login placeholders; add-to-cart buttons disabled with a note.
+- Store pages are dynamic because the currency cookie is read on the server; revisit in Phase 12 for performance (e.g. client-side currency or PPR).
+- Admin guard rewrites to `/<locale>/__404` (localized not-found); a `[...rest]` catch-all renders 404 for unknown paths.
+- SQL setup in one paste: `npm run db:bundle` → `supabase/setup-all.sql`.

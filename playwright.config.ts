@@ -15,6 +15,8 @@ export default defineConfig({
     command: `npm run start -- -p ${PORT}`,
     port: PORT,
     reuseExistingServer: !process.env.CI,
+    // Lets Node fetch use HTTPS_PROXY in sandboxed environments; harmless elsewhere.
+    env: { NODE_USE_ENV_PROXY: "1" },
     timeout: 120_000,
   },
 });

@@ -68,8 +68,11 @@
       "title": "Ausrüstung für die stillen Stunden",
       "subtitle": "Ruten, Rollen, Zelte und Trail-Ausrüstung für Morgen am stillen Wasser und Nächte jenseits der Karte.",
       "primaryCta": "Ausrüstung entdecken",
-      "secondaryCta": "Unsere Geschichte",
-      "tokensTitle": "Farbpalette"
+      "secondaryCta": "Zum Sale"
+    },
+    "featured": {
+      "title": "Ausrüstung im Fokus",
+      "cta": "Alle Ausrüstung ansehen"
     }
   },
   "errors": {
@@ -77,6 +80,11 @@
       "title": "Im Wald verirrt",
       "body": "Dieser Pfad führt nirgendwohin. Wir bringen dich zurück ins Lager.",
       "back": "Zur Startseite"
+    },
+    "generic": {
+      "title": "Da ist etwas gerissen",
+      "body": "Auf unserer Seite ist eine Schnur gerissen. Versuch es gleich noch einmal.",
+      "retry": "Erneut versuchen"
     }
   },
   "nav": {
@@ -396,5 +404,20 @@
         }
       }
     }
+  },
+  "soon": {
+    "cart": {
+      "title": "Dein Warenkorb",
+      "body": "Der Warenkorb folgt im nächsten Update. Stöbere bis dahin in der Ausrüstungskammer."
+    },
+    "wishlist": {
+      "title": "Merkliste",
+      "body": "Favoriten speichern kommt zusammen mit den Kundenkonten."
+    },
+    "login": {
+      "title": "Konto",
+      "body": "Anmeldung und Kundenkonten folgen in einem der nächsten Updates."
+    },
+    "cta": "Zur Ausrüstungskammer"
   }
 }

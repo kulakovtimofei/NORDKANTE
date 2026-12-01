@@ -22,7 +22,9 @@ export async function proxy(request: NextRequest) {
       isAdmin = data === true;
     }
     if (!isAdmin) {
-      return NextResponse.rewrite(new URL("/__not-found", request.url), { status: 404 });
+      // Non-admins must not learn that /admin exists: render the regular localized 404.
+      const locale = request.nextUrl.pathname.split("/")[1];
+      return NextResponse.rewrite(new URL(`/${locale}/__404`, request.url), { status: 404 });
     }
   }
 

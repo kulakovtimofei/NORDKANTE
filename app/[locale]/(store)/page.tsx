@@ -1,55 +1,59 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Logo } from "@/components/layout/logo";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { LocaleSwitcher } from "@/components/layout/locale-switcher";
+import { Link } from "@/lib/i18n/navigation";
+import { getCatalog } from "@/lib/data/catalog";
+import { ProductCard } from "@/components/catalog/product-card";
+import type { Locale } from "@/lib/i18n/routing";
 
+/** Interim home — the cinematic hero (Phase 5) and remaining sections (Phase 11) replace this. */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations("home.placeholder");
+  const [t, tf, snap] = await Promise.all([
+    getTranslations("home.placeholder"),
+    getTranslations("home.featured"),
+    getCatalog(locale as Locale),
+  ]);
+  const featured = snap.products.filter((p) => p.featured).slice(0, 8);
 
   return (
-    <main className="grain flex min-h-svh flex-col">
-      <header className="flex items-center justify-between gap-4 px-4 py-5 md:px-10">
-        <Logo />
-        <LocaleSwitcher />
-      </header>
-      <section className="relative z-10 flex flex-1 flex-col justify-center gap-8 px-4 py-16 md:px-10">
-        <p className="font-mono text-xs tracking-[0.3em] text-pebble-400 uppercase">
-          {t("eyebrow")}
-        </p>
-        <h1 className="text-display bg-gradient-to-br from-foam-50 via-aqua-200 to-aqua-400 bg-clip-text text-transparent max-w-5xl text-[clamp(2.5rem,9vw,7.5rem)]">
-          {t("title")}
-        </h1>
-        <p className="max-w-xl text-lg text-pebble-400">{t("subtitle")}</p>
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg">{t("primaryCta")}</Button>
-          <Button size="lg" variant="ghost">
-            {t("secondaryCta")}
-          </Button>
+    <main>
+      <section className="grain relative -mt-16 flex min-h-[88svh] flex-col justify-center overflow-hidden px-4 pt-28 pb-16 md:-mt-20 md:px-10">
+        <div className="pointer-events-none absolute -right-40 -bottom-40 size-[40rem] rounded-full bg-aqua-400/10 blur-3xl" aria-hidden="true" />
+        <div className="relative z-10 mx-auto w-full max-w-[1440px] space-y-8">
+          <p className="font-mono text-xs tracking-[0.3em] text-pebble-400 uppercase">{t("eyebrow")}</p>
+          <h1 className="text-display max-w-5xl bg-gradient-to-br pt-[0.12em] from-foam-50 via-aqua-200 to-aqua-400 bg-clip-text text-[clamp(2.5rem,9vw,7.5rem)] text-transparent">
+            {t("title")}
+          </h1>
+          <p className="max-w-xl text-lg text-pebble-400">{t("subtitle")}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button size="lg" asChild>
+              <Link href="/catalog">{t("primaryCta")}</Link>
+            </Button>
+            <Button size="lg" variant="ghost" asChild>
+              <Link href={{ pathname: "/catalog", query: { sale: "1" } }}>{t("secondaryCta")}</Link>
+            </Button>
+          </div>
         </div>
       </section>
-      <section className="theme-foam bg-background px-4 py-12 text-foreground md:px-10">
-        <h2 className="text-display mb-6 text-3xl">{t("tokensTitle")}</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
-          {(
-            [
-              ["abyss-950", "bg-abyss-950"],
-              ["deep-800", "bg-deep-800"],
-              ["tide-600", "bg-tide-600"],
-              ["aqua-400", "bg-aqua-400"],
-              ["aqua-200", "bg-aqua-200"],
-              ["foam-50", "bg-foam-50 ring-1 ring-black/10"],
-              ["pebble-400", "bg-pebble-400"],
-              ["buoy-500", "bg-buoy-500"],
-            ] as const
-          ).map(([name, cls]) => (
-            <li key={name} className="rounded-[16px] bg-card p-3">
-              <div className={`mb-2 h-14 rounded-xl ${cls}`} />
-              <span className="font-mono text-xs">{name}</span>
-            </li>
-          ))}
-        </ul>
+
+      <section className="theme-foam bg-background py-16 text-foreground md:py-24">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-10">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-display text-[clamp(2rem,5vw,4rem)]">{tf("title")}</h2>
+            <Link href="/catalog" className="inline-flex items-center gap-2 font-semibold hover:text-tide-600">
+              {tf("cta")} <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {featured.map((p) => (
+              <li key={p.slug}>
+                <ProductCard product={p} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     </main>
   );

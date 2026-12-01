@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { brands, categories, promoCodes, vatRates } from "../supabase/seed-data/catalog";
 import { products } from "../supabase/seed-data/products";
 import { bundles, reviews } from "../supabase/seed-data/community";
+import { seedSku } from "../supabase/seed-data/sku";
 
 const uuid = (key: string) => {
   const h = createHash("md5").update(key).digest("hex");
@@ -97,18 +98,11 @@ for (const p of products) {
     )}, ${q(placeholder)}, ${j(Object.fromEntries(LOCALES.map((l) => [l, p.copy[l][0]])))}, 0) on conflict (id) do nothing;`,
   );
   p.variants.forEach(([color, hex, size, stock, override], i) => {
-    const sku = [
-      p.slug.split("-").map((s) => s[0]).join("").toUpperCase(),
-      color?.slice(0, 3).toUpperCase(),
-      size?.replace(/[^A-Za-z0-9]/g, "").toUpperCase(),
-      String(i + 1).padStart(2, "0"),
-    ]
-      .filter(Boolean)
-      .join("-");
+    const sku = seedSku(p.slug, color, size, i);
     sql.push(
       `insert into public.product_variants (id, product_id, sku, color_key, color_hex, size, price_override, stock_quantity, low_stock_threshold, sort_order) values (${q(
         uuid(`variant:${p.slug}:${color ?? ""}|${size ?? ""}`),
-      )}, ${q(id)}, ${q(`NK-${sku}`)}, ${q(color)}, ${q(hex)}, ${q(size)}, ${q(override)}, ${stock}, 3, ${i}) on conflict (id) do nothing;`,
+      )}, ${q(id)}, ${q(sku)}, ${q(color)}, ${q(hex)}, ${q(size)}, ${q(override)}, ${stock}, 3, ${i}) on conflict (id) do nothing;`,
     );
   });
 }

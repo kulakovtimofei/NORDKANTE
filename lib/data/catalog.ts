@@ -2,6 +2,8 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
+import { hasLocale } from "next-intl";
+import { routing } from "@/lib/i18n/routing";
 import type { Database } from "@/types/database";
 import type { Locale } from "@/lib/i18n/routing";
 import type { CatalogProduct, CatalogSnapshot, SpecField } from "@/lib/catalog/types";
@@ -34,7 +36,16 @@ async function fetchFromSupabase(locale: Locale): Promise<CatalogSnapshot> {
     sb.from("store_settings").select("*").maybeSingle(),
     sb.from("vat_rates").select("country, rate"),
   ]);
-  for (const r of [cats, brs, prods, vat]) if (r.error) throw new Error(`catalog fetch failed: ${r.error.message}`);
+  for (const r of [cats, brs, prods, vat]) {
+    if (!r.error && Array.isArray(r.data)) continue;
+    if (!r.error) throw new Error("catalog fetch failed: empty response");
+    // Supabase configured but migrations not applied yet → keep the storefront usable.
+    if (r.error.code === "PGRST205" || r.error.code === "42P01") {
+      console.warn("[catalog] Supabase schema not found — serving seed data. Run supabase/setup-all.sql.");
+      return seedSnapshot(locale);
+    }
+    throw new Error(`catalog fetch failed: ${r.error.message}`);
+  }
 
   const catRows = cats.data ?? [];
   const slugById = new Map(catRows.map((c) => [c.id, c.slug]));
@@ -124,7 +135,8 @@ const cachedSupabase = unstable_cache(fetchFromSupabase, ["catalog-snapshot"], {
 });
 
 /** Full catalog for a locale. Cached with tag "catalog"; revalidate after admin edits/orders. */
-export const getCatalog = cache(async (locale: Locale): Promise<CatalogSnapshot> => {
+export const getCatalog = cache(async (requested: Locale): Promise<CatalogSnapshot> => {
+  const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   if (dataSource() === "seed") return seedSnapshot(locale);
   return cachedSupabase(locale);
 });

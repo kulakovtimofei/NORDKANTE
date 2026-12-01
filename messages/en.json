@@ -68,8 +68,11 @@
       "title": "Gear for the quiet hours",
       "subtitle": "Rods, reels, tents and trail gear for dawns on still water and nights where the map ends.",
       "primaryCta": "Shop the gear",
-      "secondaryCta": "Our story",
-      "tokensTitle": "Palette"
+      "secondaryCta": "Shop the sale"
+    },
+    "featured": {
+      "title": "Gear in focus",
+      "cta": "Shop all gear"
     }
   },
   "errors": {
@@ -77,6 +80,11 @@
       "title": "Lost in the woods",
       "body": "The trail you followed doesn't lead anywhere. Let's get you back to camp.",
       "back": "Back to the homepage"
+    },
+    "generic": {
+      "title": "Something snapped",
+      "body": "A line broke on our side. Give it another cast in a moment.",
+      "retry": "Try again"
     }
   },
   "nav": {
@@ -397,5 +405,20 @@
         }
       }
     }
+  },
+  "soon": {
+    "cart": {
+      "title": "Your cart",
+      "body": "The cart opens in the next update. Browse the gear room in the meantime."
+    },
+    "wishlist": {
+      "title": "Wishlist",
+      "body": "Saving favourites arrives together with accounts."
+    },
+    "login": {
+      "title": "Account",
+      "body": "Sign-in and accounts arrive in an upcoming update."
+    },
+    "cta": "Browse the gear room"
   }
 }

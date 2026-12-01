@@ -7,6 +7,7 @@ import { createHash } from "node:crypto";
 import { brands, categories, vatRates } from "@/supabase/seed-data/catalog";
 import { products } from "@/supabase/seed-data/products";
 import { reviews } from "@/supabase/seed-data/community";
+import { seedSku } from "@/supabase/seed-data/sku";
 import type { Locale } from "@/lib/i18n/routing";
 import type { CatalogSnapshot } from "@/lib/catalog/types";
 
@@ -50,7 +51,7 @@ export function seedSnapshot(locale: Locale): CatalogSnapshot {
       const brand = brands.find((b) => b.slug === p.brand)!;
       const variants = p.variants.map(([colorKey, colorHex, size, stock, override], i) => ({
         id: uuid(`variant:${p.slug}:${colorKey ?? ""}|${size ?? ""}`),
-        sku: `NK-${p.slug.slice(0, 6).toUpperCase()}-${String(i + 1).padStart(2, "0")}`,
+        sku: seedSku(p.slug, colorKey, size, i),
         colorKey,
         colorHex,
         size,
