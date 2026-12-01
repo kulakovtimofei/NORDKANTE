@@ -30,7 +30,7 @@ test("unknown paths render the localized 404", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Заблудились в лесу");
 });
 
-for (const path of ["privacy", "terms", "cookies", "shipping-returns"]) {
+for (const path of ["privacy", "terms", "cookies", "shipping-returns", "imprint", "withdrawal"]) {
   test(`legal page /${path} renders`, async ({ page }) => {
     const res = await page.goto(`/de/${path}`);
     expect(res?.status()).toBe(200);

@@ -70,8 +70,100 @@
       "primaryCta": "Shop the gear",
       "secondaryCta": "Shop the sale"
     },
+    "categories": {
+      "title": "Find your gear",
+      "subtitle": "From the first cast to the last campfire.",
+      "count": "{count, plural, =0 {Coming soon} one {# product} other {# products}}"
+    },
+    "bestsellers": {
+      "eyebrow": "Most loved",
+      "title": "Top sellers"
+    },
+    "newArrivals": {
+      "eyebrow": "Fresh off the boat",
+      "title": "New arrivals"
+    },
+    "carousel": {
+      "prev": "Previous products",
+      "next": "Next products"
+    },
+    "brands": {
+      "eyebrow": "Proud to present",
+      "title": "Top brands in our shop",
+      "products": "{count, plural, one {# product} other {# products}}",
+      "tagline": {
+        "ridgeway": "Trail packs & shelters",
+        "northpine": "Tents, bags & layers",
+        "silverfin": "Rods, reels & lures",
+        "coldwater-co": "Carp & pike specialists",
+        "ember-and-ash": "Camp kitchen & light"
+      }
+    },
+    "reviews": {
+      "eyebrow": "Voices from the water",
+      "title": "What anglers say",
+      "summary": "{rating} out of 5 · {count, plural, one {# review} other {# reviews}}",
+      "on": "on {product}",
+      "verified": "Verified purchase"
+    },
+    "usp": {
+      "label": "Why shop with us",
+      "shipping": {
+        "title": "Free shipping",
+        "body": "We ship orders over {amount} free of charge across the EU."
+      },
+      "service": {
+        "title": "Customer service",
+        "body": "We're here for you Monday to Friday and happy to advise."
+      },
+      "payment": {
+        "title": "Secure payment",
+        "body": "Flexible payment methods and secure handling of your data."
+      },
+      "anglers": {
+        "title": "By anglers",
+        "body": "Made by anglers for anglers — with love for the details."
+      }
+    },
+    "faq": {
+      "eyebrow": "Good to know",
+      "title": "Frequently asked questions",
+      "contact": "Still have a question? Write to us:",
+      "items": {
+        "q0": {
+          "q": "How long does delivery take?",
+          "a": "Standard delivery takes 2–5 working days within the EU, express 1–2 working days. You'll get a tracking link as soon as your parcel leaves our warehouse."
+        },
+        "q1": {
+          "q": "Can I return items?",
+          "a": "Yes — you have 30 days to return unused items in their original packaging. The statutory 14-day right of withdrawal applies in any case."
+        },
+        "q2": {
+          "q": "Which payment methods do you accept?",
+          "a": "Currently bank transfer (prepayment) and cash on delivery. Card payments are coming soon."
+        },
+        "q3": {
+          "q": "Do prices include VAT?",
+          "a": "Yes. All prices include VAT. At checkout we apply the VAT rate of your delivery country."
+        },
+        "q4": {
+          "q": "Do you ship outside the EU?",
+          "a": "Not yet — we currently ship to all 27 EU countries."
+        },
+        "q5": {
+          "q": "Can you help me choose the right rod or tent?",
+          "a": "Of course. Our team fishes and camps itself — write to us with what you're planning and we'll suggest a setup."
+        }
+      }
+    },
+    "newsletter": {
+      "title": "Join the quiet hours",
+      "body": "New gear, field tips and early access to sales — once a month. Get 10% off your first order.",
+      "consent": "I agree to receive the newsletter. I can unsubscribe at any time. Details in the privacy policy.",
+      "privacy": "privacy policy",
+      "doubleOptIn": "We'll send a confirmation email first (double opt-in)."
+    },
     "featured": {
-      "title": "Gear in focus",
       "cta": "Shop all gear"
     }
   },
@@ -236,10 +328,10 @@
   "account": {},
   "cookies": {
     "bannerTitle": "Cookies, the honest version",
-    "bannerText": "We use necessary cookies to run the store (cart, language, login). With your permission we'd also remember your preferences and measure what works. You decide.",
+    "bannerText": "We use cookies and similar technologies. Necessary ones keep the store running (cart, language, login). With your consent we also use preference, analytics and marketing services. You can reject them without any disadvantage and change or withdraw your choice at any time via “Cookie settings” in the footer.",
     "acceptAll": "Accept all",
-    "rejectAll": "Reject non-essential",
-    "customize": "Customize",
+    "rejectAll": "Reject all",
+    "customize": "Settings",
     "dialogTitle": "Cookie settings",
     "dialogText": "Choose which optional cookies we may use. You can change this any time via “Cookie settings” in the footer.",
     "save": "Save choices",
@@ -286,6 +378,26 @@
       "view": "Grid/list view and last filters",
       "analytics": "Privacy-friendly visit statistics",
       "marketing": "Ad conversion measurement"
+    },
+    "imprint": "Imprint",
+    "privacy": "Privacy",
+    "withdraw": "Withdraw all consent",
+    "showDetails": "Show services",
+    "details": {
+      "provider": "Provider",
+      "purpose": "Purpose",
+      "duration": "Storage period",
+      "transfer": "Third-country transfer",
+      "legal": "Legal basis",
+      "none": "None",
+      "basisNecessary": "§ 25 (2) TDDDG, Art. 6 (1) (b, f) GDPR",
+      "basisConsent": "§ 25 (1) TDDDG, Art. 6 (1) (a) GDPR",
+      "self": "NORDKANTE (this store)",
+      "supabase": "Supabase Inc. (EU region hosting)",
+      "plausible": "Plausible Insights OÜ, Estonia (EU)",
+      "marketing": "Advertising partner (to be specified by the store owner)",
+      "transferSupabase": "Possible (USA) — EU Standard Contractual Clauses",
+      "transferTbd": "To be specified"
     }
   },
   "admin": {},
@@ -328,7 +440,13 @@
     "payments": "Payment methods",
     "paymentMethods": "Bank transfer · Cash on delivery",
     "social": "Follow us",
-    "rights": "© {year} NORDKANTE. All rights reserved."
+    "rights": "© {year} NORDKANTE. All rights reserved.",
+    "legal": "Legal",
+    "imprint": "Imprint",
+    "withdrawal": "Right of withdrawal",
+    "contactTitle": "Contact",
+    "hours": "Mon–Fri 9:00–17:00",
+    "vatNote": "All prices incl. VAT, plus shipping."
   },
   "legal": {
     "reviewNote": "Placeholder text — to be reviewed by the store owner and a lawyer before launch.",
@@ -402,6 +520,40 @@
         "s1": {
           "heading": "Cookies we use",
           "body": "The table below lists every cookie, its purpose, duration and category."
+        }
+      }
+    },
+    "imprint": {
+      "title": "Imprint",
+      "sections": {
+        "s0": {
+          "heading": "Information according to § 5 DDG",
+          "body": "NORDKANTE Outdoor GmbH (placeholder) · Street 1 · 00000 City · Germany. Represented by: [Managing director]. Commercial register: [Court, HRB number]. VAT ID: [DE000000000]."
+        },
+        "s1": {
+          "heading": "Contact",
+          "body": "Email: hello@nordkante.example · Phone: [+49 …]"
+        },
+        "s2": {
+          "heading": "Online dispute resolution",
+          "body": "We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board."
+        }
+      }
+    },
+    "withdrawal": {
+      "title": "Right of withdrawal",
+      "sections": {
+        "s0": {
+          "heading": "Right of withdrawal",
+          "body": "You have the right to withdraw from this contract within 14 days without giving any reason. The withdrawal period is 14 days from the day on which you or a third party named by you, other than the carrier, took possession of the goods."
+        },
+        "s1": {
+          "heading": "Consequences of withdrawal",
+          "body": "If you withdraw, we will refund all payments received from you, including standard delivery costs, without undue delay and no later than 14 days from the day we received your notice of withdrawal."
+        },
+        "s2": {
+          "heading": "Model withdrawal form",
+          "body": "To: NORDKANTE Outdoor GmbH, hello@nordkante.example — I hereby withdraw from the contract for the purchase of the following goods: … Ordered on / received on: … Name, address, date."
         }
       }
     }

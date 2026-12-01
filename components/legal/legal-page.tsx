@@ -5,7 +5,7 @@ export async function LegalPage({
   values,
   children,
 }: {
-  page: "privacy" | "terms" | "shipping" | "cookies";
+  page: "privacy" | "terms" | "shipping" | "cookies" | "imprint" | "withdrawal";
   values?: Record<string, string>;
   children?: React.ReactNode;
 }) {

@@ -33,7 +33,7 @@ export function seedSnapshot(locale: Locale): CatalogSnapshot {
       sortOrder: c.sort,
       name: c.name[locale],
       description: c.description?.[locale] ?? null,
-      imageUrl: `/images/placeholders/${root(c.slug)}.svg`,
+      imageUrl: `/images/categories/${c.slug}.svg`,
       specSchema: c.specSchema ?? [],
     })),
     settings: {

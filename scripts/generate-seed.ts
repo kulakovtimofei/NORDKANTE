@@ -56,9 +56,9 @@ sql.push("", "-- Categories");
 for (const c of categories) {
   const id = uuid(`category:${c.slug}`);
   sql.push(
-    `insert into public.categories (id, slug, parent_id, sort_order, spec_schema) values (${q(id)}, ${q(c.slug)}, ${
+    `insert into public.categories (id, slug, parent_id, sort_order, image_url, spec_schema) values (${q(id)}, ${q(c.slug)}, ${
       c.parent ? q(uuid(`category:${c.parent}`)) : "null"
-    }, ${c.sort}, ${j(c.specSchema ?? [])}) on conflict (slug) do nothing;`,
+    }, ${c.sort}, ${q(`/images/categories/${c.slug}.svg`)}, ${j(c.specSchema ?? [])}) on conflict (slug) do nothing;`,
   );
   for (const l of LOCALES) {
     sql.push(

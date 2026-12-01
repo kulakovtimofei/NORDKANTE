@@ -1,0 +1,59 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Link } from "@/lib/i18n/navigation";
+
+/** Newsletter CTA with explicit, unticked consent (GDPR / UWG) and double opt-in notice. DB signup lands with Phase 11. */
+export function NewsletterCta() {
+  const t = useTranslations("home.newsletter");
+  const tf = useTranslations("footer");
+  const [agreed, setAgreed] = useState(false);
+  const [sent, setSent] = useState(false);
+  return (
+    <section aria-labelledby="home-newsletter" className="relative overflow-hidden bg-aqua-400 text-abyss-950">
+      <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-aqua-200/60 blur-3xl" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:px-10 md:py-20 lg:grid-cols-2">
+        <div>
+          <Mail className="mb-4 size-8" aria-hidden="true" />
+          <h2 id="home-newsletter" className="text-display text-[clamp(2rem,5vw,4rem)]">{t("title")}</h2>
+          <p className="mt-3 max-w-xl text-abyss-950/80">{t("body")}</p>
+        </div>
+        <form
+          className="space-y-3"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (agreed) setSent(true);
+          }}
+        >
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <label htmlFor="nl-email" className="sr-only">{tf("emailLabel")}</label>
+            <input
+              id="nl-email"
+              type="email"
+              required
+              autoComplete="email"
+              placeholder={tf("emailLabel")}
+              className="h-13 min-w-0 flex-1 rounded-full border border-abyss-950/20 bg-foam-50 px-6 text-base placeholder:text-abyss-950/50"
+            />
+            <Button type="submit" size="lg" disabled={!agreed} className="bg-abyss-950 text-aqua-400 hover:bg-tide-600 hover:shadow-none">
+              {tf("subscribe")}
+            </Button>
+          </div>
+          <label className="flex cursor-pointer items-start gap-3 text-sm">
+            <Checkbox checked={agreed} onCheckedChange={(v) => setAgreed(v === true)} className="mt-0.5 border-abyss-950/40 data-[state=checked]:border-abyss-950 data-[state=checked]:bg-abyss-950 data-[state=checked]:text-aqua-400" required />
+            <span>
+              {t("consent")}{" "}
+              <Link href="/privacy" className="underline underline-offset-4">{t("privacy")}</Link>
+            </span>
+          </label>
+          <p className="text-xs text-abyss-950/70">{t("doubleOptIn")}</p>
+          {sent && <p role="status" className="text-sm font-semibold">{tf("newsletterSoon")}</p>}
+        </form>
+      </div>
+    </section>
+  );
+}

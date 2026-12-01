@@ -57,3 +57,18 @@ export const COOKIE_TABLE: { name: string; category: ConsentCategory; durationKe
   { name: "plausible", category: "analytics", durationKey: "none", purposeKey: "analytics" },
   { name: "_nk_px", category: "marketing", durationKey: "90days", purposeKey: "marketing" },
 ];
+
+/** Per-service disclosure shown in the settings dialog (provider, purpose, storage, transfer, legal basis). */
+export const CONSENT_SERVICES: {
+  category: ConsentCategory;
+  providerKey: "self" | "supabase" | "plausible" | "marketing";
+  cookies: string[];
+  durationKey: string;
+  transferKey: "none" | "transferSupabase" | "transferTbd";
+}[] = [
+  { category: "necessary", providerKey: "self", cookies: ["tl_consent", "tl_cart", "NEXT_LOCALE", "tl_currency"], durationKey: "12months", transferKey: "none" },
+  { category: "necessary", providerKey: "supabase", cookies: ["sb-*-auth-token"], durationKey: "session", transferKey: "transferSupabase" },
+  { category: "preferences", providerKey: "self", cookies: ["tl_recent", "tl_view"], durationKey: "12months", transferKey: "none" },
+  { category: "analytics", providerKey: "plausible", cookies: ["—"], durationKey: "none", transferKey: "none" },
+  { category: "marketing", providerKey: "marketing", cookies: ["_nk_px"], durationKey: "90days", transferKey: "transferTbd" },
+];

@@ -70,8 +70,100 @@
       "primaryCta": "Ausrüstung entdecken",
       "secondaryCta": "Zum Sale"
     },
+    "categories": {
+      "title": "Finde deine Ausrüstung",
+      "subtitle": "Vom ersten Wurf bis zum letzten Lagerfeuer.",
+      "count": "{count, plural, =0 {Bald verfügbar} one {# Produkt} other {# Produkte}}"
+    },
+    "bestsellers": {
+      "eyebrow": "Am meisten geliebt",
+      "title": "Topseller"
+    },
+    "newArrivals": {
+      "eyebrow": "Frisch eingetroffen",
+      "title": "Neuheiten"
+    },
+    "carousel": {
+      "prev": "Vorherige Produkte",
+      "next": "Nächste Produkte"
+    },
+    "brands": {
+      "eyebrow": "Proud to present",
+      "title": "Top-Marken in unserem Shop",
+      "products": "{count, plural, one {# Produkt} other {# Produkte}}",
+      "tagline": {
+        "ridgeway": "Trail-Rucksäcke & Shelter",
+        "northpine": "Zelte, Schlafsäcke & Bekleidung",
+        "silverfin": "Ruten, Rollen & Köder",
+        "coldwater-co": "Spezialisten für Karpfen & Hecht",
+        "ember-and-ash": "Campingküche & Licht"
+      }
+    },
+    "reviews": {
+      "eyebrow": "Stimmen vom Wasser",
+      "title": "Das sagen unsere Kunden",
+      "summary": "{rating} von 5 · {count, plural, one {# Bewertung} other {# Bewertungen}}",
+      "on": "zu {product}",
+      "verified": "Verifizierter Kauf"
+    },
+    "usp": {
+      "label": "Warum bei uns kaufen",
+      "shipping": {
+        "title": "Kostenloser Versand",
+        "body": "Ab {amount} Warenwert verschicken wir EU-weit kostenlos!"
+      },
+      "service": {
+        "title": "Kundenservice",
+        "body": "Wir sind von Montag bis Freitag für dich da und beraten dich gerne!"
+      },
+      "payment": {
+        "title": "Sichere Bezahlung",
+        "body": "Flexible Zahlungsarten und sichere Verarbeitung deiner Daten."
+      },
+      "anglers": {
+        "title": "Von Anglern",
+        "body": "Von Anglern für Angler gemacht. Mit viel Liebe zum Detail!"
+      }
+    },
+    "faq": {
+      "eyebrow": "Gut zu wissen",
+      "title": "Häufig gestellte Fragen",
+      "contact": "Noch Fragen? Schreib uns:",
+      "items": {
+        "q0": {
+          "q": "Wie lange dauert der Versand?",
+          "a": "Der Standardversand dauert innerhalb der EU 2–5 Werktage, Express 1–2 Werktage. Sobald dein Paket unser Lager verlässt, erhältst du einen Tracking-Link."
+        },
+        "q1": {
+          "q": "Kann ich Artikel zurückgeben?",
+          "a": "Ja — du hast 30 Tage Zeit, unbenutzte Artikel in Originalverpackung zurückzusenden. Das gesetzliche 14-tägige Widerrufsrecht gilt in jedem Fall."
+        },
+        "q2": {
+          "q": "Welche Zahlungsarten bietet ihr an?",
+          "a": "Aktuell Banküberweisung (Vorkasse) und Nachnahme. Kartenzahlung folgt in Kürze."
+        },
+        "q3": {
+          "q": "Sind die Preise inklusive Mehrwertsteuer?",
+          "a": "Ja. Alle Preise verstehen sich inklusive Mehrwertsteuer. Im Checkout wird der Steuersatz deines Lieferlandes angewendet."
+        },
+        "q4": {
+          "q": "Liefert ihr auch außerhalb der EU?",
+          "a": "Noch nicht — aktuell liefern wir in alle 27 EU-Länder."
+        },
+        "q5": {
+          "q": "Könnt ihr mir bei der Wahl der richtigen Rute oder des Zeltes helfen?",
+          "a": "Natürlich. Unser Team angelt und campt selbst — schreib uns, was du vorhast, und wir schlagen dir ein passendes Setup vor."
+        }
+      }
+    },
+    "newsletter": {
+      "title": "Werde Teil der stillen Stunden",
+      "body": "Neue Ausrüstung, Praxistipps und früher Zugang zu Sales — einmal im Monat. Plus 10 % Rabatt auf deine erste Bestellung.",
+      "consent": "Ich möchte den Newsletter erhalten und kann mich jederzeit abmelden. Details in der Datenschutzerklärung.",
+      "privacy": "Datenschutzerklärung",
+      "doubleOptIn": "Du erhältst zuerst eine Bestätigungs-E-Mail (Double-Opt-in)."
+    },
     "featured": {
-      "title": "Ausrüstung im Fokus",
       "cta": "Alle Ausrüstung ansehen"
     }
   },
@@ -236,10 +328,10 @@
   "account": {},
   "cookies": {
     "bannerTitle": "Cookies – ehrlich erklärt",
-    "bannerText": "Wir nutzen notwendige Cookies für den Shop (Warenkorb, Sprache, Login). Mit deiner Erlaubnis merken wir uns außerdem Einstellungen und messen, was funktioniert. Du entscheidest.",
+    "bannerText": "Wir verwenden Cookies und ähnliche Technologien. Notwendige sorgen dafür, dass der Shop funktioniert (Warenkorb, Sprache, Login). Mit deiner Einwilligung nutzen wir außerdem Präferenz-, Statistik- und Marketing-Dienste. Du kannst diese ohne Nachteile ablehnen und deine Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.",
     "acceptAll": "Alle akzeptieren",
-    "rejectAll": "Nur notwendige",
-    "customize": "Anpassen",
+    "rejectAll": "Alle ablehnen",
+    "customize": "Einstellungen",
     "dialogTitle": "Cookie-Einstellungen",
     "dialogText": "Wähle, welche optionalen Cookies wir verwenden dürfen. Du kannst das jederzeit über „Cookie-Einstellungen“ im Footer ändern.",
     "save": "Auswahl speichern",
@@ -286,6 +378,26 @@
       "view": "Raster-/Listenansicht und letzte Filter",
       "analytics": "Datenschutzfreundliche Besuchsstatistik",
       "marketing": "Messung von Werbeerfolg"
+    },
+    "imprint": "Impressum",
+    "privacy": "Datenschutz",
+    "withdraw": "Alle Einwilligungen widerrufen",
+    "showDetails": "Dienste anzeigen",
+    "details": {
+      "provider": "Anbieter",
+      "purpose": "Zweck",
+      "duration": "Speicherdauer",
+      "transfer": "Drittlandtransfer",
+      "legal": "Rechtsgrundlage",
+      "none": "Keine",
+      "basisNecessary": "§ 25 Abs. 2 TDDDG, Art. 6 Abs. 1 lit. b, f DSGVO",
+      "basisConsent": "§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO",
+      "self": "NORDKANTE (dieser Shop)",
+      "supabase": "Supabase Inc. (Hosting in EU-Region)",
+      "plausible": "Plausible Insights OÜ, Estland (EU)",
+      "marketing": "Werbepartner (vom Shopbetreiber anzugeben)",
+      "transferSupabase": "Möglich (USA) — EU-Standardvertragsklauseln",
+      "transferTbd": "Noch anzugeben"
     }
   },
   "announcement": {
@@ -327,7 +439,13 @@
     "payments": "Zahlungsarten",
     "paymentMethods": "Banküberweisung · Nachnahme",
     "social": "Folge uns",
-    "rights": "© {year} NORDKANTE. Alle Rechte vorbehalten."
+    "rights": "© {year} NORDKANTE. Alle Rechte vorbehalten.",
+    "legal": "Rechtliches",
+    "imprint": "Impressum",
+    "withdrawal": "Widerrufsbelehrung",
+    "contactTitle": "Kontakt",
+    "hours": "Mo–Fr 9:00–17:00 Uhr",
+    "vatNote": "Alle Preise inkl. MwSt., zzgl. Versandkosten."
   },
   "legal": {
     "reviewNote": "Platzhaltertext — vor dem Start vom Shopbetreiber und einem Anwalt zu prüfen.",
@@ -401,6 +519,40 @@
         "s1": {
           "heading": "Welche Cookies wir verwenden",
           "body": "Die Tabelle unten listet jedes Cookie mit Zweck, Dauer und Kategorie."
+        }
+      }
+    },
+    "imprint": {
+      "title": "Impressum",
+      "sections": {
+        "s0": {
+          "heading": "Angaben gemäß § 5 DDG",
+          "body": "NORDKANTE Outdoor GmbH (Platzhalter) · Musterstraße 1 · 00000 Musterstadt · Deutschland. Vertreten durch: [Geschäftsführer]. Handelsregister: [Amtsgericht, HRB-Nummer]. USt-IdNr.: [DE000000000]."
+        },
+        "s1": {
+          "heading": "Kontakt",
+          "body": "E-Mail: hello@nordkante.example · Telefon: [+49 …]"
+        },
+        "s2": {
+          "heading": "Verbraucherstreitbeilegung",
+          "body": "Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+        }
+      }
+    },
+    "withdrawal": {
+      "title": "Widerrufsbelehrung",
+      "sections": {
+        "s0": {
+          "heading": "Widerrufsrecht",
+          "body": "Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die Waren in Besitz genommen hast bzw. hat."
+        },
+        "s1": {
+          "heading": "Folgen des Widerrufs",
+          "body": "Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Standard-Lieferkosten, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf bei uns eingegangen ist."
+        },
+        "s2": {
+          "heading": "Muster-Widerrufsformular",
+          "body": "An: NORDKANTE Outdoor GmbH, hello@nordkante.example — Hiermit widerrufe(n) ich/wir den von mir/uns abgeschlossenen Vertrag über den Kauf der folgenden Waren: … Bestellt am / erhalten am: … Name, Anschrift, Datum."
         }
       }
     }
