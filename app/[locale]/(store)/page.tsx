@@ -31,7 +31,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       </section>
       <section className="theme-bone bg-background px-4 py-12 text-foreground md:px-10">
         <h2 className="text-display mb-6 text-3xl">{t("tokensTitle")}</h2>
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {(
             [
               ["forest-950", "bg-forest-950"],
@@ -41,6 +41,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
               ["stone-400", "bg-stone-400"],
               ["ember-500", "bg-ember-500"],
               ["lake-400", "bg-lake-400"],
+              ["aqua-400", "bg-aqua-400"],
             ] as const
           ).map(([name, cls]) => (
             <li key={name} className="rounded-[16px] bg-card p-3">

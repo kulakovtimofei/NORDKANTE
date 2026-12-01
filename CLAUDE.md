@@ -6,7 +6,7 @@ Full plan: PLAN.md. Work phase by phase; after each phase run build, lint, `tsc 
 Next.js 16 (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · POD / bank transfer (Stripe deferred — do not add until owner asks) · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
 
 ## Design tokens
-forest-950 #0E1A14 · forest-800 #1C3328 · moss-500 #5C7A4A · bone-50 #F4F1EA · stone-400 #A8A396 · ember-500 #E2632B (CTAs/badges/sale) · lake-400 #6FA3B5 (links, focus rings).
+forest-950 #0E1A14 · forest-800 #1C3328 · moss-500 #5C7A4A · bone-50 #F4F1EA · stone-400 #A8A396 · ember-500 #E2632B (CTAs/badges/sale) · lake-400 #6FA3B5 (secondary, muted water tones) · aqua-400 #6FD3C8 = Pantone 14-4812 Aqua Splash (links, focus rings, highlights; approx. sRGB).
 Radius: cards 16px, pills 999px. Alternate dark/bone sections. Film grain on dark sections.
 Fonts (next/font, subsets latin, latin-ext, cyrillic): Oswald 600–700 display (uppercase, tight); Inter 400/500/600 body; JetBrains Mono for specs/SKUs/prices in tables.
 Admin: neutral shadcn dashboard, same fonts + ember accent.
