@@ -60,7 +60,8 @@
     "title": "NORDKANTE — Outdoor & Fishing Supply",
     "description": "Premium fishing tackle, tents, sleeping bags and hiking gear. Gear for the quiet hours.",
     "catalog": "Shop all gear",
-    "catalogDescription": "Fishing rods, reels, lures, tents, sleeping bags, backpacks and trail gear — curated for the quiet hours."
+    "catalogDescription": "Fishing rods, reels, lures, tents, sleeping bags, backpacks and trail gear — curated for the quiet hours.",
+    "cart": "Cart"
   },
   "home": {
     "placeholder": {
@@ -347,7 +348,6 @@
     "quickView": "Quick view",
     "quickViewOf": "Quick view: {name}",
     "addToCart": "Add to cart",
-    "cartSoon": "Cart opens in the next update",
     "addToWishlist": "Add to wishlist",
     "viewDetails": "View full details",
     "from": "from {price}",
@@ -489,7 +489,68 @@
     "reviewsLink": "Read reviews",
     "noRating": "No reviews yet"
   },
-  "cart": {},
+  "cart": {
+    "title": "Your cart",
+    "empty": {
+      "title": "Your cart is empty",
+      "body": "Good gear is waiting in the gear room.",
+      "cta": "Browse the gear room"
+    },
+    "viewCart": "View cart",
+    "checkout": "Proceed to checkout",
+    "continue": "Continue shopping",
+    "remove": "Remove {name}",
+    "quantityOf": "Quantity of {name}",
+    "each": "{price} each",
+    "maxReached": "Max. {count} available",
+    "freeShipping": {
+      "remaining": "Add {amount} more for free shipping",
+      "reached": "You've unlocked free shipping"
+    },
+    "upsell": "Pairs well with",
+    "add": "Add",
+    "summary": {
+      "title": "Order summary",
+      "subtotal": "Subtotal",
+      "discount": "Discount ({code})",
+      "shipping": "Shipping",
+      "free": "Free",
+      "vat": "incl. {rate}% VAT",
+      "total": "Total",
+      "vatNote": "VAT is calculated for your delivery country at checkout.",
+      "chargedInEur": "You'll be charged in EUR."
+    },
+    "promo": {
+      "label": "Promo code",
+      "apply": "Apply",
+      "remove": "Remove code {code}",
+      "applied": "Code {code} applied",
+      "errors": {
+        "INVALID": "This code doesn't exist.",
+        "NOT_STARTED": "This code isn't active yet.",
+        "EXPIRED": "This code has expired.",
+        "USAGE_LIMIT": "This code has reached its usage limit.",
+        "MIN_NOT_REACHED": "Minimum order value for this code: {amount}."
+      }
+    },
+    "toast": {
+      "added": "{name} added to your cart",
+      "addedMany": "Items added to your cart"
+    },
+    "errors": {
+      "OUT_OF_STOCK": "{count, plural, =0 {Sorry, this is out of stock.} other {Only {count} left in stock.}}",
+      "UNAVAILABLE": "This item is no longer available.",
+      "RATE_LIMITED": "Too many requests — please wait a moment.",
+      "INVALID": "Something was off with that request.",
+      "CART_UNAVAILABLE": "The cart is temporarily unavailable."
+    },
+    "warnings": {
+      "reduced": "{name}: quantity reduced to {available} — only {available} left.",
+      "removed": "{name} is no longer available and was removed.",
+      "priceChanged": "{name}: price changed from {from} to {to}."
+    },
+    "checkoutSoon": "Checkout opens in the next update."
+  },
   "checkout": {},
   "account": {},
   "cookies": {
@@ -725,10 +786,6 @@
     }
   },
   "soon": {
-    "cart": {
-      "title": "Your cart",
-      "body": "The cart opens in the next update. Browse the gear room in the meantime."
-    },
     "wishlist": {
       "title": "Wishlist",
       "body": "Saving favourites arrives together with accounts."
@@ -737,6 +794,10 @@
       "title": "Account",
       "body": "Sign-in and accounts arrive in an upcoming update."
     },
-    "cta": "Browse the gear room"
+    "cta": "Browse the gear room",
+    "checkout": {
+      "title": "Checkout",
+      "body": "Checkout opens in the next update. Your cart is saved."
+    }
   }
 }

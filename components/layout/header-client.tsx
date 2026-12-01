@@ -11,6 +11,7 @@ import { MobileNav } from "./mobile-nav";
 import { SearchDialog } from "./search-dialog";
 import { useUI } from "@/store/ui";
 import { useMoney } from "@/components/providers/store-provider";
+import { useCart } from "@/components/cart/cart-provider";
 import type { NavItem } from "@/lib/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -22,7 +23,8 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
   const pathname = usePathname();
   const { setSearchOpen, setMobileNavOpen } = useUI();
   const { format } = useMoney();
-  const cartCount = 0; // wired to the DB cart in Phase 7
+  const { cart, setDrawerOpen, bump } = useCart();
+  const cartCount = cart.count;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -128,14 +130,17 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
             <Link href="/login" className={cn(iconBtn, "hidden sm:grid")} aria-label={t("account")}>
               <User className="size-5" />
             </Link>
-            <Link href="/cart" className={iconBtn} aria-label={t("cartCount", { count: cartCount })}>
+            <button type="button" onClick={() => setDrawerOpen(true)} className={iconBtn} aria-label={t("cartCount", { count: cartCount })} data-testid="cart-button">
               <ShoppingBag className="size-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-aqua-400 px-1 font-mono text-[10px] font-bold text-abyss-950">
+                <span
+                  key={bump}
+                  className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-aqua-400 px-1 font-mono text-[10px] font-bold text-abyss-950 motion-safe:animate-[badgebump_0.5s_ease-out]"
+                >
                   {cartCount}
                 </span>
               )}
-            </Link>
+            </button>
           </div>
         </div>
 

@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
 
-export async function ComingSoon({ page }: { page: "cart" | "wishlist" | "login" }) {
+export async function ComingSoon({ page }: { page: "checkout" | "wishlist" | "login" }) {
   const t = await getTranslations("soon");
   return (
     <main className="grain mx-auto flex min-h-[60svh] max-w-xl flex-col items-center justify-center gap-5 px-4 py-20 text-center">

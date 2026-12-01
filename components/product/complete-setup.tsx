@@ -8,12 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "@/lib/i18n/navigation";
 import { useMoney } from "@/components/providers/store-provider";
+import { useCart } from "@/components/cart/cart-provider";
 
-type Item = { slug: string; name: string; price: number; image: string | null };
+type Item = { slug: string; name: string; price: number; image: string | null; variantId: string };
 
 export function CompleteSetup({ main, extras }: { main: Item; extras: Item[] }) {
   const t = useTranslations("product");
   const { format } = useMoney();
+  const { addMany, pending } = useCart();
   const [on, setOn] = useState<Record<string, boolean>>(() => Object.fromEntries(extras.map((e) => [e.slug, true])));
   const chosen = [main, ...extras.filter((e) => on[e.slug])];
   const total = chosen.reduce((s, x) => s + x.price, 0);
@@ -51,8 +53,7 @@ export function CompleteSetup({ main, extras }: { main: Item; extras: Item[] }) 
         <div className="space-y-3 lg:w-64">
           <p className="text-sm text-pebble-400">{t("bundle.total", { count: chosen.length })}</p>
           <p className="font-mono text-3xl">{format(total)}</p>
-          <Button className="w-full" disabled title={t("cartSoon")}>{t("bundle.add")}</Button>
-          <p className="text-xs text-pebble-400">{t("cartSoon")}</p>
+          <Button className="w-full" disabled={pending} onClick={() => addMany(chosen.map((c) => c.variantId))}>{t("bundle.add")}</Button>
         </div>
       </div>
     </section>

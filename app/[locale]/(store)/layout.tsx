@@ -8,16 +8,21 @@ import { StoreProvider } from "@/components/providers/store-provider";
 import { QuickViewHost } from "@/components/catalog/quick-view";
 import { getCatalog } from "@/lib/data/catalog";
 import { getCurrency } from "@/lib/data/currency";
+import { buildCartView } from "@/lib/cart/service";
+import { CartProvider } from "@/components/cart/cart-provider";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { Toaster } from "sonner";
 import type { Locale } from "@/lib/i18n/routing";
 
 export default async function StoreLayout({ children }: LayoutProps<"/[locale]">) {
   const locale = (await getLocale()) as Locale;
-  const [snap, currency, t] = await Promise.all([getCatalog(locale), getCurrency(), getTranslations("common")]);
+  const [snap, currency, t, cart] = await Promise.all([getCatalog(locale), getCurrency(), getTranslations("common"), buildCartView(locale)]);
 
   return (
     <StoreProvider
       value={{ currency, usdRate: snap.settings.usdRate, freeShippingThreshold: snap.settings.freeShippingThreshold }}
     >
+      <CartProvider initial={cart}>
       <a
         href="#main"
         className="sr-only z-[70] rounded-full bg-aqua-400 px-4 py-2 text-abyss-950 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -33,6 +38,9 @@ export default async function StoreLayout({ children }: LayoutProps<"/[locale]">
       <ConsentManager />
       <ConsentScripts />
       <QuickViewHost />
+      <CartDrawer />
+      <Toaster theme="dark" position="top-center" toastOptions={{ style: { background: "#0c2a30", border: "1px solid rgb(238 246 244 / 0.12)", color: "#eef6f4" } }} />
+      </CartProvider>
     </StoreProvider>
   );
 }

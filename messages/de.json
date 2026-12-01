@@ -60,7 +60,8 @@
     "title": "NORDKANTE — Outdoor- & Angelausrüstung",
     "description": "Hochwertiges Angelzubehör, Zelte, Schlafsäcke und Wanderausrüstung. Ausrüstung für die stillen Stunden.",
     "catalog": "Alle Ausrüstung",
-    "catalogDescription": "Angelruten, Rollen, Köder, Zelte, Schlafsäcke, Rucksäcke und Trail-Ausrüstung — ausgewählt für die stillen Stunden."
+    "catalogDescription": "Angelruten, Rollen, Köder, Zelte, Schlafsäcke, Rucksäcke und Trail-Ausrüstung — ausgewählt für die stillen Stunden.",
+    "cart": "Warenkorb"
   },
   "home": {
     "placeholder": {
@@ -347,7 +348,6 @@
     "quickView": "Schnellansicht",
     "quickViewOf": "Schnellansicht: {name}",
     "addToCart": "In den Warenkorb",
-    "cartSoon": "Der Warenkorb folgt im nächsten Update",
     "addToWishlist": "Zur Merkliste",
     "viewDetails": "Alle Details ansehen",
     "from": "ab {price}",
@@ -489,7 +489,68 @@
     "reviewsLink": "Bewertungen lesen",
     "noRating": "Noch keine Bewertungen"
   },
-  "cart": {},
+  "cart": {
+    "title": "Dein Warenkorb",
+    "empty": {
+      "title": "Dein Warenkorb ist leer",
+      "body": "Gute Ausrüstung wartet in der Ausrüstungskammer.",
+      "cta": "Zur Ausrüstungskammer"
+    },
+    "viewCart": "Warenkorb ansehen",
+    "checkout": "Zur Kasse",
+    "continue": "Weiter einkaufen",
+    "remove": "{name} entfernen",
+    "quantityOf": "Menge von {name}",
+    "each": "je {price}",
+    "maxReached": "Max. {count} verfügbar",
+    "freeShipping": {
+      "remaining": "Noch {amount} bis zum kostenlosen Versand",
+      "reached": "Kostenloser Versand freigeschaltet"
+    },
+    "upsell": "Passt gut dazu",
+    "add": "Hinzufügen",
+    "summary": {
+      "title": "Bestellübersicht",
+      "subtotal": "Zwischensumme",
+      "discount": "Rabatt ({code})",
+      "shipping": "Versand",
+      "free": "Kostenlos",
+      "vat": "inkl. {rate} % MwSt.",
+      "total": "Gesamtsumme",
+      "vatNote": "Die MwSt. wird im Checkout für dein Lieferland berechnet.",
+      "chargedInEur": "Die Abrechnung erfolgt in EUR."
+    },
+    "promo": {
+      "label": "Gutscheincode",
+      "apply": "Einlösen",
+      "remove": "Code {code} entfernen",
+      "applied": "Code {code} eingelöst",
+      "errors": {
+        "INVALID": "Diesen Code gibt es nicht.",
+        "NOT_STARTED": "Dieser Code ist noch nicht aktiv.",
+        "EXPIRED": "Dieser Code ist abgelaufen.",
+        "USAGE_LIMIT": "Dieser Code wurde bereits zu oft eingelöst.",
+        "MIN_NOT_REACHED": "Mindestbestellwert für diesen Code: {amount}."
+      }
+    },
+    "toast": {
+      "added": "{name} liegt im Warenkorb",
+      "addedMany": "Artikel liegen im Warenkorb"
+    },
+    "errors": {
+      "OUT_OF_STOCK": "{count, plural, =0 {Leider ausverkauft.} other {Nur noch {count} auf Lager.}}",
+      "UNAVAILABLE": "Dieser Artikel ist nicht mehr verfügbar.",
+      "RATE_LIMITED": "Zu viele Anfragen — bitte kurz warten.",
+      "INVALID": "Mit dieser Anfrage stimmte etwas nicht.",
+      "CART_UNAVAILABLE": "Der Warenkorb ist vorübergehend nicht verfügbar."
+    },
+    "warnings": {
+      "reduced": "{name}: Menge auf {available} reduziert — nur noch {available} verfügbar.",
+      "removed": "{name} ist nicht mehr verfügbar und wurde entfernt.",
+      "priceChanged": "{name}: Preis von {from} auf {to} geändert."
+    },
+    "checkoutSoon": "Der Checkout folgt im nächsten Update."
+  },
   "checkout": {},
   "account": {},
   "cookies": {
@@ -724,10 +785,6 @@
     }
   },
   "soon": {
-    "cart": {
-      "title": "Dein Warenkorb",
-      "body": "Der Warenkorb folgt im nächsten Update. Stöbere bis dahin in der Ausrüstungskammer."
-    },
     "wishlist": {
       "title": "Merkliste",
       "body": "Favoriten speichern kommt zusammen mit den Kundenkonten."
@@ -736,6 +793,10 @@
       "title": "Konto",
       "body": "Anmeldung und Kundenkonten folgen in einem der nächsten Updates."
     },
-    "cta": "Zur Ausrüstungskammer"
+    "cta": "Zur Ausrüstungskammer",
+    "checkout": {
+      "title": "Kasse",
+      "body": "Der Checkout folgt im nächsten Update. Dein Warenkorb bleibt gespeichert."
+    }
   }
 }

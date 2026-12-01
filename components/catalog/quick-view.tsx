@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Loader2 } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { Link } from "@/lib/i18n/navigation";
 import { useUI } from "@/store/ui";
 import { Price } from "@/components/product/price";
@@ -69,10 +70,13 @@ export function QuickViewHost() {
                 {t("sku")}: {variant.sku}
               </p>
               <div className="mt-auto flex flex-col gap-2">
-                <Button size="lg" disabled title={t("cartSoon")}>
-                  {state === "out_of_stock" ? t("notifyMe") : t("addToCart")}
-                </Button>
-                <p className="text-center text-xs text-muted-foreground">{t("cartSoon")}</p>
+                {state === "out_of_stock" ? (
+                  <Button size="lg" variant="outline" asChild>
+                    <Link href={`/product/${product.slug}`} onClick={closeQuickView}>{t("notifyMe")}</Link>
+                  </Button>
+                ) : (
+                  <AddToCartButton variantId={variant.id} name={product.name} />
+                )}
                 <Link href={`/product/${product.slug}`} onClick={closeQuickView} className="text-center text-sm text-aqua-400 underline-offset-4 hover:underline">
                   {t("viewDetails")}
                 </Link>

@@ -62,7 +62,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
     .filter((x) => x.rootCategorySlug === p.rootCategorySlug && x.categorySlug !== p.categorySlug && productStock(x).total > 0)
     .sort((a, b) => b.soldCount - a.soldCount)
     .slice(0, 2)
-    .map((x) => ({ slug: x.slug, name: x.name, price: x.price, image: x.images[0]?.url ?? null }));
+    .map((x) => ({ slug: x.slug, name: x.name, price: x.price, image: x.images[0]?.url ?? null, variantId: (x.variants.find((v) => v.stock > 0) ?? x.variants[0]).id }));
 
   const stock = productStock(p);
   const abs = (u: string) => (u.startsWith("http") ? u : `${brand.url}${u}`);
@@ -130,7 +130,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
         </section>
       )}
 
-      <CompleteSetup main={{ slug: p.slug, name: p.name, price: p.price, image: p.images[0]?.url ?? null }} extras={setupExtras} />
+      <CompleteSetup main={{ slug: p.slug, name: p.name, price: p.price, image: p.images[0]?.url ?? null, variantId: (p.variants.find((v) => v.stock > 0) ?? p.variants[0]).id }} extras={setupExtras} />
 
       <ProductReviews items={reviews.items} breakdown={reviews.breakdown} average={reviews.average} total={reviews.total} />
 

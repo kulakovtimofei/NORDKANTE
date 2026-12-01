@@ -11,6 +11,7 @@ import { useLiveStock } from "@/lib/data/use-live-stock";
 import { variantStockState, type CatalogProduct, type CatalogVariant } from "@/lib/catalog/types";
 import { formatNumber } from "@/lib/format/money";
 import { requestStockNotification } from "@/actions/notify";
+import { AddToCartButton } from "@/components/cart/add-to-cart-button";
 import { Gallery } from "./gallery";
 import { Price } from "./price";
 import { Stars } from "./stars";
@@ -163,10 +164,9 @@ export function ProductDetail({ product, specLabels }: { product: CatalogProduct
                   <Plus className="size-4" />
                 </button>
               </div>
-              <Button size="lg" className="order-last h-12 min-w-0 shrink basis-full whitespace-normal sm:order-none sm:flex-1 sm:basis-40" disabled title={t("cartSoon")}>{t("addToCart")}</Button>
+              <AddToCartButton variantId={variant.id} quantity={quantity} name={product.name} className="order-last h-12 min-w-0 shrink basis-full whitespace-normal sm:order-none sm:flex-1 sm:basis-40" />
               <Button size="lg" variant="ghost" className="ml-auto h-12 sm:ml-0" aria-label={t("addToWishlist")}><Heart /></Button>
             </div>
-            <p className="text-xs text-pebble-400">{t("cartSoon")}</p>
           </div>
         )}
 
@@ -238,7 +238,7 @@ export function ProductDetail({ product, specLabels }: { product: CatalogProduct
             <p className="truncate text-sm font-semibold">{product.name}</p>
             <Price price={variant.price} compareAt={product.compareAt} />
           </div>
-          <Button disabled tabIndex={showSticky ? 0 : -1} title={t("cartSoon")}>{t("addToCart")}</Button>
+          <AddToCartButton variantId={variant.id} quantity={quantity} name={product.name} size="default" tabIndex={showSticky ? 0 : -1} />
         </div>
       </div>
     </div>
