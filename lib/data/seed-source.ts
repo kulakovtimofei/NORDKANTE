@@ -43,6 +43,11 @@ export function seedSnapshot(locale: Locale): CatalogSnapshot {
       usdRate: 1.08,
       homeCountry: "DE",
       homeVatRate: vatRates.DE,
+      vatRates,
+      shippingCountries: Object.keys(vatRates),
+      paymentMethods: ["cash_on_delivery", "bank_transfer"],
+      bankDetails: { account_holder: "NORDKANTE Outdoor GmbH (placeholder)", iban: "DE00 0000 0000 0000 0000 00", bic: "XXXXDEXXXXX" },
+      storeEmail: "hello@nordkante.example",
     },
     products: products.map((p) => {
       const [name, description, features] = p.copy[locale];

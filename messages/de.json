@@ -61,7 +61,12 @@
     "description": "Hochwertiges Angelzubehör, Zelte, Schlafsäcke und Wanderausrüstung. Ausrüstung für die stillen Stunden.",
     "catalog": "Alle Ausrüstung",
     "catalogDescription": "Angelruten, Rollen, Köder, Zelte, Schlafsäcke, Rucksäcke und Trail-Ausrüstung — ausgewählt für die stillen Stunden.",
-    "cart": "Warenkorb"
+    "cart": "Warenkorb",
+    "checkout": "Kasse",
+    "login": "Anmelden",
+    "register": "Konto erstellen",
+    "account": "Mein Konto",
+    "order": "Bestellung bestätigt"
   },
   "home": {
     "placeholder": {
@@ -548,11 +553,133 @@
       "reduced": "{name}: Menge auf {available} reduziert — nur noch {available} verfügbar.",
       "removed": "{name} ist nicht mehr verfügbar und wurde entfernt.",
       "priceChanged": "{name}: Preis von {from} auf {to} geändert."
-    },
-    "checkoutSoon": "Der Checkout folgt im nächsten Update."
+    }
   },
-  "checkout": {},
-  "account": {},
+  "checkout": {
+    "title": "Kasse",
+    "steps": {
+      "contact": "Kontakt",
+      "shipping": "Versand",
+      "payment": "Zahlung",
+      "review": "Prüfen"
+    },
+    "stepOf": "Schritt {n} von {total}",
+    "next": "Weiter",
+    "back": "Zurück",
+    "edit": "Ändern",
+    "contact": {
+      "email": "E-Mail-Adresse",
+      "guest": "Du bestellst als Gast.",
+      "haveAccount": "Schon ein Konto? Anmelden",
+      "createAccount": "Lege nach der Bestellung ein Konto an, um sie jederzeit zu verfolgen.",
+      "loggedIn": "Angemeldet als {email}"
+    },
+    "address": {
+      "name": "Vor- und Nachname",
+      "street": "Straße und Hausnummer",
+      "postalCode": "PLZ",
+      "city": "Ort",
+      "country": "Land",
+      "phone": "Telefon (optional, für den Kurier)",
+      "saved": "Gespeicherte Adressen"
+    },
+    "shippingMethod": {
+      "label": "Versandart",
+      "standard": "Standard (2–5 Werktage)",
+      "express": "Express (1–2 Werktage)"
+    },
+    "payment": {
+      "label": "Zahlungsart",
+      "bank_transfer": "Banküberweisung (Vorkasse)",
+      "bank_transferHint": "Wir reservieren deine Artikel und versenden nach Zahlungseingang. Die Bankdaten erhältst du auf der nächsten Seite und per E-Mail.",
+      "cash_on_delivery": "Nachnahme",
+      "cash_on_deliveryHint": "Du bezahlst beim Kurier, wenn dein Paket ankommt.",
+      "stripe": "Karte",
+      "stripeHint": "Kartenzahlung folgt in Kürze."
+    },
+    "review": {
+      "shipTo": "Lieferadresse",
+      "contact": "Kontakt",
+      "method": "Versand & Zahlung",
+      "note": "Anmerkung (optional)",
+      "terms": "Ich habe die <terms></terms> und die <withdrawal></withdrawal> gelesen.",
+      "termsLink": "AGB",
+      "withdrawalLink": "Widerrufsbelehrung",
+      "place": "Zahlungspflichtig bestellen",
+      "placing": "Bestellung wird aufgegeben…"
+    },
+    "summary": {
+      "toggle": "Bestellübersicht anzeigen ({total})",
+      "vat": "inkl. {rate} % MwSt. ({country})",
+      "vatPending": "Die MwSt. für dein Land siehst du nach Eingabe der Lieferadresse."
+    },
+    "empty": "Dein Warenkorb ist leer — noch nichts zu bezahlen.",
+    "errors": {
+      "email": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "name": "Bitte gib deinen vollständigen Namen ein.",
+      "street": "Bitte gib Straße und Hausnummer ein.",
+      "postalCode": "Diese PLZ passt nicht zum gewählten Land.",
+      "city": "Bitte gib deinen Ort ein.",
+      "country": "Bitte wähle ein Land.",
+      "phone": "Bitte gib eine gültige Telefonnummer ein.",
+      "payment": "Bitte wähle eine Zahlungsart.",
+      "terms": "Bitte bestätige AGB und Widerrufsbelehrung.",
+      "note": "Die Anmerkung ist zu lang (max. 500 Zeichen)."
+    },
+    "placeErrors": {
+      "INSUFFICIENT_STOCK": "Einige Artikel sind nicht mehr in der gewünschten Menge verfügbar. Dein Warenkorb wurde aktualisiert — es wurde nichts berechnet.",
+      "stockItem": "{name}: nur noch {available} verfügbar (gewünscht: {requested})",
+      "CART_EMPTY": "Dein Warenkorb ist leer.",
+      "CART_NOT_FOUND": "Dein Warenkorb ist abgelaufen. Bitte füge die Artikel erneut hinzu.",
+      "UNSUPPORTED_COUNTRY": "In dieses Land liefern wir noch nicht.",
+      "PAYMENT_METHOD_DISABLED": "Diese Zahlungsart ist gerade nicht verfügbar.",
+      "PROMO": "Dein Gutscheincode ist nicht mehr gültig. Bitte prüfe den Warenkorb.",
+      "RATE_LIMITED": "Zu viele Versuche — bitte warte ein paar Minuten.",
+      "UNAVAILABLE": "Bestellen ist vorübergehend nicht möglich. Bitte versuche es später erneut.",
+      "INVALID": "Bitte prüfe die markierten Felder."
+    }
+  },
+  "account": {
+    "title": "Mein Konto",
+    "hello": "Hallo, {name}",
+    "nav": {
+      "overview": "Übersicht",
+      "orders": "Bestellungen",
+      "addresses": "Adressen",
+      "profile": "Profil",
+      "wishlist": "Merkliste",
+      "admin": "Admin"
+    },
+    "logout": "Abmelden",
+    "orders": {
+      "empty": "Noch keine Bestellungen — der Weg beginnt in der Ausrüstungskammer.",
+      "number": "Bestellung",
+      "date": "Datum",
+      "status": "Status",
+      "total": "Summe",
+      "view": "Ansehen"
+    },
+    "profile": {
+      "save": "Änderungen speichern",
+      "saved": "Gespeichert.",
+      "language": "Bevorzugte Sprache",
+      "phone": "Telefon",
+      "delete": {
+        "title": "Konto löschen",
+        "body": "Wir löschen dein Konto und deine Daten — außer dem, was wir gesetzlich aufbewahren müssen (z. B. Rechnungen).",
+        "submit": "Löschung beantragen",
+        "done": "Löschung beantragt. Wir bestätigen per E-Mail innerhalb von 30 Tagen."
+      }
+    },
+    "addresses": {
+      "empty": "Noch keine gespeicherten Adressen. Sie werden bei der Bestellung gespeichert.",
+      "default": "Standard",
+      "delete": "Adresse löschen"
+    },
+    "wishlist": {
+      "empty": "Deine Merkliste ist leer. Tippe auf das Herz eines Produkts, um es zu speichern."
+    }
+  },
   "cookies": {
     "bannerTitle": "Cookies – ehrlich erklärt",
     "bannerText": "Wir verwenden Cookies und ähnliche Technologien. Notwendige sorgen dafür, dass der Shop funktioniert (Warenkorb, Sprache, Login). Mit deiner Einwilligung nutzen wir außerdem Präferenz-, Statistik- und Marketing-Dienste. Du kannst diese ohne Nachteile ablehnen und deine Auswahl jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.",
@@ -784,19 +911,93 @@
       }
     }
   },
-  "soon": {
-    "wishlist": {
-      "title": "Merkliste",
-      "body": "Favoriten speichern kommt zusammen mit den Kundenkonten."
+  "order": {
+    "success": {
+      "title": "Danke für deine Bestellung!",
+      "subtitle": "Bestellung {number} ist bestätigt. Eine Bestätigung ist unterwegs an {email}.",
+      "bankTitle": "Bitte überweise den Gesamtbetrag",
+      "bankBody": "Gib deine Bestellnummer als Verwendungszweck an. Wir versenden nach Zahlungseingang.",
+      "codBody": "Bezahle {amount} beim Kurier, wenn dein Paket ankommt.",
+      "holder": "Kontoinhaber",
+      "reference": "Verwendungszweck",
+      "amount": "Betrag",
+      "track": "Bestellung verfolgen",
+      "bookmark": "Speichere diese Seite, um den Status später zu prüfen.",
+      "continue": "Weiter einkaufen",
+      "createAccount": "Lege ein Konto an, um alle Bestellungen an einem Ort zu sehen."
     },
+    "items": "Artikel",
+    "notFound": "Diese Bestellung wurde nicht gefunden oder der Link ist abgelaufen.",
+    "status": {
+      "pending_payment": "Zahlung ausstehend",
+      "paid": "Bezahlt",
+      "processing": "In Bearbeitung",
+      "shipped": "Versendet",
+      "delivered": "Zugestellt",
+      "cancelled": "Storniert",
+      "refunded": "Erstattet"
+    }
+  },
+  "email": {
+    "order": {
+      "subject": "Deine NORDKANTE-Bestellung {number}",
+      "greeting": "Hallo {name},",
+      "intro": "danke für deine Bestellung {number}. Hier ist die Übersicht:",
+      "total": "Gesamt",
+      "vat": "inkl. {rate} % MwSt.: {amount}",
+      "bankTransfer": "Bitte überweise den Gesamtbetrag mit deiner Bestellnummer als Verwendungszweck. Wir versenden nach Zahlungseingang.",
+      "cod": "Du bezahlst beim Kurier bei Lieferung.",
+      "track": "Bestellung verfolgen: {link}"
+    }
+  },
+  "auth": {
     "login": {
-      "title": "Konto",
-      "body": "Anmeldung und Kundenkonten folgen in einem der nächsten Updates."
+      "title": "Willkommen zurück",
+      "subtitle": "Melde dich an, um Bestellungen, Adressen und Merkliste zu sehen.",
+      "password": "Passwort",
+      "submit": "Anmelden",
+      "magic": "Login-Link per E-Mail",
+      "magicSent": "Schau in dein Postfach — falls ein Konto existiert, haben wir einen Login-Link gesendet.",
+      "or": "oder",
+      "forgot": "Passwort vergessen?",
+      "noAccount": "Neu hier? Konto erstellen"
     },
-    "cta": "Zur Ausrüstungskammer",
-    "checkout": {
-      "title": "Kasse",
-      "body": "Der Checkout folgt im nächsten Update. Dein Warenkorb bleibt gespeichert."
+    "register": {
+      "title": "Konto erstellen",
+      "subtitle": "Schnellerer Checkout, Sendungsverfolgung und eine Merkliste, die dir folgt.",
+      "name": "Vor- und Nachname",
+      "passwordHint": "Mindestens 8 Zeichen.",
+      "terms": "Ich akzeptiere die <terms></terms> und habe die <privacy></privacy> gelesen.",
+      "termsLink": "AGB",
+      "privacyLink": "Datenschutzerklärung",
+      "submit": "Konto erstellen",
+      "check": "Fast geschafft — bestätige deine E-Mail-Adresse über den Link, den wir gerade gesendet haben.",
+      "haveAccount": "Schon ein Konto? Anmelden"
+    },
+    "forgot": {
+      "title": "Passwort zurücksetzen",
+      "subtitle": "Wir senden dir einen Link, um ein neues Passwort zu wählen.",
+      "submit": "Link senden",
+      "sent": "Falls ein Konto mit dieser E-Mail existiert, ist ein Link unterwegs."
+    },
+    "reset": {
+      "title": "Neues Passwort wählen",
+      "submit": "Passwort speichern"
+    },
+    "email": "E-Mail-Adresse",
+    "unavailable": "Konten benötigen die Shop-Datenbank und sind in dieser Vorschau nicht verfügbar.",
+    "linkError": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+    "errors": {
+      "INVALID_CREDENTIALS": "E-Mail oder Passwort ist falsch.",
+      "EMAIL_NOT_CONFIRMED": "Bitte bestätige zuerst deine E-Mail-Adresse.",
+      "RATE_LIMITED": "Zu viele Versuche — bitte warte ein paar Minuten.",
+      "INVALID_EMAIL": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "WEAK_PASSWORD": "Bitte verwende mindestens 8 Zeichen.",
+      "INVALID_NAME": "Bitte gib deinen Namen ein.",
+      "TERMS": "Bitte akzeptiere die AGB.",
+      "SESSION_EXPIRED": "Dein Link ist abgelaufen. Bitte fordere einen neuen an.",
+      "UNAVAILABLE": "Konten sind gerade nicht verfügbar.",
+      "GENERIC": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
     }
   }
 }

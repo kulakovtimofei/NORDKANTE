@@ -104,11 +104,17 @@ class SupabaseCartStore implements CartStore {
 /* ── In-memory (local preview without Supabase, e2e) ──────────────────────── */
 
 type MemCart = { lines: Map<string, StoredLine>; promo: string | null; touched: number };
-const g = globalThis as unknown as { __nkCarts?: Map<string, MemCart>; __nkRate?: Map<string, { n: number; until: number }> };
+const g = globalThis as unknown as {
+  __nkCarts?: Map<string, MemCart>;
+  __nkRate?: Map<string, { n: number; until: number }>;
+  __nkSold?: Map<string, number>;
+};
 const carts = (g.__nkCarts ??= new Map());
 const rate = (g.__nkRate ??= new Map());
+/** In-memory sold quantities per variant (local preview/e2e) so stock really goes down. */
+export const memorySold = (g.__nkSold ??= new Map<string, number>());
 
-class MemoryCartStore implements CartStore {
+export class MemoryCartStore implements CartStore {
   kind = "memory" as const;
   async createCart() {
     const token = newToken();
@@ -118,6 +124,13 @@ class MemoryCartStore implements CartStore {
       for (const [k] of oldest) carts.delete(k);
     }
     return token;
+  }
+  async clear(token: string) {
+    const c = carts.get(token);
+    if (c) {
+      c.lines.clear();
+      c.promo = null;
+    }
   }
   async read(token: string) {
     const c = carts.get(token);
@@ -141,7 +154,9 @@ class MemoryCartStore implements CartStore {
   }
   async variantInfo(ids: string[], snap: CatalogSnapshot) {
     const map = new Map<string, VariantInfo>();
-    for (const p of snap.products) for (const v of p.variants) if (ids.includes(v.id)) map.set(v.id, { id: v.id, price: v.price, stock: v.stock, active: true });
+    for (const p of snap.products)
+      for (const v of p.variants)
+        if (ids.includes(v.id)) map.set(v.id, { id: v.id, price: v.price, stock: Math.max(0, v.stock - (memorySold.get(v.id) ?? 0)), active: true });
     return map;
   }
   async rateLimit(key: string, max: number, windowSeconds: number) {

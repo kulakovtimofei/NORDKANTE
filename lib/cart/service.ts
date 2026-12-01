@@ -31,7 +31,10 @@ const emptyTotals = (threshold: number) =>
  * Loads the cart, re-validates every line against CURRENT stock and prices (server truth),
  * persists any automatic adjustments and returns a display-ready view with totals.
  */
-export async function buildCartView(locale: Locale, opts: { store?: CartStore | null; token?: string | null } = {}): Promise<CartView> {
+export async function buildCartView(
+  locale: Locale,
+  opts: { store?: CartStore | null; token?: string | null; country?: string; shippingMethod?: "standard" | "express" } = {},
+): Promise<CartView> {
   const store = opts.store === undefined ? getCartStore() : opts.store;
   const snap = await getCatalog(locale);
   const shipping = {
@@ -92,7 +95,18 @@ export async function buildCartView(locale: Locale, opts: { store?: CartStore | 
     promo,
     shipping,
     homeVatRate: snap.settings.homeVatRate,
+    destVatRate: opts.country ? snap.settings.vatRates[opts.country] : undefined,
+    shippingMethod: opts.shippingMethod,
   });
+  if (opts.country && snap.settings.vatRates[opts.country] !== undefined) {
+    // Line prices re-grossed for the destination country (display only; place_order recomputes).
+    const home = snap.settings.homeVatRate;
+    const dest = snap.settings.vatRates[opts.country];
+    for (const i of items) {
+      i.unitPrice = Math.round((i.unitPrice * (100 + dest)) / (100 + home));
+      i.lineTotal = i.unitPrice * i.quantity;
+    }
+  }
   return {
     available: true,
     items,

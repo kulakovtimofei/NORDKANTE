@@ -66,6 +66,11 @@ export type StoreSettings = {
   usdRate: number;
   homeCountry: string;
   homeVatRate: number;
+  vatRates: Record<string, number>;
+  shippingCountries: string[];
+  paymentMethods: ("stripe" | "cash_on_delivery" | "bank_transfer")[];
+  bankDetails: { account_holder?: string; iban?: string; bic?: string };
+  storeEmail: string | null;
 };
 
 export type CatalogSnapshot = {

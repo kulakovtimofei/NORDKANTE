@@ -17,7 +17,7 @@ export async function GET(req: NextRequest) {
     .map((s) => snap.products.find((p) => p.slug === s))
     .filter((p) => !!p)
     .map((p) => ({
-      slug: p.slug, name: p.name, brand: p.brand, price: p.price, compareAt: p.compareAt, images: p.images,
+      id: p.id, slug: p.slug, name: p.name, brand: p.brand, price: p.price, compareAt: p.compareAt, images: p.images,
       rating: p.rating, ratingCount: p.ratingCount, badges: p.badges, model3d: p.model3d, variants: p.variants, description: "",
     }));
   return NextResponse.json(items, { headers: { "Cache-Control": "public, s-maxage=30" } });

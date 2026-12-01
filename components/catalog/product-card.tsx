@@ -2,17 +2,18 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Eye, Heart } from "lucide-react";
+import { Eye } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { Price } from "@/components/product/price";
 import { Stars } from "@/components/product/stars";
 import { useUI } from "@/store/ui";
+import { WishlistButton } from "@/components/wishlist/wishlist-provider";
 import { discountPercent, productStock, type CatalogProduct } from "@/lib/catalog/types";
 import { cn } from "@/lib/utils";
 
 export type CardProduct = Pick<
   CatalogProduct,
-  "slug" | "name" | "brand" | "price" | "compareAt" | "images" | "rating" | "ratingCount" | "badges" | "model3d" | "variants" | "description"
+  "id" | "slug" | "name" | "brand" | "price" | "compareAt" | "images" | "rating" | "ratingCount" | "badges" | "model3d" | "variants" | "description"
 >;
 
 export function ProductCard({ product, layout = "grid", priority }: { product: CardProduct; layout?: "grid" | "list"; priority?: boolean }) {
@@ -69,13 +70,11 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
         )}
 
         <div className="absolute top-2 right-2 z-10 flex flex-col gap-1.5 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
-          <button
-            type="button"
-            aria-label={t("addToWishlist")}
+          <WishlistButton
+            productId={product.id}
+            name={product.name}
             className="relative z-10 grid size-9 place-items-center rounded-full bg-abyss-950/70 backdrop-blur transition-colors hover:bg-aqua-400 hover:text-abyss-950"
-          >
-            <Heart className="size-4" />
-          </button>
+          />
           <button
             type="button"
             aria-label={t("quickViewOf", { name: product.name })}

@@ -81,6 +81,13 @@ async function fetchFromSupabase(locale: Locale): Promise<CatalogSnapshot> {
       usdRate: Number(s?.usd_rate ?? 1.08),
       homeCountry: s?.home_country ?? "DE",
       homeVatRate: Number(homeVat),
+      vatRates: Object.fromEntries((vat.data ?? []).map((v) => [v.country, Number(v.rate)])),
+      shippingCountries: (s?.shipping_countries as string[] | undefined)?.length
+        ? (s!.shipping_countries as string[])
+        : (vat.data ?? []).map((v) => v.country),
+      paymentMethods: s?.enabled_payment_methods ?? ["cash_on_delivery", "bank_transfer"],
+      bankDetails: (s?.bank_details as { account_holder?: string; iban?: string; bic?: string }) ?? {},
+      storeEmail: s?.store_email ?? null,
     },
     products: (prods.data ?? []).flatMap((p): CatalogProduct[] => {
       const t = pick(p.product_translations, locale);

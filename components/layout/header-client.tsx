@@ -12,6 +12,8 @@ import { SearchDialog } from "./search-dialog";
 import { useUI } from "@/store/ui";
 import { useMoney } from "@/components/providers/store-provider";
 import { useCart } from "@/components/cart/cart-provider";
+import { useWishlist } from "@/components/wishlist/wishlist-provider";
+import { useSession } from "@/components/providers/session-provider";
 import type { NavItem } from "@/lib/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +27,8 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
   const { format } = useMoney();
   const { cart, setDrawerOpen, bump } = useCart();
   const cartCount = cart.count;
+  const { ids: wishIds } = useWishlist();
+  const session = useSession();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -124,11 +128,14 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
             <div className="hidden min-[1400px]:block">
               <LocaleSwitcher />
             </div>
-            <Link href="/wishlist" className={cn(iconBtn, "hidden sm:grid")} aria-label={t("wishlist")}>
+            <Link href="/wishlist" className={cn(iconBtn, "hidden sm:grid")} aria-label={`${t("wishlist")} (${wishIds.size})`}>
               <Heart className="size-5" />
+              {wishIds.size > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 grid min-w-5 place-items-center rounded-full bg-buoy-500 px-1 font-mono text-[10px] font-bold text-abyss-950">{wishIds.size}</span>
+              )}
             </Link>
-            <Link href="/login" className={cn(iconBtn, "hidden sm:grid")} aria-label={t("account")}>
-              <User className="size-5" />
+            <Link href={session ? "/account" : "/login"} className={cn(iconBtn, "hidden sm:grid")} aria-label={session ? t("account") : t("login")}>
+              <User className={cn("size-5", session && "text-aqua-400")} />
             </Link>
             <button type="button" onClick={() => setDrawerOpen(true)} className={iconBtn} aria-label={t("cartCount", { count: cartCount })} data-testid="cart-button">
               <ShoppingBag className="size-5" />

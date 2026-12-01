@@ -61,7 +61,12 @@
     "description": "Premium fishing tackle, tents, sleeping bags and hiking gear. Gear for the quiet hours.",
     "catalog": "Shop all gear",
     "catalogDescription": "Fishing rods, reels, lures, tents, sleeping bags, backpacks and trail gear — curated for the quiet hours.",
-    "cart": "Cart"
+    "cart": "Cart",
+    "checkout": "Checkout",
+    "login": "Log in",
+    "register": "Create account",
+    "account": "My account",
+    "order": "Order confirmed"
   },
   "home": {
     "placeholder": {
@@ -548,11 +553,133 @@
       "reduced": "{name}: quantity reduced to {available} — only {available} left.",
       "removed": "{name} is no longer available and was removed.",
       "priceChanged": "{name}: price changed from {from} to {to}."
-    },
-    "checkoutSoon": "Checkout opens in the next update."
+    }
   },
-  "checkout": {},
-  "account": {},
+  "checkout": {
+    "title": "Checkout",
+    "steps": {
+      "contact": "Contact",
+      "shipping": "Shipping",
+      "payment": "Payment",
+      "review": "Review"
+    },
+    "stepOf": "Step {n} of {total}",
+    "next": "Continue",
+    "back": "Back",
+    "edit": "Edit",
+    "contact": {
+      "email": "Email address",
+      "guest": "You're checking out as a guest.",
+      "haveAccount": "Have an account? Log in",
+      "createAccount": "Create an account after your order to track it any time.",
+      "loggedIn": "Logged in as {email}"
+    },
+    "address": {
+      "name": "Full name",
+      "street": "Street and number",
+      "postalCode": "Postal code",
+      "city": "City",
+      "country": "Country",
+      "phone": "Phone (optional, for the courier)",
+      "saved": "Saved addresses"
+    },
+    "shippingMethod": {
+      "label": "Shipping method",
+      "standard": "Standard (2–5 working days)",
+      "express": "Express (1–2 working days)"
+    },
+    "payment": {
+      "label": "Payment method",
+      "bank_transfer": "Bank transfer (prepayment)",
+      "bank_transferHint": "We reserve your items and ship as soon as the payment arrives. Bank details follow on the next page and by email.",
+      "cash_on_delivery": "Cash on delivery",
+      "cash_on_deliveryHint": "Pay the courier when your parcel arrives.",
+      "stripe": "Card",
+      "stripeHint": "Card payments are coming soon."
+    },
+    "review": {
+      "shipTo": "Ship to",
+      "contact": "Contact",
+      "method": "Delivery & payment",
+      "note": "Note for us (optional)",
+      "terms": "I have read the <terms></terms> and the <withdrawal></withdrawal>.",
+      "termsLink": "terms and conditions",
+      "withdrawalLink": "right of withdrawal",
+      "place": "Order with obligation to pay",
+      "placing": "Placing your order…"
+    },
+    "summary": {
+      "toggle": "Show order summary ({total})",
+      "vat": "incl. {rate}% VAT ({country})",
+      "vatPending": "VAT for your country is shown after you choose the delivery address."
+    },
+    "empty": "Your cart is empty — nothing to check out yet.",
+    "errors": {
+      "email": "Please enter a valid email address.",
+      "name": "Please enter your full name.",
+      "street": "Please enter street and house number.",
+      "postalCode": "This postal code doesn't look right for the selected country.",
+      "city": "Please enter your city.",
+      "country": "Please choose a country.",
+      "phone": "Please enter a valid phone number.",
+      "payment": "Please choose a payment method.",
+      "terms": "Please confirm the terms and the right of withdrawal.",
+      "note": "The note is too long (max. 500 characters)."
+    },
+    "placeErrors": {
+      "INSUFFICIENT_STOCK": "Some items are no longer available in the requested quantity. Your cart has been updated — nothing was charged.",
+      "stockItem": "{name}: only {available} left (you wanted {requested})",
+      "CART_EMPTY": "Your cart is empty.",
+      "CART_NOT_FOUND": "Your cart has expired. Please add the items again.",
+      "UNSUPPORTED_COUNTRY": "We don't ship to this country yet.",
+      "PAYMENT_METHOD_DISABLED": "This payment method isn't available right now.",
+      "PROMO": "Your promo code is no longer valid. Please review your cart.",
+      "RATE_LIMITED": "Too many attempts — please wait a few minutes.",
+      "UNAVAILABLE": "Ordering is temporarily unavailable. Please try again later.",
+      "INVALID": "Please check the highlighted fields."
+    }
+  },
+  "account": {
+    "title": "My account",
+    "hello": "Hello, {name}",
+    "nav": {
+      "overview": "Overview",
+      "orders": "Orders",
+      "addresses": "Addresses",
+      "profile": "Profile",
+      "wishlist": "Wishlist",
+      "admin": "Admin"
+    },
+    "logout": "Log out",
+    "orders": {
+      "empty": "No orders yet — the trail starts in the gear room.",
+      "number": "Order",
+      "date": "Date",
+      "status": "Status",
+      "total": "Total",
+      "view": "View"
+    },
+    "profile": {
+      "save": "Save changes",
+      "saved": "Saved.",
+      "language": "Preferred language",
+      "phone": "Phone",
+      "delete": {
+        "title": "Delete my account",
+        "body": "We'll delete your account and personal data, except what we must keep by law (e.g. invoices).",
+        "submit": "Request deletion",
+        "done": "Deletion requested. We'll confirm by email within 30 days."
+      }
+    },
+    "addresses": {
+      "empty": "No saved addresses yet. They're saved when you order.",
+      "default": "Default",
+      "delete": "Delete address"
+    },
+    "wishlist": {
+      "empty": "Your wishlist is empty. Tap the heart on any product to save it."
+    }
+  },
   "cookies": {
     "bannerTitle": "Cookies, the honest version",
     "bannerText": "We use cookies and similar technologies. Necessary ones keep the store running (cart, language, login). With your consent we also use preference, analytics and marketing services. You can reject them without any disadvantage and change or withdraw your choice at any time via “Cookie settings” in the footer.",
@@ -785,19 +912,93 @@
       }
     }
   },
-  "soon": {
-    "wishlist": {
-      "title": "Wishlist",
-      "body": "Saving favourites arrives together with accounts."
+  "order": {
+    "success": {
+      "title": "Thank you!",
+      "subtitle": "Order {number} is confirmed. A confirmation is on its way to {email}.",
+      "bankTitle": "Please transfer the total",
+      "bankBody": "Use your order number as the reference. We ship as soon as the payment arrives.",
+      "codBody": "Pay {amount} to the courier when your parcel arrives.",
+      "holder": "Account holder",
+      "reference": "Reference",
+      "amount": "Amount",
+      "track": "Track your order",
+      "bookmark": "Bookmark this page to check the status later.",
+      "continue": "Continue shopping",
+      "createAccount": "Create an account to see all your orders in one place."
     },
+    "items": "Items",
+    "notFound": "We couldn't find this order, or the link has expired.",
+    "status": {
+      "pending_payment": "Awaiting payment",
+      "paid": "Paid",
+      "processing": "Processing",
+      "shipped": "Shipped",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    }
+  },
+  "email": {
+    "order": {
+      "subject": "Your NORDKANTE order {number}",
+      "greeting": "Hi {name},",
+      "intro": "thank you for your order {number}. Here's a summary:",
+      "total": "Total",
+      "vat": "incl. {rate}% VAT: {amount}",
+      "bankTransfer": "Please transfer the total using your order number as reference. We ship once the payment arrives.",
+      "cod": "You'll pay the courier on delivery.",
+      "track": "Track your order: {link}"
+    }
+  },
+  "auth": {
     "login": {
-      "title": "Account",
-      "body": "Sign-in and accounts arrive in an upcoming update."
+      "title": "Welcome back",
+      "subtitle": "Log in to see your orders, addresses and wishlist.",
+      "password": "Password",
+      "submit": "Log in",
+      "magic": "Email me a login link",
+      "magicSent": "Check your inbox — if an account exists, we've sent a login link.",
+      "or": "or",
+      "forgot": "Forgot password?",
+      "noAccount": "New here? Create an account"
     },
-    "cta": "Browse the gear room",
-    "checkout": {
-      "title": "Checkout",
-      "body": "Checkout opens in the next update. Your cart is saved."
+    "register": {
+      "title": "Create an account",
+      "subtitle": "Faster checkout, order tracking and a wishlist that follows you.",
+      "name": "Full name",
+      "passwordHint": "At least 8 characters.",
+      "terms": "I accept the <terms></terms> and have read the <privacy></privacy>.",
+      "termsLink": "terms",
+      "privacyLink": "privacy policy",
+      "submit": "Create account",
+      "check": "Almost done — confirm your email address via the link we just sent.",
+      "haveAccount": "Already have an account? Log in"
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "subtitle": "We'll email you a link to choose a new password.",
+      "submit": "Send reset link",
+      "sent": "If an account exists for this email, a reset link is on its way."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "submit": "Save password"
+    },
+    "email": "Email address",
+    "unavailable": "Accounts need the store database. They're not available in this preview.",
+    "linkError": "That link is invalid or has expired. Please request a new one.",
+    "errors": {
+      "INVALID_CREDENTIALS": "Email or password is incorrect.",
+      "EMAIL_NOT_CONFIRMED": "Please confirm your email address first.",
+      "RATE_LIMITED": "Too many attempts — please wait a few minutes.",
+      "INVALID_EMAIL": "Please enter a valid email address.",
+      "WEAK_PASSWORD": "Please use at least 8 characters.",
+      "INVALID_NAME": "Please enter your name.",
+      "TERMS": "Please accept the terms.",
+      "SESSION_EXPIRED": "Your reset link has expired. Please request a new one.",
+      "UNAVAILABLE": "Accounts are not available right now.",
+      "GENERIC": "Something went wrong. Please try again."
     }
   }
 }

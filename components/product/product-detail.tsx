@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useFormatter, useLocale, useTranslations } from "next-intl";
-import { Box, Heart, ImageIcon, Minus, Plus, Radio, Truck, Video } from "lucide-react";
+import { Box, ImageIcon, Minus, Plus, Radio, Truck, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useMoney, useStore } from "@/components/providers/store-provider";
@@ -12,6 +12,7 @@ import { variantStockState, type CatalogProduct, type CatalogVariant } from "@/l
 import { formatNumber } from "@/lib/format/money";
 import { requestStockNotification } from "@/actions/notify";
 import { AddToCartButton } from "@/components/cart/add-to-cart-button";
+import { WishlistButton } from "@/components/wishlist/wishlist-provider";
 import { Gallery } from "./gallery";
 import { Price } from "./price";
 import { Stars } from "./stars";
@@ -165,7 +166,7 @@ export function ProductDetail({ product, specLabels }: { product: CatalogProduct
                 </button>
               </div>
               <AddToCartButton variantId={variant.id} quantity={quantity} name={product.name} className="order-last h-12 min-w-0 shrink basis-full whitespace-normal sm:order-none sm:flex-1 sm:basis-40" />
-              <Button size="lg" variant="ghost" className="ml-auto h-12 sm:ml-0" aria-label={t("addToWishlist")}><Heart /></Button>
+              <WishlistButton productId={product.id} name={product.name} iconClassName="size-5" className="ml-auto grid h-12 w-14 place-items-center rounded-full border border-current/30 hover:bg-foreground/10 sm:ml-0" />
             </div>
           </div>
         )}

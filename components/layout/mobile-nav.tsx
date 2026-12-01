@@ -9,12 +9,14 @@ import type { NavItem } from "@/lib/data/navigation";
 import { LocaleSwitcher } from "./locale-switcher";
 import { CurrencySwitcher } from "./currency-switcher";
 import { Logo } from "./logo";
+import { useSession } from "@/components/providers/session-provider";
 
 export function MobileNav({ nav }: { nav: NavItem[] }) {
   const t = useTranslations("nav");
   const tc = useTranslations("common");
   const { mobileNavOpen, setMobileNavOpen } = useUI();
   const close = () => setMobileNavOpen(false);
+  const session = useSession();
 
   return (
     <Dialog open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
@@ -69,8 +71,8 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
               </Link>
             </li>
             <li>
-              <Link href="/login" onClick={close} className="block py-3 text-base">
-                {t("login")}
+              <Link href={session ? "/account" : "/login"} onClick={close} className="block py-3 text-base">
+                {session ? t("account") : t("login")}
               </Link>
             </li>
           </ul>

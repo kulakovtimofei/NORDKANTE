@@ -118,3 +118,12 @@ export async function removePromoCode(input: unknown): Promise<CartActionResult>
   if (store && token) await store.setPromo(token, null);
   return { ok: true, cart: await buildCartView(lc, { store, token }) };
 }
+
+/** Server-computed totals for the checkout summary (destination VAT + shipping method). */
+export async function checkoutPreview(input: unknown): Promise<CartActionResult> {
+  const p = z
+    .object({ locale, country: z.string().length(2).toUpperCase().optional(), shippingMethod: z.enum(["standard", "express"]).optional() })
+    .safeParse(input);
+  if (!p.success) return fail("en", { code: "INVALID" });
+  return { ok: true, cart: await buildCartView(p.data.locale, { country: p.data.country, shippingMethod: p.data.shippingMethod }) };
+}

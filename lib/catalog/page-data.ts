@@ -26,7 +26,7 @@ export async function loadCatalogPage(locale: Locale, params: Record<string, str
       .sort((a, b) => a.sortOrder - b.sortOrder)
       .map((c) => ({ slug: c.slug, name: c.name, parentSlug: c.parentSlug })),
     items: result.items.map((p) => ({
-      slug: p.slug, name: p.name, brand: p.brand, price: p.price, compareAt: p.compareAt, images: p.images,
+      id: p.id, slug: p.slug, name: p.name, brand: p.brand, price: p.price, compareAt: p.compareAt, images: p.images,
       rating: p.rating, ratingCount: p.ratingCount, badges: p.badges, model3d: p.model3d, variants: p.variants,
       description: p.description,
     })),

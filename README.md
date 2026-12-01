@@ -42,4 +42,9 @@ TEST_DATABASE_URL=postgres://postgres@localhost:5432/postgres npm run test:db
 ```
 Builds a throwaway database from a Supabase shim + migrations + seed and tests orders, stock races, VAT, promos, cancellation and RLS.
 
+### Auth & checkout setup
+- Supabase → **Authentication → URL Configuration**: set *Site URL* to your domain and add `http://localhost:3000/*/auth/callback` and `https://<your-domain>/*/auth/callback` as redirect URLs.
+- `.env.local`: `SUPABASE_SERVICE_ROLE_KEY` (cart, orders, wishlist writes), `CRON_SECRET` (expired-order cleanup), optional `EMAIL_PROVIDER=resend` + `RESEND_API_KEY` + `EMAIL_FROM`.
+- Payment methods enabled by default: bank transfer (prepayment) and cash on delivery. Bank details come from `store_settings.bank_details` (seeded placeholder — replace before launch).
+
 Further docs (deploy, Stripe later, adding products/3D models) follow in later phases.
