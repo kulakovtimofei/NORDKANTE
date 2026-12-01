@@ -165,6 +165,47 @@
     },
     "featured": {
       "cta": "Alle Ausrüstung ansehen"
+    },
+    "hero": {
+      "label": "Highlights",
+      "prev": "Vorheriger Slide",
+      "next": "Nächster Slide",
+      "goTo": "Zu Slide {n}: {title}",
+      "pause": "Slideshow pausieren",
+      "play": "Slideshow abspielen",
+      "scroll": "Nach unten scrollen",
+      "featured": "Empfohlen",
+      "view": "Zum Produkt",
+      "slides": {
+        "s0": {
+          "eyebrow": "Angeln · Morgengrauen",
+          "title": "Hinaus aufs stille Wasser",
+          "subtitle": "Ruten, Rollen und Köder für das erste Licht am stillen See.",
+          "cta": "Angeln entdecken",
+          "secondary": "Alle Produkte"
+        },
+        "s1": {
+          "eyebrow": "Camping · Nacht",
+          "title": "Campen, wo die Karte endet",
+          "subtitle": "Zelte und Schlafsäcke, die halten, wenn das Wetter umschlägt.",
+          "cta": "Camping entdecken",
+          "secondary": "Zelte"
+        },
+        "s2": {
+          "eyebrow": "Wandern · Grat",
+          "title": "Leicht. Schnell. Höher.",
+          "subtitle": "Rucksäcke, Stöcke und Bekleidung für mehr Strecke mit weniger Gewicht.",
+          "cta": "Wandern entdecken",
+          "secondary": "Rucksäcke"
+        },
+        "s3": {
+          "eyebrow": "Winter-Sale",
+          "title": "Winter Sale — bis zu 40 %",
+          "subtitle": "Ausgewählte Ruten, Zelte und Schlafsäcke, solange der Vorrat reicht.",
+          "cta": "Zum Sale",
+          "secondary": "Alle Produkte"
+        }
+      }
     }
   },
   "errors": {

@@ -1,10 +1,9 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Button } from "@/components/ui/button";
-import { Link } from "@/lib/i18n/navigation";
 import { getCatalog } from "@/lib/data/catalog";
 import { getCurrency } from "@/lib/data/currency";
 import { getHomeReviews } from "@/lib/data/reviews";
-import { HeroScene } from "@/components/three/hero-scene";
+import { HeroSlider, type HeroSlide } from "@/components/home/hero-slider";
+import { discountPercent, type CatalogProduct } from "@/lib/catalog/types";
 import { UspStrip } from "@/components/home/usp-strip";
 import { CategoryCards } from "@/components/home/category-cards";
 import { ProductRail } from "@/components/home/product-rail";
@@ -21,8 +20,7 @@ import type { Locale } from "@/lib/i18n/routing";
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, th, snap, currency, reviews] = await Promise.all([
-    getTranslations("home.placeholder"),
+  const [th, snap, currency, reviews] = await Promise.all([
     getTranslations("home"),
     getCatalog(locale as Locale),
     getCurrency(),
@@ -31,33 +29,25 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const inStockFirst = (a: { variants: { stock: number }[] }, b: { variants: { stock: number }[] }) =>
     Number(b.variants.some((v) => v.stock > 0)) - Number(a.variants.some((v) => v.stock > 0));
   const topSellers = [...snap.products].sort((a, b) => b.soldCount - a.soldCount || b.rating - a.rating).sort(inStockFirst).slice(0, 10);
+  const bySlug = (slug: string) => snap.products.find((p) => p.slug === slug) ?? null;
+  const bestSale = [...snap.products].sort((a, b) => discountPercent(b.price, b.compareAt) - discountPercent(a.price, a.compareAt))[0] ?? null;
+  const card = (p: CatalogProduct | null) =>
+    p ? { slug: p.slug, name: p.name, brand: p.brand?.name ?? null, price: p.price, compareAt: p.compareAt, image: p.images[0]?.url ?? null } : null;
+  const heroSlides: HeroSlide[] = [
+    { key: "s0", href: "/catalog/fishing", secondaryHref: "/catalog", product: card(bySlug("silverfin-stillwater-spin-270")),
+      background: "radial-gradient(80% 70% at 70% 60%, #145a5e 0%, #0c2a30 45%, #061619 100%)" },
+    { key: "s1", href: "/catalog/camping", secondaryHref: "/catalog/tents", product: card(bySlug("northpine-summit-2")),
+      background: "radial-gradient(70% 60% at 72% 70%, #3a2a2a 0%, #1a1d2e 40%, #070b18 100%)" },
+    { key: "s2", href: "/catalog/hiking", secondaryHref: "/catalog/backpacks", product: card(bySlug("ridgeway-ascent-45")),
+      background: "linear-gradient(180deg, #0c2a30 0%, #1d4a42 55%, #b97b5f 100%)" },
+    { key: "s3", href: { pathname: "/catalog", query: { sale: "1" } }, secondaryHref: "/catalog", product: card(bestSale),
+      background: "radial-gradient(60% 60% at 70% 50%, #6fd3c8 0%, #145a5e 40%, #061619 100%)" },
+  ];
   const newArrivals = [...snap.products].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
 
   return (
     <main>
-      <section className="grain relative -mt-16 flex min-h-[86svh] flex-col justify-center overflow-hidden px-4 pt-28 pb-12 md:-mt-20 md:px-10">
-        <div className="pointer-events-none absolute -right-40 -bottom-40 size-[40rem] rounded-full bg-aqua-400/10 blur-3xl" aria-hidden="true" />
-        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] items-center gap-6 md:grid-cols-[1fr_1fr] xl:grid-cols-[1.05fr_1fr]">
-          <div className="space-y-8">
-            <p className="font-mono text-xs tracking-[0.3em] text-pebble-400 uppercase">{t("eyebrow")}</p>
-            <h1 className="text-display max-w-5xl bg-gradient-to-br from-foam-50 via-aqua-200 to-aqua-400 bg-clip-text pt-[0.12em] text-[clamp(2.5rem,7.5vw,6.75rem)] text-transparent md:text-[clamp(2.5rem,5.6vw,6.5rem)]">
-              {t("title")}
-            </h1>
-            <p className="max-w-xl text-lg text-pebble-400">{t("subtitle")}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg" asChild>
-                <Link href="/catalog">{t("primaryCta")}</Link>
-              </Button>
-              <Button size="lg" variant="ghost" asChild>
-                <Link href={{ pathname: "/catalog", query: { sale: "1" } }}>{t("secondaryCta")}</Link>
-              </Button>
-            </div>
-          </div>
-          <div className="hidden aspect-square w-full md:block md:max-h-[70svh] md:self-center">
-            <HeroScene />
-          </div>
-        </div>
-      </section>
+      <HeroSlider slides={heroSlides} />
 
       <UspStrip freeShippingThreshold={snap.settings.freeShippingThreshold} currency={currency} usdRate={snap.settings.usdRate} />
       <CategoryCards snap={snap} />

@@ -165,6 +165,47 @@
     },
     "featured": {
       "cta": "Shop all gear"
+    },
+    "hero": {
+      "label": "Featured stories",
+      "prev": "Previous slide",
+      "next": "Next slide",
+      "goTo": "Go to slide {n}: {title}",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow",
+      "scroll": "Scroll down",
+      "featured": "Featured",
+      "view": "View product",
+      "slides": {
+        "s0": {
+          "eyebrow": "Fishing · Dawn",
+          "title": "Into the still water",
+          "subtitle": "Rods, reels and lures for the first light on a quiet lake.",
+          "cta": "Shop fishing",
+          "secondary": "All gear"
+        },
+        "s1": {
+          "eyebrow": "Camping · Night",
+          "title": "Camp where the map ends",
+          "subtitle": "Shelters and sleeping bags that hold up when the weather turns.",
+          "cta": "Shop camping",
+          "secondary": "Tents"
+        },
+        "s2": {
+          "eyebrow": "Hiking · Ridge",
+          "title": "Light. Fast. Higher.",
+          "subtitle": "Packs, poles and layers built to go further with less.",
+          "cta": "Shop hiking",
+          "secondary": "Backpacks"
+        },
+        "s3": {
+          "eyebrow": "Winter sale",
+          "title": "Winter sale — up to 40%",
+          "subtitle": "Selected rods, tents and bags while stock lasts.",
+          "cta": "Shop the sale",
+          "secondary": "All gear"
+        }
+      }
     }
   },
   "errors": {

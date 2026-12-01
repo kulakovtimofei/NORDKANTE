@@ -7,8 +7,7 @@
  */
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Stars } from "@react-three/drei";
+import { useFrame } from "@react-three/fiber";
 
 const C = {
   abyss: "#061619",
@@ -450,69 +449,30 @@ function Rig({ animate, children }: Anim & { children: React.ReactNode }) {
   );
 }
 
-function Scene({ animate }: Anim) {
+/** The diorama itself (no lights) — used inside the shared hero canvas. */
+export function PondDiorama({ animate }: Anim) {
   const rodTip = useRef<THREE.Object3D>(null);
   const bobber = useRef<THREE.Group>(null);
-
   return (
-    <>
-      <fog attach="fog" args={[C.abyss, 11, 20]} />
-      <hemisphereLight args={["#bff3ec", "#0c2a30", 1.05]} />
-      <ambientLight intensity={0.3} color="#9fe7df" />
-      {/* low dawn sun from behind-left */}
-      <directionalLight
-        position={[-5, 4, -3]}
-        intensity={2.6}
-        color="#ffd9c4"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-4}
-        shadow-camera-right={4}
-        shadow-camera-top={4}
-        shadow-camera-bottom={-4}
-        shadow-bias={-0.0005}
-      />
-      {/* cool rim light */}
-      <directionalLight position={[4, 3, 6]} intensity={0.9} color="#a7ece4" />
-      <Stars radius={30} depth={12} count={900} factor={2.2} saturation={0} fade speed={animate ? 0.4 : 0} />
-
-      <Rig animate={animate}>
-        <Island />
-        <Pond animate={animate} bobberRef={bobber} />
-        <Jetty animate={animate} />
-        <Angler animate={animate} rodTipRef={rodTip} />
-        <group position={[0.6, 0, 0.3]}>
-          <LineAndBobber animate={animate} rodTipRef={rodTip} bobberRef={bobber} />
-        </group>
-        <Pine position={[-1.9, 0, -1.4]} scale={1.15} />
-        <Pine position={[-1.2, 0, -2.1]} scale={0.95} />
-        <Pine position={[-2.4, 0, -0.5]} scale={0.8} />
-        <Pine position={[1.6, 0, -1.9]} scale={1.3} />
-        <Pine position={[2.4, 0, -1.0]} scale={0.75} />
-        <Pine position={[-2.2, 0, 1.6]} scale={0.7} />
-        <Rocks />
-        <Fireflies animate={animate} />
-      </Rig>
-    </>
+    <Rig animate={animate}>
+      <Island />
+      <Pond animate={animate} bobberRef={bobber} />
+      <Jetty animate={animate} />
+      <Angler animate={animate} rodTipRef={rodTip} />
+      <group position={[0.6, 0, 0.3]}>
+        <LineAndBobber animate={animate} rodTipRef={rodTip} bobberRef={bobber} />
+      </group>
+      <Pine position={[-1.9, 0, -1.4]} scale={1.15} />
+      <Pine position={[-1.2, 0, -2.1]} scale={0.95} />
+      <Pine position={[-2.4, 0, -0.5]} scale={0.8} />
+      <Pine position={[1.6, 0, -1.9]} scale={1.3} />
+      <Pine position={[2.4, 0, -1.0]} scale={0.75} />
+      <Pine position={[-2.2, 0, 1.6]} scale={0.7} />
+      <Rocks />
+      <Fireflies animate={animate} />
+    </Rig>
   );
 }
 
-export default function PondScene({ animate, active }: { animate: boolean; active: boolean }) {
-  return (
-    <Canvas
-      shadows
-      dpr={[1, 1.5]}
-      frameloop={active ? (animate ? "always" : "demand") : "never"}
-      camera={{ position: [6.6, 4.1, 7.6], fov: 34, near: 0.1, far: 60 }}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-      onCreated={({ camera, gl }) => {
-        camera.lookAt(0, 0.1, 0);
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.25;
-      }}
-      aria-hidden="true"
-    >
-      <Scene animate={animate} />
-    </Canvas>
-  );
-}
+export { Fireflies, Pine, Rig, Island };
+

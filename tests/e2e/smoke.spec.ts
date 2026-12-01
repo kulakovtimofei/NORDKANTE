@@ -7,9 +7,9 @@ test("root redirects to default locale", async ({ page }) => {
 });
 
 for (const [locale, heading] of [
-  ["en", "Gear for the quiet hours"],
-  ["de", "Ausrüstung für die stillen Stunden"],
-  ["ru", "Снаряжение для тихих часов"],
+  ["en", /Into\s+the\s+still\s+water/],
+  ["de", /Hinaus\s+aufs\s+stille\s+Wasser/],
+  ["ru", /Там,\s+где\s+тихая\s+вода/],
 ] as const) {
   test(`home renders in ${locale}`, async ({ page }) => {
     await page.goto(`/${locale}`);

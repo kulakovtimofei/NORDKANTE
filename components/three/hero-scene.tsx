@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
-const PondScene = dynamic(() => import("./pond-scene"), { ssr: false });
+const HeroCanvas = dynamic(() => import("./hero-canvas"), { ssr: false });
 
 function useMedia(query: string) {
   return useSyncExternalStore(
@@ -21,7 +21,7 @@ function useMedia(query: string) {
  * Lazy, client-only wrapper: loads three.js only on ≥768px screens, after the page is idle,
  * pauses rendering when off-screen and freezes motion for prefers-reduced-motion.
  */
-export function HeroScene() {
+export function HeroScene({ slide = 0 }: { slide?: number }) {
   const wide = useMedia("(min-width: 768px)");
   const reduced = useMedia("(prefers-reduced-motion: reduce)");
   const ref = useRef<HTMLDivElement>(null);
@@ -47,7 +47,7 @@ export function HeroScene() {
 
   return (
     <div ref={ref} className="relative size-full" aria-hidden="true">
-      {wide && ready && <PondScene animate={!reduced} active={visible} />}
+      {wide && ready && <HeroCanvas slide={slide} animate={!reduced} active={visible} />}
     </div>
   );
 }

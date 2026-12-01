@@ -13,7 +13,7 @@ export async function UspStrip({ freeShippingThreshold, currency, usdRate }: { f
     { key: "anglers", Icon: Fish },
   ] as const;
   return (
-    <section aria-label={t("label")} className="border-y border-border bg-deep-800">
+    <section id="home-usp" aria-label={t("label")} className="border-y border-border bg-deep-800">
       <ul className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-border sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x md:px-4">
         {items.map(({ key, Icon }) => (
           <li key={key} className="flex items-start gap-3 px-4 py-5 md:px-6 lg:py-6">
