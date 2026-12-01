@@ -1,0 +1,253 @@
+# TIMBERLINE — Implementation Plan
+
+Status: **awaiting approval** (Phase 0). No application code is written until this plan is approved.
+
+---
+
+## 1. Architecture overview
+
+```
+Browser ──► Vercel (Next.js App Router, Node runtime)
+              │  middleware.ts: next-intl locale routing → Supabase session refresh → /admin guard
+              │  Server Components: read via cached data layer (lib/data, unstable_cache + tags)
+              │  Server Actions (actions/*): zod-validated mutations → Supabase (user client or service role)
+              │  Route Handlers: /api/stripe/webhook, /api/cron/expire-orders, /api/search
+              ▼
+          Supabase
+              ├─ Postgres: schema + RLS + SECURITY DEFINER RPCs (place_order, restock_variant, cancel_order, …)
+              ├─ Auth: email/password + magic link (cookie sessions via @supabase/ssr)
+              ├─ Storage: product-images (public), product-models (public), category-images (public)
+              └─ Realtime: product_variants (stock), orders (admin new-order toasts)
+          Stripe (test mode): Checkout Sessions + webhook
+          Resend (optional, env-flagged) / console logger fallback
+```
+
+Key principles
+- **Server is the source of truth** for prices, totals, discounts, stock. The client only renders numbers it received from the server.
+- **One pricing module** (`lib/pricing`) — pure TypeScript, unit-tested; `place_order` in SQL mirrors the same rules, and a Vitest suite asserts parity against fixture carts.
+- **All stock writes** go through Postgres functions that also write `stock_movements`. No direct `UPDATE product_variants SET stock_quantity` anywhere in app code.
+- **Storefront vs admin bundles** are separated by route groups and dynamic imports; admin components live in `components/admin` and are only imported under `app/[locale]/admin`.
+- **3D is client-only** (`next/dynamic({ ssr: false })`) and only in chunks of home + product page + admin product editor.
+
+---
+
+## 2. Packages
+
+Runtime
+- `next` (latest stable, App Router), `react`, `react-dom`, `typescript` (strict)
+- `tailwindcss` v4 + `@tailwindcss/postcss`, `tailwind-merge`, `clsx`, `class-variance-authority`, `tw-animate-css`
+- shadcn/ui (Radix primitives installed via CLI as needed), `lucide-react`, `sonner` (toasts), `cmdk` (search palette), `vaul` (mobile sheets/drawers)
+- `@supabase/supabase-js`, `@supabase/ssr`
+- `next-intl`
+- `zod`, `react-hook-form`, `@hookform/resolvers`
+- `zustand` (UI state only)
+- `motion` (framer-motion)
+- `embla-carousel-react`, `embla-carousel-autoplay`
+- `three`, `@react-three/fiber`, `@react-three/drei`
+- `@tanstack/react-table`, `recharts`
+- `stripe` (server), `resend` (optional)
+- `@dnd-kit/core`, `@dnd-kit/sortable` (image/category reorder in admin)
+- `browser-image-compression` (client-side resize before upload)
+- `papaparse` (CSV import/export)
+- `canvas-confetti` (success page)
+- `react-markdown` + `rehype-sanitize` (product description markdown; chosen over rich text — see Defaults)
+- `server-only`
+
+Dev
+- `eslint`, `eslint-config-next`, `prettier`, `prettier-plugin-tailwindcss`
+- `vitest`, `@vitest/coverage-v8`, `@testing-library/react`, `jsdom`
+- `@playwright/test` (pinned to the pre-installed version in this environment)
+- `supabase` CLI (devDependency, for migrations / `gen types` / local stack)
+- `tsx` (seed + scripts)
+
+---
+
+## 3. Folder structure
+
+```
+app/
+  [locale]/
+    (store)/
+      layout.tsx                 # announcement bar, header, footer, cookie banner, cart drawer
+      page.tsx                   # home
+      catalog/page.tsx
+      catalog/[category]/page.tsx
+      product/[slug]/page.tsx
+      cart/page.tsx
+      checkout/page.tsx
+      order/[orderNumber]/success/page.tsx
+      wishlist/page.tsx
+      account/(…)/               # profile, addresses, orders, orders/[orderNumber], wishlist, settings
+      (auth)/login, register, forgot-password, reset-password, auth/callback
+      privacy, cookies, terms, shipping-returns
+      not-found.tsx
+    admin/
+      layout.tsx                 # sidebar shell (own namespace "admin", EN/RU)
+      page.tsx                   # dashboard
+      products/, products/new, products/[id]
+      categories/, brands/, inventory/, orders/, orders/[id], orders/[id]/packing-slip
+      customers/, customers/[id], promo-codes/, reviews/, settings/
+    layout.tsx                   # <html lang>, fonts, NextIntlClientProvider
+  api/
+    stripe/webhook/route.ts
+    cron/expire-orders/route.ts  # Vercel cron, protected by CRON_SECRET
+    search/route.ts              # live search (rate-limited)
+  sitemap.ts, robots.ts
+middleware.ts
+actions/                         # server actions: cart.ts, checkout.ts, wishlist.ts, auth.ts, reviews.ts,
+                                 #   newsletter.ts, notify.ts, admin/{products,inventory,orders,…}.ts
+components/{layout,home,catalog,product,cart,checkout,account,cookies,three,admin,ui}
+  three/models/{rod,reel,tent,lantern,backpack,lure,sleepingbag,stove,compass,pricetag}.tsx
+lib/
+  supabase/{server.ts,client.ts,admin.ts(service role, server-only),middleware.ts}
+  data/        # cached read functions (products, categories, settings, reviews…) with tags
+  catalog/     # filter parsing ↔ searchParams, query builder (tested)
+  pricing/     # computeTotals(), applyPromo(), shipping, VAT (tested)
+  cart/        # cookie token, merge logic (tested)
+  orders/, stock/, format/, i18n/{routing.ts,request.ts,navigation.ts}
+  consent/     # cookie schema, hasConsent(), ConsentGate helpers
+  email/       # EmailService interface: ResendProvider | ConsoleProvider
+  rate-limit/  # DB-backed limiter (rate_limits table) with in-memory fallback
+  auth/        # requireUser(), requireAdmin()
+store/         # zustand: ui-store (cart drawer, quick view, search, mobile nav, consent dialog)
+types/database.ts               # generated by `supabase gen types`
+messages/{en,de,ru}.json
+supabase/
+  config.toml
+  migrations/0001_…sql …
+  seed.sql (static reference data)  +  scripts/seed.ts (products, images, admin user)
+scripts/i18n-check.ts
+tests/{unit,e2e}
+public/  (grain.svg, placeholders, icons)
+IMAGES.md, README.md, CLAUDE.md, PLAN.md, .env.example
+```
+
+---
+
+## 4. Database schema
+
+All money: `integer` cents EUR. All tables: `created_at timestamptz default now()`; mutable tables also `updated_at` via trigger. Locales enum: `create type locale as enum ('en','de','ru')`.
+
+### Enums
+- `user_role`: customer, admin
+- `order_status`: pending_payment, paid, processing, shipped, delivered, cancelled, refunded
+- `payment_status`: unpaid, pending, paid, failed, refunded
+- `payment_method`: stripe, pay_on_delivery (pay on delivery / bank transfer)
+- `stock_reason`: restock, order, order_cancelled, manual_adjustment, return
+- `promo_type`: percent, fixed, free_shipping
+- `model_3d_type`: rod, reel, tent, lantern, backpack, lure, sleepingbag, stove, none
+
+### Tables
+| Table | Columns (beyond brief) / notes |
+|---|---|
+| profiles | id PK→auth.users ON DELETE CASCADE, full_name, phone, role user_role default 'customer', preferred_locale, deletion_requested_at. Auto-created by trigger on auth.users insert. |
+| addresses | id, user_id→profiles, name, street, city, postal_code, country (ISO-2), phone, is_default; partial unique index on (user_id) where is_default. |
+| categories | id, slug unique, parent_id→categories, sort_order, image_url, is_active, spec_schema jsonb (defines contextual spec fields + filter facets for the category, e.g. rods). |
+| category_translations | PK (category_id, locale), name, description. |
+| brands | id, slug unique, name, logo_url, is_active. |
+| products | per brief + `search_vector tsvector` (generated from EN/DE/RU names via trigger, `simple` config), `rating_avg numeric`, `rating_count int`, `sold_count int` (denormalized, maintained by triggers for sorting/bestsellers), `weight_g int` (for "Lightest" sort). |
+| product_translations | PK (product_id, locale), per brief. |
+| product_images | id, product_id, url, storage_path, alt jsonb {en,de,ru}, sort_order. |
+| product_variants | per brief; `stock_quantity int check (>=0)`, `low_stock_threshold int default 3`; `color_key` is a key into translated color names in messages. |
+| stock_movements | per brief, `id bigint identity`. |
+| carts | per brief; `session_token text unique` (random 32 bytes, base64url), check (user_id is not null or session_token is not null); unique partial index on user_id. |
+| cart_items | per brief + `unit_price_seen int` (price at add time → enables "price changed" warnings). |
+| wishlists | id, user_id nullable, session_token nullable, product_id, unique(user_id,product_id), unique(session_token,product_id). |
+| promo_codes | per brief; unique index on `lower(code)`. |
+| orders | per brief + `shipping_method` (standard/express), `access_token` (random, used for guest success/track link, compared in constant time), `stripe_payment_intent`, `expires_at` (for pending_payment). `order_number` from sequence: `TL-YYYY-000123`. |
+| order_items | per brief + `product_id` (nullable, for review eligibility/links). |
+| order_status_history | per brief. |
+| reviews | per brief; unique(product_id, user_id). |
+| store_settings | single row enforced by `id boolean primary key default true check (id)`; plus `express_shipping_rate`, `shipping_rates` simplified to flat + express. |
+| newsletter_subscribers | email unique (lower), locale, consent_at, source. |
+| stock_notifications | variant_id, email, locale, notified_at; unique(variant_id, lower(email)). |
+| questions | product_id, user_id, body, answer, is_published (Q&A). |
+| bundles / bundle_items | slug, translations jsonb (name/desc per locale), bundle_price, is_active; items: bundle_id, product_id, default variant_id, quantity. |
+| stripe_events | id text PK (Stripe event id) — webhook idempotency. |
+| rate_limits | key text, window_start timestamptz, count int; PK(key, window_start). |
+| deletion_requests | user_id, requested_at, processed_at (GDPR). |
+
+### RLS policies (enabled on every table; default deny)
+Helper: `is_admin()` — `SECURITY DEFINER`, `stable`, `set search_path = ''`, checks `profiles.role = 'admin'` for `auth.uid()`.
+
+- **Catalog (categories, category_translations, brands, products, product_translations, product_images, product_variants, bundles, bundle_items)**: `select` to anon/authenticated where the row (or its parent product/category) `is_active`; admins: all operations via `is_admin()`.
+- **reviews**: select where `is_approved`; authenticated insert of own row only if `has_purchased(product_id)` (forced `is_approved=false`); own rows readable; admin all.
+- **questions**: select published; authenticated insert own; admin all.
+- **profiles**: select/update own (update cannot change `role` — enforced by trigger that rejects role change unless `is_admin()` and not self-demotion); admin all.
+- **addresses, orders, order_items, order_status_history**: select own (`user_id = auth.uid()`, items via parent order); addresses insert/update/delete own; orders never written by clients; admin all.
+- **carts, cart_items, wishlists**: authenticated users may select own rows (for Realtime/reading). Guest rows (session_token) are **only** accessed by the server via service role after reading the httpOnly cookie — no anon policies. All writes via server actions.
+- **promo_codes**: no anon/authenticated select. Validation via `validate_promo(code, subtotal)` RPC (SECURITY DEFINER, returns only type/value/validity error code). Admin all.
+- **store_settings**: public select of non-sensitive columns through a view `public_store_settings`; admin update.
+- **stock_movements, stripe_events, rate_limits, newsletter_subscribers, stock_notifications, deletion_requests**: no public access (service role / admin only; inserts through server actions using service role).
+- **Storage**: buckets public-read; insert/update/delete only `is_admin()`; MIME/size limits set on bucket (images ≤ 5 MB jpeg/png/webp/avif; models ≤ 20 MB `model/gltf-binary`).
+
+### RPC functions (all `SECURITY DEFINER`, `set search_path = ''`, transactional)
+- `place_order(p_cart_id uuid, p_checkout jsonb) returns jsonb` — locks variants `FOR UPDATE` in id order (deadlock-safe), validates active + stock per item, collects per-item errors and raises `insufficient_stock` with JSON detail if any; recomputes subtotal from DB prices (price_override ?? base_price); validates/applies promo (locks promo row, checks dates/limit/min, increments `used_count`); shipping (free threshold / free_shipping promo / flat / express); VAT included = `round(total * rate / (100 + rate))`; inserts order + items snapshots + status history; decrements stock + stock_movements('order'); for stripe sets `pending_payment` + `expires_at = now()+30min`, for POD sets `processing`/`payment_status=pending`; deletes cart items. Callable only by service role (revoked from anon/authenticated).
+- `restock_variant(p_variant_id, p_delta, p_reason, p_note)` — requires `is_admin()` (or service role with explicit admin_id param); rejects resulting negative stock.
+- `cancel_order(p_order_id, p_reason)` — idempotent; returns stock for non-cancelled orders, `order_cancelled` movements, status history; decrements promo `used_count`.
+- `mark_order_paid(p_stripe_session_id, p_payment_intent)` — idempotent.
+- `expire_pending_orders()` — cancels `pending_payment` older than 30 min; scheduled via **pg_cron** every 5 min *and* exposed through `/api/cron/expire-orders` (Vercel cron) as belt-and-braces.
+- `validate_promo(p_code, p_subtotal)` — read-only result for UI.
+- `admin_set_stock(variant_id, new_qty, reason, note)` — "Set to" wrapper computing delta.
+- `merge_carts(guest_token, user_id)` — sums quantities capped by stock, deletes guest cart.
+- `catalog_facets(filters jsonb)` — returns option counts for filters (one round trip).
+- `has_purchased(product_id)`, `is_admin()`.
+- `check_rate_limit(key, max, window_seconds) returns boolean`.
+
+Realtime publication: `product_variants` (columns id, product_id, stock_quantity, is_active) and `orders` (admin only via RLS).
+
+---
+
+## 5. Phase breakdown (from brief §17)
+
+| # | Phase | Deliverables / exit criteria |
+|---|---|---|
+| 1 | Scaffold | Next.js + TS strict + Tailwind v4 + shadcn/ui, ESLint/Prettier, next-intl routing (en/de/ru), Supabase clients, middleware (intl + session + admin guard stub), tokens, fonts, grain overlay, .env.example, CLAUDE.md, Vitest + Playwright config, CI scripts. |
+| 2 | Database | Migrations (schema, RLS, RPCs, storage buckets, pg_cron), seed (36+ products, 5 brands, categories, translations, variants incl. low/zero stock, 3 promo codes, reviews, bundles), admin user script, `gen types`, SQL tests (pgTAP via `supabase test db` where practical + Vitest integration tests against local Supabase). |
+| 3 | Storefront layout | Announcement bar, sticky header + DB mega menu, search palette, language/currency switchers, mobile drawer, footer, cookie banner/dialog/ConsentGate, privacy/cookies/terms/shipping pages, 404. |
+| 4 | Catalog | Product card, filters (all incl. contextual), sorting, URL sync, mobile sheet, quick view, live stock badges, load more. |
+| 5 | Hero & 3D | Hero slider with animations, procedural hero scene, procedural product models library. |
+| 6 | Product page | Gallery + lightbox, 3D viewer + hotspots, buy box, Realtime stock, reviews, Q&A, related, recently viewed, metadata, JSON-LD. |
+| 7 | Cart | Guest/user DB cart, merge, drawer, cart page, server totals, promo, change warnings, unit tests. |
+| 8 | Accounts & checkout | Auth pages, account area, multi-step checkout, place_order, POD, Stripe + webhook, success page, expiry cleanup, email service. |
+| 9 | Admin I | Layout, guard, dashboard, products list, full product editor. |
+| 10 | Admin II | Inventory + CSV, orders, categories, brands, customers, promo codes, reviews, settings, Realtime toasts. |
+| 11 | Home sections | Bento, 3D featured product, bundles, tabs, story, journal, reviews, newsletter. |
+| 12 | Polish & QA | i18n:check, visual review 3 locales × breakpoints, a11y, Lighthouse, e2e green, sitemap/robots, README, deployment checklist. |
+
+After each phase: `npm run build`, `npm run lint`, `npx tsc --noEmit`, tests; Playwright screenshots at 375/768/1440 in EN/DE/RU; commit; summary; stop.
+
+---
+
+## 6. Defaults I chose (please review)
+
+1. **Tailwind v4** (CSS-first `@theme` tokens) — current shadcn default. Tokens defined once in `app/globals.css`.
+2. **Supabase local dev** via Supabase CLI + Docker for migrations/tests. ⚠️ This cloud container may not have Docker; if not, I will write and lint migrations here and validate them against your hosted project once `.env.local` is filled (or you run `supabase db reset` locally). Phase 2 summary will say exactly what was verified.
+3. **Description format: Markdown** with live preview (sanitized), not a WYSIWYG editor — smaller bundle, safe rendering, translatable.
+4. **Shipping:** standard flat (€5.90) + express (€12.90), free standard over €100. VAT 21% included (brief's example). Single flat rate for all countries; shipping countries limited to EU + UK + CH + NO (config list).
+5. **Stock reservation for Stripe:** reserved at order creation; 30-min expiry, Stripe Session `expires_at` set to 30 min to match.
+6. **Pay on delivery / bank transfer:** order goes to `processing` with `payment_status=pending`; admin marks paid manually.
+7. **"Or 4 payments of €X"** is display-only text (no BNPL integration).
+8. **Rate limiting:** Postgres table `rate_limits` via RPC (works across Vercel instances); in-memory fallback in dev.
+9. **Guest order access:** success/track pages use `?t=<access_token>` (random 32-byte token stored on the order, constant-time compare) rather than HMAC-signed URLs — simpler and revocable.
+10. **Search:** Postgres full-text (`simple` config, multilingual) + `ILIKE` on SKU; no external search service.
+11. **Video tab:** placeholder poster with a play button (no real video files).
+12. **Q&A:** simple table; logged-in users ask, admin answers in Reviews section (tab "Questions").
+13. **Bundles:** stored in DB (`bundles` tables), seeded with 3 kits; admin CRUD for bundles is **not** in the brief's admin list — I'll seed them and offer a minimal admin page in Phase 10 only if time permits (flagged).
+14. **Analytics/marketing placeholders:** Plausible script and a dummy pixel URL from env (`NEXT_PUBLIC_PLAUSIBLE_DOMAIN`, `NEXT_PUBLIC_MARKETING_PIXEL_URL`), only injected inside `ConsentGate`.
+15. **Admin locales:** admin lives under `/[locale]/admin`; if the locale is `de`, admin UI falls back to EN (admin namespace exists only in en/ru; i18n:check treats `admin` as en+ru only).
+16. **Non-admin access to /admin** → `notFound()` (404) in middleware and layout.
+17. **Images:** Unsplash URLs only after curl verification (listed in IMAGES.md); otherwise gradient placeholders. Seed product images uploaded to Supabase Storage by the seed script (or generated SVG placeholders if no verified image).
+18. **Currency cookie `tl_currency`** treated as necessary (display preference that affects prices), per brief.
+19. **Emails:** `EMAIL_PROVIDER=resend|console` (default console).
+20. **Package manager:** npm.
+
+## 7. Risks / things I'll flag rather than skip
+- Screenshots and e2e flows need a running Supabase with seed data; without credentials/Docker here, e2e runs will be limited to what can run against mocks, and I'll report it.
+- Lighthouse ≥ 90 mobile on a page with a hero 3D canvas is tight; mitigated by no 3D on mobile, priority hero image, deferred canvas mount after idle.
+- Scope is very large (12 phases); each phase ends with a stop for your review as requested.
+
+## 8. Questions that are truly yours
+1. Do you have a Supabase project + Stripe test keys ready (or should I assume local Supabase via Docker on your machine for verification)?
+2. Is the VAT 21% / €100 free shipping / EU shipping list fine as defaults?
+3. Brand name: the repo is called **NORDKANTE** but the brief says **TIMBERLINE**. I'll use TIMBERLINE (configurable in one place, `lib/brand.ts`) unless you say otherwise.
