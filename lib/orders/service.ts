@@ -150,3 +150,8 @@ export async function listUserOrders(userId: string) {
   const { data } = await sb.from("orders").select("order_number, status, created_at, grand_total, order_items(quantity)").eq("user_id", userId).order("created_at", { ascending: false });
   return (data ?? []).map((o) => ({ orderNumber: o.order_number, status: o.status, createdAt: o.created_at, total: o.grand_total, count: o.order_items.reduce((s: number, i: { quantity: number }) => s + i.quantity, 0) }));
 }
+
+/** All in-memory orders (admin preview dashboard). */
+export function listMemoryOrders() {
+  return [...memOrders.values()];
+}

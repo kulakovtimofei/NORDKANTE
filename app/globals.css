@@ -177,3 +177,44 @@
   35% { transform: scale(1.45); }
   100% { transform: scale(1); }
 }
+
+/* ── Admin: neutral dashboard theme (light default, dark via [data-admin-theme=dark]) ── */
+.theme-admin {
+  --background: #f5f7f7;
+  --foreground: #0f1a1c;
+  --card: #ffffff;
+  --card-foreground: #0f1a1c;
+  --popover: #ffffff;
+  --popover-foreground: #0f1a1c;
+  --primary: #145a5e;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f2;
+  --secondary-foreground: #0f1a1c;
+  --muted: #eef2f2;
+  --muted-foreground: #5b6b6c;
+  --accent: #6fd3c8;
+  --accent-foreground: #061619;
+  --sale: #c2412a;
+  --destructive: #c2412a;
+  --border: #dde4e4;
+  --input: #cfd8d8;
+  --ring: #145a5e;
+}
+.theme-admin[data-admin-theme="dark"] {
+  --background: #0b1314;
+  --foreground: #e7eeee;
+  --card: #111c1e;
+  --card-foreground: #e7eeee;
+  --popover: #111c1e;
+  --popover-foreground: #e7eeee;
+  --primary: #6fd3c8;
+  --primary-foreground: #061619;
+  --secondary: #182628;
+  --secondary-foreground: #e7eeee;
+  --muted: #182628;
+  --muted-foreground: #8fa2a3;
+  --border: #243537;
+  --input: #2c4043;
+  --ring: #6fd3c8;
+}
+.theme-admin .grain::after { display: none; }

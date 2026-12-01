@@ -16,8 +16,11 @@ export async function proxy(request: NextRequest) {
 
   // 3. Admin guard (optimistic; every admin server action re-checks with requireAdmin()).
   if (ADMIN_PATH.test(request.nextUrl.pathname)) {
-    let isAdmin = false;
-    if (userId && supabase) {
+    // Local/e2e admin preview (in-memory data only) — see lib/admin/guard.ts
+    const preview =
+      process.env.ADMIN_PREVIEW === "1" && (process.env.CART_DEV_MEMORY === "1" || !process.env.NEXT_PUBLIC_SUPABASE_URL);
+    let isAdmin = preview;
+    if (!isAdmin && userId && supabase) {
       const { data } = await supabase.rpc("is_admin");
       isAdmin = data === true;
     }

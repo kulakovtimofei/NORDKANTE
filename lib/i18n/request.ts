@@ -7,8 +7,10 @@ export default getRequestConfig(async ({ requestLocale }) => {
   const locale = hasLocale(routing.locales, requested)
     ? requested
     : routing.defaultLocale;
-  return {
-    locale,
-    messages: (await import(`../../messages/${locale}.json`)).default,
-  };
+  const messages = (await import(`../../messages/${locale}.json`)).default;
+  // The admin UI exists in EN and RU only; German admins see English.
+  if (!messages.admin || !Object.keys(messages.admin).length) {
+    messages.admin = (await import("../../messages/en.json")).default.admin;
+  }
+  return { locale, messages };
 });

@@ -1,7 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { routing } from "@/lib/i18n/routing";
 import { checkoutSchema, postalOk } from "@/lib/checkout/schema";
@@ -39,7 +39,7 @@ export async function placeOrderAction(input: unknown): Promise<CheckoutResult> 
   const placed = await placeOrder(locale, token, data, user?.id ?? null);
   if (!placed.ok) return { ok: false, error: placed.error };
 
-  revalidateTag(CATALOG_TAG, "max"); // stock changed
+  updateTag(CATALOG_TAG); // stock changed — next page view must show it
   if (user) await rememberAddress(user.id, data).catch(() => {});
   const path = `/${locale}/order/${placed.orderNumber}/success?t=${placed.accessToken}`;
   const view = await getOrderForViewer(placed.orderNumber, { token: placed.accessToken });

@@ -98,7 +98,7 @@ export default function Viewer3D({
   }, []);
 
   const hotspots = HOTSPOTS[type] ?? [];
-  const btn = "grid size-10 place-items-center rounded-full border border-foam-50/15 bg-abyss-950/60 backdrop-blur transition-colors hover:border-aqua-400 hover:text-aqua-400";
+  const btn = "grid size-10 place-items-center rounded-full border border-foam-50/15 bg-abyss-950/60 text-foam-50 backdrop-blur transition-colors hover:border-aqua-400 hover:text-aqua-400";
 
   return (
     <div ref={wrap} className="relative size-full bg-[radial-gradient(70%_60%_at_50%_40%,#145a5e_0%,#0c2a30_55%,#061619_100%)]" role="img" aria-label={t("label", { name })}>
@@ -154,7 +154,7 @@ export default function Viewer3D({
         <CameraRig resetSignal={reset} controls={controls} />
       </Canvas>
 
-      <p className={cn("pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-center gap-2 text-xs text-pebble-400 transition-opacity duration-700", interacted && "opacity-0")}>
+      <p className={cn("pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-center gap-2 text-xs text-[#94a8a6] transition-opacity duration-700", interacted && "opacity-0")}>
         <Move3d className="size-4" aria-hidden="true" />
         {t("hint")}
       </p>

@@ -7,7 +7,8 @@ import { createHash } from "node:crypto";
 import { brands, categories, vatRates } from "@/supabase/seed-data/catalog";
 import { products } from "@/supabase/seed-data/products";
 import { reviews } from "@/supabase/seed-data/community";
-import { seedSku } from "@/supabase/seed-data/sku";
+import { memProducts } from "@/lib/admin/memory-db";
+import { memorySold } from "@/lib/cart/store";
 import type { Locale } from "@/lib/i18n/routing";
 import type { CatalogSnapshot } from "@/lib/catalog/types";
 
@@ -15,9 +16,6 @@ const uuid = (key: string) => {
   const h = createHash("md5").update(key).digest("hex");
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
 };
-const DAY = 86_400_000;
-// Fixed "now" so prerendered pages are stable across builds within a day.
-const NOW = Math.floor(Date.now() / DAY) * DAY;
 
 export function seedSnapshot(locale: Locale): CatalogSnapshot {
   const parentOf = Object.fromEntries(categories.map((c) => [c.slug, c.parent ?? null]));
@@ -49,44 +47,50 @@ export function seedSnapshot(locale: Locale): CatalogSnapshot {
       bankDetails: { account_holder: "NORDKANTE Outdoor GmbH (placeholder)", iban: "DE00 0000 0000 0000 0000 00", bic: "XXXXDEXXXXX" },
       storeEmail: "hello@nordkante.example",
     },
-    products: products.map((p) => {
-      const [name, description, features] = p.copy[locale];
-      const approved = reviews.filter((r) => r.product === p.slug && r.approved !== false);
-      const rating = approved.length ? approved.reduce((s, r) => s + r.rating, 0) / approved.length : 0;
-      const brand = brands.find((b) => b.slug === p.brand)!;
-      const variants = p.variants.map(([colorKey, colorHex, size, stock, override], i) => ({
-        id: uuid(`variant:${p.slug}:${colorKey ?? ""}|${size ?? ""}`),
-        sku: seedSku(p.slug, colorKey, size, i),
-        colorKey,
-        colorHex,
-        size,
-        price: override ?? p.price,
-        stock,
-        lowStockThreshold: 3,
-      }));
-      return {
-        id: uuid(`product:${p.slug}`),
-        slug: p.slug,
-        name,
-        description,
-        features,
-        brand: { slug: brand.slug, name: brand.name },
-        categorySlug: p.category,
-        rootCategorySlug: root(p.category),
-        price: Math.min(...variants.map((v) => v.price)),
-        compareAt: p.compareAt ?? null,
-        images: [{ url: `/images/placeholders/${root(p.category)}.svg`, alt: name }],
-        rating: Math.round(rating * 100) / 100,
-        ratingCount: approved.length,
-        badges: p.badges ?? [],
-        specs: p.specs,
-        model3d: p.model,
-        weightG: p.weightG,
-        featured: !!p.featured,
-        soldCount: approved.length * 7 + (p.badges?.includes("bestseller") ? 50 : 0),
-        createdAt: new Date(NOW - p.daysAgo * DAY).toISOString(),
-        variants,
-      };
-    }),
+    products: [...memProducts().values()]
+      .filter((p) => p.status === "active")
+      .flatMap((p) => {
+        const t = p.translations[locale].name ? p.translations[locale] : p.translations.en;
+        const approved = reviews.filter((r) => r.product === p.slug && r.approved !== false);
+        const rating = approved.length ? approved.reduce((s, r) => s + r.rating, 0) / approved.length : 0;
+        const brand = brands.find((b) => b.slug === p.brandSlug);
+        const variants = p.variants
+          .filter((v) => v.active)
+          .map((v) => ({
+            id: v.id!,
+            sku: v.sku,
+            colorKey: v.colorKey,
+            colorHex: v.colorHex,
+            size: v.size,
+            price: v.priceOverride ?? p.basePrice,
+            stock: Math.max(0, v.stock - (memorySold.get(v.id!) ?? 0)),
+            lowStockThreshold: v.lowStockThreshold,
+          }));
+        if (!variants.length) return [];
+        const seed = products.find((x) => x.slug === p.slug);
+        return [{
+          id: p.id,
+          slug: p.slug,
+          name: t.name,
+          description: t.description,
+          features: t.features,
+          brand: brand ? { slug: brand.slug, name: brand.name } : null,
+          categorySlug: p.categorySlug,
+          rootCategorySlug: p.categorySlug ? root(p.categorySlug) : null,
+          price: Math.min(...variants.map((v) => v.price)),
+          compareAt: p.compareAt,
+          images: p.images.map((i) => ({ url: i.url, alt: i.alt[locale] || t.name })),
+          rating: Math.round(rating * 100) / 100,
+          ratingCount: approved.length,
+          badges: p.badges,
+          specs: p.specs,
+          model3d: p.model3d,
+          weightG: p.weightG,
+          featured: p.featured,
+          soldCount: approved.length * 7 + (p.badges.includes("bestseller") ? 50 : 0) + (seed ? 0 : 0),
+          createdAt: p.createdAt,
+          variants,
+        }];
+      }),
   };
 }
