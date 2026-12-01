@@ -1,92 +1,166 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Feather, Leaf, ShieldCheck, Wrench } from "lucide-react";
 import { getCatalog, getProductBySlug } from "@/lib/data/catalog";
+import { getProductReviews } from "@/lib/data/reviews";
+import { getQuestions } from "@/lib/data/questions";
 import { Link } from "@/lib/i18n/navigation";
 import { routing, type Locale } from "@/lib/i18n/routing";
-import { formatNumber } from "@/lib/format/money";
-import { ProductBuyBox } from "@/components/product/buy-box";
+import { brand } from "@/lib/brand";
+import { ProductDetail } from "@/components/product/product-detail";
+import { CompleteSetup } from "@/components/product/complete-setup";
+import { ProductReviews } from "@/components/product/product-reviews";
+import { RecentlyViewed } from "@/components/product/recently-viewed";
+import { ProductRail } from "@/components/home/product-rail";
+import { productStock } from "@/lib/catalog/types";
 
-/**
- * Interim product page (Phase 4). The full cinematic page — gallery, 3D viewer, reviews,
- * JSON-LD, live stock — replaces this in Phase 6.
- */
 export async function generateMetadata({ params }: PageProps<"/[locale]/product/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;
   const p = await getProductBySlug(locale as Locale, slug);
   if (!p) return {};
+  const description = p.description.slice(0, 155);
+  const image = p.images[0]?.url;
   return {
     title: p.name,
-    description: p.description.slice(0, 155),
-    alternates: { canonical: `/${locale}/product/${slug}`, languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}/product/${slug}`])) },
+    description,
+    alternates: {
+      canonical: `/${locale}/product/${slug}`,
+      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}/product/${slug}`])),
+    },
+    openGraph: { type: "website", title: p.name, description, url: `/${locale}/product/${slug}`, images: image ? [{ url: image, alt: p.name }] : undefined, locale },
   };
 }
 
 export default async function ProductPage({ params }: PageProps<"/[locale]/product/[slug]">) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const [p, snap, t, tc, tn] = await Promise.all([
+  const [p, snap, tc, tn, t, reviews] = await Promise.all([
     getProductBySlug(locale as Locale, slug),
     getCatalog(locale as Locale),
-    getTranslations("product"),
     getTranslations("catalog"),
     getTranslations("nav"),
+    getTranslations("product"),
+    getProductReviews(locale as Locale, slug),
   ]);
   if (!p) notFound();
+  const questions = await getQuestions(p.id);
   const cat = snap.categories.find((c) => c.slug === p.categorySlug);
-  const specEntries = Object.entries(p.specs);
-  const fmt = (k: string, v: string | number) => {
-    if (tc.has(`specValues.${k}.${v}`)) return tc(`specValues.${k}.${v}` as "specValues.action.fast");
-    return typeof v === "number" ? formatNumber(v, locale) : v;
+  const parent = cat?.parentSlug ? snap.categories.find((c) => c.slug === cat.parentSlug) : null;
+
+  // Translated spec labels/values passed to the client component
+  const specLabels: Record<string, string> = {};
+  for (const [k, v] of Object.entries(p.specs)) {
+    if (tc.has(`specs.${k}`)) specLabels[k] = tc(`specs.${k}` as "specs.action");
+    if (tc.has(`specValues.${k}.${v}`)) specLabels[`${k}.${v}`] = tc(`specValues.${k}.${v}` as "specValues.action.fast");
+  }
+
+  const related = snap.products.filter((x) => x.slug !== p.slug && x.categorySlug === p.categorySlug).concat(
+    snap.products.filter((x) => x.slug !== p.slug && x.rootCategorySlug === p.rootCategorySlug && x.categorySlug !== p.categorySlug),
+  ).slice(0, 10);
+  const setupExtras = snap.products
+    .filter((x) => x.rootCategorySlug === p.rootCategorySlug && x.categorySlug !== p.categorySlug && productStock(x).total > 0)
+    .sort((a, b) => b.soldCount - a.soldCount)
+    .slice(0, 2)
+    .map((x) => ({ slug: x.slug, name: x.name, price: x.price, image: x.images[0]?.url ?? null }));
+
+  const stock = productStock(p);
+  const abs = (u: string) => (u.startsWith("http") ? u : `${brand.url}${u}`);
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    description: p.description,
+    image: p.images.map((i) => abs(i.url)),
+    sku: p.variants[0]?.sku,
+    brand: p.brand ? { "@type": "Brand", name: p.brand.name } : undefined,
+    offers: {
+      "@type": "AggregateOffer",
+      priceCurrency: "EUR",
+      lowPrice: (Math.min(...p.variants.map((v) => v.price)) / 100).toFixed(2),
+      highPrice: (Math.max(...p.variants.map((v) => v.price)) / 100).toFixed(2),
+      offerCount: p.variants.length,
+      availability: stock.total > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      url: `${brand.url}/${locale}/product/${p.slug}`,
+    },
+    aggregateRating: reviews.total
+      ? { "@type": "AggregateRating", ratingValue: reviews.average, reviewCount: reviews.total, bestRating: 5, worstRating: 1 }
+      : undefined,
+    review: reviews.items.slice(0, 5).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author },
+      datePublished: r.createdAt.slice(0, 10),
+      reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
+      name: r.title ?? undefined,
+      reviewBody: r.body,
+    })),
   };
 
+  const featureIcons = [Feather, ShieldCheck, Wrench, Leaf];
+
   return (
-    <main className="mx-auto max-w-[1440px] px-4 pt-6 pb-20 md:px-8">
-      <nav aria-label={tc("breadcrumb")} className="mb-6">
+    <main className="mx-auto max-w-[1440px] space-y-16 px-4 pt-6 pb-24 md:px-10 md:space-y-24">
+      <nav aria-label={tc("breadcrumb")}>
         <ol className="flex flex-wrap items-center gap-1 text-xs text-pebble-400">
           <li><Link href="/" className="hover:text-aqua-400">{tn("home")}</Link></li>
           <li className="flex items-center gap-1"><ChevronRight className="size-3" aria-hidden="true" /><Link href="/catalog" className="hover:text-aqua-400">{tc("title")}</Link></li>
-          {cat && (
-            <li className="flex items-center gap-1"><ChevronRight className="size-3" aria-hidden="true" /><Link href={`/catalog/${cat.slug}`} className="hover:text-aqua-400">{cat.name}</Link></li>
-          )}
+          {parent && <li className="flex items-center gap-1"><ChevronRight className="size-3" aria-hidden="true" /><Link href={`/catalog/${parent.slug}`} className="hover:text-aqua-400">{parent.name}</Link></li>}
+          {cat && <li className="flex items-center gap-1"><ChevronRight className="size-3" aria-hidden="true" /><Link href={`/catalog/${cat.slug}`} className="hover:text-aqua-400">{cat.name}</Link></li>}
         </ol>
       </nav>
-      <div className="grid gap-10 lg:grid-cols-[3fr_2fr]">
-        <div className="relative aspect-square overflow-hidden rounded-[16px] bg-deep-800 lg:aspect-[4/3]">
-          {p.images[0] && <Image src={p.images[0].url} alt={p.images[0].alt} fill priority sizes="(min-width:1024px) 60vw, 100vw" className="object-cover" />}
-        </div>
-        <div className="lg:sticky lg:top-24 lg:self-start">
-          <ProductBuyBox product={p} />
-        </div>
+
+      <div className="-mt-10 md:-mt-16">
+        <ProductDetail product={p} specLabels={specLabels} />
       </div>
 
-      <div className="mt-16 grid gap-10 lg:grid-cols-2">
-        <section>
-          <h2 className="font-display text-2xl uppercase">{t("features")}</h2>
-          <p className="mt-4 text-pebble-400">{p.description}</p>
-          <ul className="mt-6 space-y-3">
-            {p.features.map((f) => (
-              <li key={f} className="flex gap-3"><span className="mt-2 size-1.5 shrink-0 rounded-full bg-aqua-400" aria-hidden="true" />{f}</li>
-            ))}
+      {p.features.length > 0 && (
+        <section aria-labelledby="features-title">
+          <h2 id="features-title" className="font-display text-3xl uppercase">{t("keyFeatures")}</h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {p.features.map((f, i) => {
+              const Icon = featureIcons[i % featureIcons.length];
+              return (
+                <li key={f} className="rounded-[16px] border border-border bg-card p-6">
+                  <Icon className="size-7 text-aqua-400" aria-hidden="true" />
+                  <p className="mt-4 text-lg font-semibold">{f}</p>
+                </li>
+              );
+            })}
           </ul>
         </section>
-        {specEntries.length > 0 && (
-          <section>
-            <h2 className="font-display text-2xl uppercase">{t("specifications")}</h2>
-            <dl className="mt-4 divide-y divide-border rounded-[16px] border border-border">
-              {specEntries.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-2 gap-4 px-4 py-3 text-sm">
-                  <dt className="text-pebble-400">{tc.has(`specs.${k}`) ? tc(`specs.${k}` as "specs.action") : k}</dt>
-                  <dd className="font-mono">{fmt(k, v)}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
+      )}
+
+      <CompleteSetup main={{ slug: p.slug, name: p.name, price: p.price, image: p.images[0]?.url ?? null }} extras={setupExtras} />
+
+      <ProductReviews items={reviews.items} breakdown={reviews.breakdown} average={reviews.average} total={reviews.total} />
+
+      <section aria-labelledby="qa-title">
+        <h2 id="qa-title" className="font-display text-3xl uppercase">{t("qa.title")}</h2>
+        {questions.length ? (
+          <ul className="mt-6 space-y-4">
+            {questions.map((q) => (
+              <li key={q.id} className="rounded-[16px] border border-border p-5" lang={q.locale}>
+                <p className="font-semibold">{q.body}</p>
+                {q.answer && <p className="mt-2 border-l-2 border-aqua-400 pl-3 text-sm text-pebble-400">{q.answer}</p>}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-4 text-pebble-400">
+            {t("qa.empty")} <Link href="/login" className="text-aqua-400 underline underline-offset-4">{t("reviews.login")}</Link>
+          </p>
         )}
-      </div>
-      <p className="mt-12 rounded-[16px] border border-dashed border-border p-4 text-center text-sm text-pebble-400">{t("interimNote")}</p>
+      </section>
+
+      {related.length > 0 && (
+        <div className="-mx-4 md:-mx-10">
+          <ProductRail id="related" eyebrow={cat?.name ?? ""} title={t("related")} products={related} link={{ href: `/catalog/${p.categorySlug ?? ""}`, label: tc("title") }} />
+        </div>
+      )}
+
+      <RecentlyViewed current={p.slug} />
+
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </main>
   );
 }

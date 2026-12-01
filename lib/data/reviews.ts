@@ -8,6 +8,7 @@ import { reviews as seedReviews } from "@/supabase/seed-data/community";
 import { products as seedProducts } from "@/supabase/seed-data/products";
 
 export type HomeReview = {
+  productSlug?: string;
   id: string;
   author: string;
   rating: number;
@@ -37,6 +38,7 @@ function fromSeed(locale: Locale): HomeReview[] {
         locale: r.locale,
         createdAt: new Date(now - r.daysAgo * DAY).toISOString(),
         product: p ? { slug: p.slug, name: p.copy[locale][0] } : null,
+        productSlug: r.product,
       };
     });
 }
@@ -49,7 +51,7 @@ async function fromSupabase(locale: Locale): Promise<HomeReview[]> {
     .select("id, author_name, rating, title, body, locale, created_at, products(slug, product_translations(locale, name))")
     .eq("is_approved", true)
     .order("created_at", { ascending: false })
-    .limit(24);
+    .limit(500);
   if (error) {
     if (error.code === "PGRST205") return fromSeed(locale);
     throw new Error(`reviews fetch failed: ${error.message}`);
@@ -66,6 +68,7 @@ async function fromSupabase(locale: Locale): Promise<HomeReview[]> {
       locale: r.locale,
       createdAt: r.created_at,
       product: r.products && name ? { slug: r.products.slug, name } : null,
+      productSlug: r.products?.slug,
     };
   });
 }
@@ -80,4 +83,13 @@ export async function getHomeReviews(locale: Locale, limit = 9) {
   );
   const avg = all.length ? all.reduce((s, r) => s + r.rating, 0) / all.length : 0;
   return { items: sorted.slice(0, limit), total: all.length, average: Math.round(avg * 10) / 10 };
+}
+
+/** All approved reviews for one product (newest first) + star breakdown. */
+export async function getProductReviews(locale: Locale, slug: string) {
+  const all = getSupabaseEnv() ? await cached(locale) : fromSeed(locale);
+  const items = all.filter((r) => r.productSlug === slug).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  const breakdown = [5, 4, 3, 2, 1].map((stars) => ({ stars, count: items.filter((r) => r.rating === stars).length }));
+  const average = items.length ? Math.round((items.reduce((s, r) => s + r.rating, 0) / items.length) * 10) / 10 : 0;
+  return { items, breakdown, average, total: items.length };
 }

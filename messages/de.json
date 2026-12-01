@@ -362,7 +362,132 @@
     "specifications": "Technische Daten",
     "vatIncluded": "inkl. MwSt.",
     "notifyMe": "Benachrichtigen",
-    "interimNote": "Die vollständige Produktseite mit 3D-Ansicht, Galerie und Bewertungen ist in Arbeit."
+    "media": {
+      "label": "Produktmedien",
+      "photos": "Fotos",
+      "view3d": "3D-Ansicht",
+      "video": "Video",
+      "thumb": "Bild {n} anzeigen",
+      "zoom": "Galerie im Vollbild öffnen",
+      "prevImage": "Vorheriges Bild",
+      "nextImage": "Nächstes Bild",
+      "imageOf": "Bild {n} von {total}",
+      "videoSoon": "Produktvideo folgt in Kürze"
+    },
+    "viewer": {
+      "hint": "Ziehen zum Drehen · Scrollen zum Zoomen",
+      "reset": "Ansicht zurücksetzen",
+      "fullscreen": "Vollbild",
+      "exitFullscreen": "Vollbild beenden",
+      "loading": "3D-Modell wird geladen… {progress} %",
+      "label": "Interaktives 3D-Modell von {name}"
+    },
+    "hotspots": {
+      "rod": {
+        "tip": "Feinfühlige Spitze",
+        "guides": "Ringe im Fuji-Stil",
+        "grip": "Kork- & EVA-Griff"
+      },
+      "reel": {
+        "spool": "Aluminiumspule",
+        "drag": "Abgedichtete Bremse",
+        "handle": "Klappkurbel"
+      },
+      "tent": {
+        "fly": "Wasserdichtes Außenzelt",
+        "poles": "Alu-Gestänge",
+        "door": "Breiter Eingang"
+      },
+      "lantern": {
+        "light": "Warmes, dimmbares Licht",
+        "handle": "Aufhängebügel",
+        "base": "Powerbank im Sockel"
+      },
+      "backpack": {
+        "rolltop": "Erweiterbarer Rolltop",
+        "pocket": "Stretch-Fronttasche",
+        "bottle": "Seitliche Flaschentasche"
+      },
+      "lure": {
+        "blade": "Blitzendes Blatt",
+        "body": "Beschwerter Körper",
+        "hook": "Scharfer Drilling"
+      },
+      "sleepingbag": {
+        "hood": "Isolierte Kapuze",
+        "baffles": "Kammerkonstruktion",
+        "zip": "Zwei-Wege-Reißverschluss"
+      },
+      "stove": {
+        "burner": "Breiter Brenner",
+        "supports": "Topfauflagen",
+        "canister": "Standardkartusche"
+      }
+    },
+    "installments": "oder 4 Raten à {amount}",
+    "quantity": "Menge",
+    "decrease": "Menge verringern",
+    "increase": "Menge erhöhen",
+    "delivery": {
+      "title": "Lieferung",
+      "standard": "Standard: {from} – {to}",
+      "express": "Express: bis {date}",
+      "free": "Kostenloser Standardversand ab {amount}"
+    },
+    "notify": {
+      "title": "Benachrichtigen, wenn wieder da",
+      "email": "E-Mail-Adresse",
+      "submit": "Benachrichtigen",
+      "success": "Erledigt — wir schreiben dir, sobald der Artikel wieder da ist.",
+      "error": "Das hat nicht geklappt. Bitte versuche es später erneut.",
+      "invalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "consent": "Wir nutzen deine E-Mail nur für diese Benachrichtigung."
+    },
+    "liveStock": "Live-Bestand",
+    "tabs": {
+      "description": "Beschreibung",
+      "specs": "Technische Daten",
+      "box": "Lieferumfang",
+      "shipping": "Versand & Rückgabe",
+      "warranty": "Garantie"
+    },
+    "box": {
+      "item": "1 × {name}",
+      "manual": "Pflege- und Gebrauchsanleitung",
+      "bag": "Aufbewahrungsbeutel"
+    },
+    "shippingText": "Kostenloser Standardversand ab {amount} innerhalb der EU, 2–5 Werktage. 30 Tage Rückgaberecht für unbenutzte Artikel.",
+    "warrantyText": "2 Jahre gesetzliche Gewährleistung plus unser Versprechen: Geht es bei normalem Gebrauch kaputt, reparieren oder ersetzen wir es.",
+    "keyFeatures": "Gebaut für die stillen Stunden",
+    "bundle": {
+      "title": "Komplettiere dein Setup",
+      "total": "Gesamt für {count, plural, one {# Artikel} other {# Artikel}}",
+      "add": "Auswahl in den Warenkorb",
+      "this": "Dieser Artikel",
+      "toggle": "{name} hinzufügen"
+    },
+    "reviews": {
+      "title": "Bewertungen",
+      "based": "Basierend auf {count, plural, one {# Bewertung} other {# Bewertungen}}",
+      "stars": "{n} Sterne",
+      "filter": "{n}-Sterne-Bewertungen anzeigen",
+      "all": "Alle Bewertungen",
+      "empty": "Noch keine Bewertungen — sei nach deinem Trip der Erste.",
+      "none": "Keine Bewertungen mit dieser Anzahl Sterne.",
+      "write": "Gekauft? Melde dich an, um eine Bewertung zu schreiben — sie erscheint nach Prüfung.",
+      "login": "Anmelden"
+    },
+    "qa": {
+      "title": "Fragen & Antworten",
+      "empty": "Noch keine Fragen. Melde dich an und frag unser Team — wir antworten innerhalb eines Werktags."
+    },
+    "related": "Das könnte dir auch gefallen",
+    "recent": "Zuletzt angesehen",
+    "sticky": {
+      "label": "Schnellkauf"
+    },
+    "reviewsLink": "Bewertungen lesen",
+    "noRating": "Noch keine Bewertungen"
   },
   "cart": {},
   "checkout": {},

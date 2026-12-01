@@ -46,7 +46,7 @@ export function VariantPicker({
                   }}
                   className={cn(
                     "relative size-9 rounded-full border-2 transition-transform hover:scale-110",
-                    active ? "border-aqua-400" : "border-transparent ring-1 ring-border",
+                    active ? "border-aqua-400" : "border-transparent ring-1 ring-foam-50/30",
                   )}
                 >
                   <span className="absolute inset-1 rounded-full" style={{ background: hex ?? undefined }} />

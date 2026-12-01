@@ -362,7 +362,132 @@
     "specifications": "Specifications",
     "vatIncluded": "incl. VAT",
     "notifyMe": "Notify me",
-    "interimNote": "Full product page with 3D view, gallery and reviews is on its way."
+    "media": {
+      "label": "Product media",
+      "photos": "Photos",
+      "view3d": "3D view",
+      "video": "Video",
+      "thumb": "Show image {n}",
+      "zoom": "Open fullscreen gallery",
+      "prevImage": "Previous image",
+      "nextImage": "Next image",
+      "imageOf": "Image {n} of {total}",
+      "videoSoon": "Product video coming soon"
+    },
+    "viewer": {
+      "hint": "Drag to rotate · scroll to zoom",
+      "reset": "Reset view",
+      "fullscreen": "Fullscreen",
+      "exitFullscreen": "Exit fullscreen",
+      "loading": "Loading 3D model… {progress}%",
+      "label": "Interactive 3D model of {name}"
+    },
+    "hotspots": {
+      "rod": {
+        "tip": "Sensitive tip",
+        "guides": "Fuji-style guides",
+        "grip": "Cork & EVA grip"
+      },
+      "reel": {
+        "spool": "Aluminium spool",
+        "drag": "Sealed drag",
+        "handle": "Folding handle"
+      },
+      "tent": {
+        "fly": "Waterproof flysheet",
+        "poles": "Alloy poles",
+        "door": "Wide door"
+      },
+      "lantern": {
+        "light": "Warm dimmable light",
+        "handle": "Hanging handle",
+        "base": "Power bank base"
+      },
+      "backpack": {
+        "rolltop": "Expandable roll-top",
+        "pocket": "Stretch front pocket",
+        "bottle": "Side bottle pocket"
+      },
+      "lure": {
+        "blade": "Flashing blade",
+        "body": "Weighted body",
+        "hook": "Sharp treble"
+      },
+      "sleepingbag": {
+        "hood": "Insulated hood",
+        "baffles": "Box baffles",
+        "zip": "Two-way zip"
+      },
+      "stove": {
+        "burner": "Wide burner",
+        "supports": "Pot supports",
+        "canister": "Standard cartridge"
+      }
+    },
+    "installments": "or 4 payments of {amount}",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "delivery": {
+      "title": "Delivery",
+      "standard": "Standard: {from} – {to}",
+      "express": "Express: by {date}",
+      "free": "Free standard shipping over {amount}"
+    },
+    "notify": {
+      "title": "Get notified when it's back",
+      "email": "Email address",
+      "submit": "Notify me",
+      "success": "Done — we'll email you once it's back in stock.",
+      "error": "That didn't work. Please try again later.",
+      "invalid": "Please enter a valid email address.",
+      "consent": "We only use your email for this notification."
+    },
+    "liveStock": "Live stock",
+    "tabs": {
+      "description": "Description",
+      "specs": "Specifications",
+      "box": "What's in the box",
+      "shipping": "Shipping & returns",
+      "warranty": "Warranty"
+    },
+    "box": {
+      "item": "1 × {name}",
+      "manual": "Care & use guide",
+      "bag": "Storage bag"
+    },
+    "shippingText": "Free standard shipping over {amount} within the EU, 2–5 working days. 30-day returns on unused items.",
+    "warrantyText": "2-year statutory warranty plus our own promise: if it fails in normal use, we repair or replace it.",
+    "keyFeatures": "Built for the quiet hours",
+    "bundle": {
+      "title": "Complete the setup",
+      "total": "Total for {count, plural, one {# item} other {# items}}",
+      "add": "Add selected to cart",
+      "this": "This item",
+      "toggle": "Include {name}"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "based": "Based on {count, plural, one {# review} other {# reviews}}",
+      "stars": "{n} stars",
+      "filter": "Show {n}-star reviews",
+      "all": "All reviews",
+      "empty": "No reviews yet — be the first after your trip.",
+      "none": "No reviews with this rating.",
+      "write": "Bought this? Log in to write a review — it goes live after moderation.",
+      "login": "Log in"
+    },
+    "qa": {
+      "title": "Questions & answers",
+      "empty": "No questions yet. Log in to ask our team — we answer within one working day."
+    },
+    "related": "You might also like",
+    "recent": "Recently viewed",
+    "sticky": {
+      "label": "Quick purchase"
+    },
+    "reviewsLink": "Read reviews",
+    "noRating": "No reviews yet"
   },
   "cart": {},
   "checkout": {},
