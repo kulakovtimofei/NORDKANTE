@@ -2,7 +2,6 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getSupabaseEnv } from "@/lib/supabase/env";
-import { promoCodes } from "@/supabase/seed-data/catalog";
 import type { Promo } from "@/lib/pricing";
 import type { CatalogSnapshot } from "@/lib/catalog/types";
 
@@ -149,8 +148,9 @@ export class MemoryCartStore implements CartStore {
     if (c) c.promo = code;
   }
   async findPromo(code: string) {
-    const p = promoCodes.find((x) => x.code.toLowerCase() === code.trim().toLowerCase());
-    return p ? { code: p.code, type: p.type, value: p.value, minOrderAmount: p.min, isActive: true } : null;
+    const { memPromos } = await import("@/lib/admin/memory-store");
+    const p = [...memPromos().values()].find((x) => x.code.toLowerCase() === code.trim().toLowerCase());
+    return p ? { code: p.code, type: p.type, value: p.value, minOrderAmount: p.minOrderAmount, startsAt: p.startsAt, endsAt: p.endsAt, usageLimit: p.usageLimit, usedCount: p.usedCount, isActive: p.isActive } : null;
   }
   async variantInfo(ids: string[], snap: CatalogSnapshot) {
     const map = new Map<string, VariantInfo>();

@@ -3,57 +3,55 @@ import "server-only";
  * Read-only catalog built from supabase/seed-data — used when Supabase isn't configured
  * (local preview / design work). Same shape as the database source.
  */
-import { createHash } from "node:crypto";
-import { brands, categories, vatRates } from "@/supabase/seed-data/catalog";
 import { products } from "@/supabase/seed-data/products";
-import { reviews } from "@/supabase/seed-data/community";
 import { memProducts } from "@/lib/admin/memory-db";
+import { memBrands, memCategories, memReviews, memSettings } from "@/lib/admin/memory-store";
 import { memorySold } from "@/lib/cart/store";
 import type { Locale } from "@/lib/i18n/routing";
 import type { CatalogSnapshot } from "@/lib/catalog/types";
 
-const uuid = (key: string) => {
-  const h = createHash("md5").update(key).digest("hex");
-  return `${h.slice(0, 8)}-${h.slice(8, 12)}-4${h.slice(13, 16)}-a${h.slice(17, 20)}-${h.slice(20, 32)}`;
-};
 
 export function seedSnapshot(locale: Locale): CatalogSnapshot {
-  const parentOf = Object.fromEntries(categories.map((c) => [c.slug, c.parent ?? null]));
+  const cats = [...memCategories().values()].filter((c) => c.isActive);
+  const parentOf = Object.fromEntries(cats.map((c) => [c.slug, c.parentSlug]));
   const root = (slug: string): string => (parentOf[slug] ? root(parentOf[slug]!) : slug);
+  const brandList = [...memBrands().values()].filter((b) => b.isActive);
+  const st = memSettings();
+  const reviews = [...memReviews().values()];
 
   return {
     locale,
-    brands: brands.map((b) => ({ slug: b.slug, name: b.name })),
-    categories: categories.map((c) => ({
-      id: uuid(`category:${c.slug}`),
+    brands: brandList.map((b) => ({ slug: b.slug, name: b.name })),
+    categories: cats.map((c) => ({
+      id: c.id,
       slug: c.slug,
-      parentSlug: c.parent ?? null,
-      sortOrder: c.sort,
-      name: c.name[locale],
-      description: c.description?.[locale] ?? null,
-      imageUrl: `/images/categories/${c.slug}.svg`,
-      specSchema: c.specSchema ?? [],
+      parentSlug: c.parentSlug,
+      sortOrder: c.sortOrder,
+      name: c.name[locale] || c.name.en,
+      description: c.description[locale] || c.description.en || null,
+      imageUrl: c.imageUrl,
+      specSchema: c.specSchema,
     })),
     settings: {
-      freeShippingThreshold: 10000,
-      flatShippingRate: 590,
-      expressShippingRate: 1290,
-      usdRate: 1.08,
-      homeCountry: "DE",
-      homeVatRate: vatRates.DE,
-      vatRates,
-      shippingCountries: Object.keys(vatRates),
-      paymentMethods: ["cash_on_delivery", "bank_transfer"],
-      bankDetails: { account_holder: "NORDKANTE Outdoor GmbH (placeholder)", iban: "DE00 0000 0000 0000 0000 00", bic: "XXXXDEXXXXX" },
-      storeEmail: "hello@nordkante.example",
+      freeShippingThreshold: st.freeShippingThreshold,
+      flatShippingRate: st.flatShippingRate,
+      expressShippingRate: st.expressShippingRate,
+      usdRate: st.usdRate,
+      homeCountry: st.homeCountry,
+      homeVatRate: st.vatRates[st.homeCountry] ?? 19,
+      vatRates: st.vatRates,
+      shippingCountries: Object.keys(st.vatRates),
+      paymentMethods: st.paymentMethods,
+      bankDetails: st.bankDetails,
+      storeEmail: st.storeEmail,
     },
     products: [...memProducts().values()]
       .filter((p) => p.status === "active")
       .flatMap((p) => {
         const t = p.translations[locale].name ? p.translations[locale] : p.translations.en;
-        const approved = reviews.filter((r) => r.product === p.slug && r.approved !== false);
+        const approved = reviews.filter((r) => r.productSlug === p.slug && r.isApproved);
         const rating = approved.length ? approved.reduce((s, r) => s + r.rating, 0) / approved.length : 0;
-        const brand = brands.find((b) => b.slug === p.brandSlug);
+        const brand = brandList.find((b) => b.slug === p.brandSlug);
         const variants = p.variants
           .filter((v) => v.active)
           .map((v) => ({
@@ -75,8 +73,8 @@ export function seedSnapshot(locale: Locale): CatalogSnapshot {
           description: t.description,
           features: t.features,
           brand: brand ? { slug: brand.slug, name: brand.name } : null,
-          categorySlug: p.categorySlug,
-          rootCategorySlug: p.categorySlug ? root(p.categorySlug) : null,
+          categorySlug: p.categorySlug && parentOf[p.categorySlug] !== undefined ? p.categorySlug : null,
+          rootCategorySlug: p.categorySlug && parentOf[p.categorySlug] !== undefined ? root(p.categorySlug) : null,
           price: Math.min(...variants.map((v) => v.price)),
           compareAt: p.compareAt,
           images: p.images.map((i) => ({ url: i.url, alt: i.alt[locale] || t.name })),

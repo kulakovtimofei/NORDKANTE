@@ -11,6 +11,7 @@ import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import { signOut } from "@/actions/auth";
 import { LogoMark } from "@/components/layout/logo";
 import { cn } from "@/lib/utils";
+import { NewOrderListener } from "./new-order-listener";
 
 const NAV = [
   ["dashboard", "/admin", LayoutDashboard],
@@ -81,11 +82,11 @@ export function AdminShell({ user, preview, children }: { user: { name: string; 
   return (
     <div className="theme-admin min-h-svh bg-background text-foreground" data-admin-theme={theme}>
       {preview && (
-        <p role="status" className="bg-accent px-4 py-1.5 text-center text-xs font-semibold text-accent-foreground">{t("preview")}</p>
+        <p role="status" className="bg-accent px-4 print:hidden py-1.5 text-center text-xs font-semibold text-accent-foreground">{t("preview")}</p>
       )}
       <div className="flex">
         {/* Sidebar */}
-        <aside className={cn("sticky top-0 hidden h-svh shrink-0 flex-col border-r border-border bg-card transition-[width] lg:flex", collapsed ? "w-[68px]" : "w-60")}>
+        <aside className={cn("sticky top-0 hidden h-svh print:!hidden shrink-0 flex-col border-r border-border bg-card transition-[width] lg:flex", collapsed ? "w-[68px]" : "w-60")}>
           <div className="flex h-14 items-center gap-2 border-b border-border px-4">
             <LogoMark className="h-5 text-primary" />
             <span className={cn("font-display text-sm font-bold tracking-[0.15em] uppercase", collapsed && "sr-only")}>{t("title")}</span>
@@ -108,7 +109,7 @@ export function AdminShell({ user, preview, children }: { user: { name: string; 
         )}
 
         <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-border bg-card/90 px-4 backdrop-blur">
+          <header className="sticky top-0 z-30 flex h-14 print:hidden items-center gap-3 border-b border-border bg-card/90 px-4 backdrop-blur">
             <button type="button" className="rounded-lg p-2 hover:bg-secondary lg:hidden" aria-label={t("nav.menu")} onClick={() => setMobileOpen(true)}>
               <Menu className="size-5" />
             </button>
@@ -148,10 +149,11 @@ export function AdminShell({ user, preview, children }: { user: { name: string; 
               )}
             </div>
           </header>
-          <main className="p-4 md:p-6 lg:p-8">{children}</main>
+          <main className="p-4 md:p-6 lg:p-8 print:p-0">{children}</main>
         </div>
       </div>
       <Toaster position="top-right" richColors />
+      {!preview && <NewOrderListener />}
     </div>
   );
 }

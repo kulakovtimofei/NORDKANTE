@@ -778,7 +778,6 @@
       "logout": "Log out",
       "language": "Admin language"
     },
-    "soon": "This section arrives in the next update.",
     "dash": {
       "revenueToday": "Revenue today",
       "revenue7": "Revenue · 7 days",
@@ -935,6 +934,209 @@
     "theme": {
       "light": "Light theme",
       "dark": "Dark theme"
+    },
+    "common": {
+      "save": "Save",
+      "saved": "Saved",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "new": "New",
+      "search": "Search",
+      "all": "All",
+      "active": "Active",
+      "inactive": "Inactive",
+      "confirmDelete": "Delete this item? This cannot be undone.",
+      "error": "Error: {reason}",
+      "none": "Nothing here yet.",
+      "close": "Close",
+      "yes": "Yes",
+      "no": "No",
+      "back": "Back"
+    },
+    "inv": {
+      "product": "Product",
+      "variant": "Variant",
+      "sku": "SKU",
+      "stock": "Stock",
+      "threshold": "Low at",
+      "status": "Status",
+      "ok": "OK",
+      "low": "Low",
+      "out": "Out",
+      "adjust": "Adjust",
+      "history": "History",
+      "mode": {
+        "delta": "Add / remove",
+        "set": "Set to"
+      },
+      "value": "Quantity",
+      "reason": "Reason",
+      "reasons": {
+        "restock": "Restock",
+        "manual_adjustment": "Manual adjustment",
+        "return": "Return",
+        "order": "Order",
+        "order_cancelled": "Order cancelled"
+      },
+      "note": "Note (required)",
+      "apply": "Apply",
+      "dec": "Remove 1 from {sku}",
+      "inc": "Add 1 to {sku}",
+      "quickNote": "Quick adjustment",
+      "movements": "Stock movements · {sku}",
+      "date": "Date",
+      "delta": "Change",
+      "order": "Order",
+      "admin": "By",
+      "export": "Export CSV",
+      "import": "Import CSV",
+      "importHint": "One line per SKU: sku,delta (e.g. NK-SSS2-270M-01,10). A header line is optional.",
+      "preview": "Validate",
+      "applyImport": "Apply {count} changes",
+      "imported": "{count} stock changes applied",
+      "line": "Line",
+      "current": "Current",
+      "next": "After",
+      "errors": {
+        "UNKNOWN_SKU": "Unknown SKU",
+        "INVALID_DELTA": "Invalid quantity",
+        "NEGATIVE_STOCK": "Stock would go below 0"
+      },
+      "filter": {
+        "all": "All",
+        "low": "Low",
+        "out": "Out of stock"
+      }
+    },
+    "ord": {
+      "number": "Order",
+      "date": "Date",
+      "customer": "Customer",
+      "items": "Items",
+      "total": "Total",
+      "payment": "Payment",
+      "status": "Status",
+      "method": "Method",
+      "from": "From",
+      "to": "To",
+      "searchPh": "Order number or email",
+      "newToast": "New order {number} — {total}",
+      "timeline": "Timeline",
+      "changeStatus": "Change status",
+      "noteOptional": "Note (optional)",
+      "adminNote": "Internal note",
+      "customerNote": "Customer note",
+      "cancel": "Cancel order",
+      "cancelConfirm": "Cancel this order and return the stock?",
+      "markPaid": "Mark payment received",
+      "packingSlip": "Packing slip",
+      "print": "Print",
+      "shipTo": "Ship to",
+      "stripe": "Open in Stripe",
+      "noTransitions": "No further status changes possible.",
+      "errors": {
+        "INVALID_TRANSITION": "This status change isn't allowed.",
+        "CANNOT_CANCEL": "Shipped or delivered orders can't be cancelled."
+      },
+      "payStatus": {
+        "unpaid": "Unpaid",
+        "pending": "Pending",
+        "paid": "Paid",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      },
+      "qty": "Qty"
+    },
+    "cat": {
+      "slug": "Slug",
+      "parent": "Parent",
+      "root": "— top level —",
+      "name": "Name ({locale})",
+      "description": "Description ({locale})",
+      "image": "Image URL",
+      "products": "Products",
+      "order": "Order",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "dragHint": "Drag rows or use the arrows to reorder.",
+      "errors": {
+        "HAS_CHILDREN": "Delete or move the sub-categories first.",
+        "EN_REQUIRED": "English name is required."
+      }
+    },
+    "brand": {
+      "name": "Name",
+      "logo": "Logo URL"
+    },
+    "cust": {
+      "email": "Email",
+      "name": "Name",
+      "role": "Role",
+      "orders": "Orders",
+      "spent": "Spent",
+      "since": "Since",
+      "roles": {
+        "customer": "Customer",
+        "admin": "Admin"
+      },
+      "promote": "Make admin",
+      "demote": "Remove admin",
+      "confirmRole": "Change the role of {email}?",
+      "errors": {
+        "CANNOT_DEMOTE_SELF": "You can't remove your own admin role.",
+        "PREVIEW": "Roles need real accounts (database)."
+      },
+      "previewNote": "Preview: grouped by order email (no accounts without the database)."
+    },
+    "promo": {
+      "code": "Code",
+      "type": "Type",
+      "value": "Value",
+      "min": "Min. order (€)",
+      "starts": "Starts",
+      "ends": "Ends",
+      "limit": "Usage limit",
+      "used": "Used",
+      "types": {
+        "percent": "Percent",
+        "fixed": "Fixed (€)",
+        "free_shipping": "Free shipping"
+      },
+      "valueHint": "Percent: 1–100 · Fixed: euros",
+      "errors": {
+        "CODE_TAKEN": "This code already exists.",
+        "PERCENT_RANGE": "Percent must be 1–100.",
+        "DATES": "End must be after start."
+      }
+    },
+    "rev": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "all": "All",
+      "approve": "Approve",
+      "reject": "Reject",
+      "product": "Product",
+      "rating": "Rating"
+    },
+    "set": {
+      "shipping": "Shipping",
+      "free": "Free shipping from (€)",
+      "flat": "Standard rate (€)",
+      "express": "Express rate (€)",
+      "tax": "Tax & currency",
+      "home": "Home country (prices incl. its VAT)",
+      "usd": "USD rate (display only)",
+      "vat": "VAT rates by country (%)",
+      "payments": "Payment methods",
+      "store": "Store",
+      "email": "Store email",
+      "lowStock": "Low-stock email alerts",
+      "bank": "Bank details (shown for prepayment)",
+      "holder": "Account holder",
+      "errors": {
+        "HOME_VAT": "The home country needs a VAT rate."
+      }
     }
   },
   "announcement": {

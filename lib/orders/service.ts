@@ -10,8 +10,15 @@ import type { OrderView, PlaceOrderError } from "./types";
 
 type Placed = { ok: true; orderNumber: string; accessToken: string } | { ok: false; error: PlaceOrderError };
 
-const g = globalThis as unknown as { __nkOrders?: Map<string, OrderView & { accessToken: string; userId: string | null }>; __nkSeq?: number };
-type MemOrder = OrderView & { accessToken: string; userId: string | null };
+const g = globalThis as unknown as { __nkOrders?: Map<string, MemOrder>; __nkSeq?: number };
+export type MemOrder = OrderView & {
+  accessToken: string;
+  userId: string | null;
+  adminNote: string | null;
+  customerNote: string | null;
+  lines: { variantId: string; quantity: number }[];
+  history: { from: string | null; to: string; note: string | null; at: string; by: string | null }[];
+};
 const memOrders: Map<string, MemOrder> = (g.__nkOrders ??= new Map<string, MemOrder>());
 
 export function safeEqual(a: string, b: string) {
@@ -85,6 +92,10 @@ export async function placeOrder(locale: Locale, cartToken: string, input: Check
     orderNumber,
     accessToken,
     userId,
+    adminNote: null,
+    customerNote: input.customerNote ?? null,
+    lines: cart.lines.map((l) => ({ variantId: l.variantId, quantity: l.quantity })),
+    history: [{ from: null, to: "processing", note: "order placed", at: new Date().toISOString(), by: null }],
     status: "processing",
     paymentMethod: input.paymentMethod,
     paymentStatus: "pending",
@@ -119,10 +130,7 @@ export async function getOrderForViewer(orderNumber: string, opts: { token?: str
     if (!o) return null;
     const allowed = (opts.token && safeEqual(opts.token, o.accessToken)) || (opts.userId && o.userId === opts.userId);
     if (!allowed) return null;
-    const { accessToken: _a, userId: _u, ...view } = o;
-    void _a;
-    void _u;
-    return view;
+    return toView(o);
   }
   if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null;
   const sb = createAdminClient();
@@ -154,4 +162,41 @@ export async function listUserOrders(userId: string) {
 /** All in-memory orders (admin preview dashboard). */
 export function listMemoryOrders() {
   return [...memOrders.values()];
+}
+
+function toView(o: MemOrder): OrderView {
+  return {
+    orderNumber: o.orderNumber, status: o.status, paymentMethod: o.paymentMethod, paymentStatus: o.paymentStatus, createdAt: o.createdAt,
+    email: o.email, locale: o.locale, items: o.items, subtotal: o.subtotal, discount: o.discount, shipping: o.shipping, vatRate: o.vatRate,
+    vatIncluded: o.vatIncluded, total: o.total, promoCode: o.promoCode, shippingMethod: o.shippingMethod, shippingAddress: o.shippingAddress,
+  };
+}
+
+/** Same transition table as public.order_transition_allowed() in SQL. */
+export const ORDER_TRANSITIONS: Record<string, string[]> = {
+  pending_payment: ["paid", "cancelled"],
+  paid: ["processing", "refunded", "cancelled"],
+  processing: ["shipped", "cancelled"],
+  shipped: ["delivered"],
+  delivered: ["refunded"],
+  cancelled: [],
+  refunded: [],
+};
+
+export function memOrder(number: string) {
+  return memOrders.get(number) ?? null;
+}
+
+/** Memory mirror of set_order_status()/cancel_order(): validates transitions, returns stock on cancel. */
+export function memSetStatus(number: string, to: string, note: string | null) {
+  const o = memOrders.get(number);
+  if (!o) throw new Error("ORDER_NOT_FOUND");
+  if (o.status === to) return;
+  if (!(ORDER_TRANSITIONS[o.status] ?? []).includes(to)) throw new Error(to === "cancelled" ? "CANNOT_CANCEL" : "INVALID_TRANSITION");
+  if (to === "cancelled") for (const l of o.lines) memorySold.set(l.variantId, (memorySold.get(l.variantId) ?? 0) - l.quantity);
+  if (to === "paid") o.paymentStatus = "paid";
+  if (to === "refunded") o.paymentStatus = "refunded";
+  if (to === "delivered" && o.paymentMethod === "cash_on_delivery") o.paymentStatus = "paid";
+  o.history.push({ from: o.status, to, note, at: new Date().toISOString(), by: "admin" });
+  o.status = to;
 }

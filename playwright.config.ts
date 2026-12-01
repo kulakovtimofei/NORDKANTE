@@ -11,10 +11,10 @@ export default defineConfig({
   retries: process.env.CI ? 2 : 0,
   use: { trace: "off" },
   projects: [
-    { name: "desktop", testIgnore: /admin\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${PORT}` } },
-    { name: "mobile", testIgnore: /admin\.spec/, use: { ...devices["Pixel 7"], baseURL: `http://localhost:${PORT}` } },
+    { name: "desktop", testIgnore: /admin2?\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${PORT}` } },
+    { name: "mobile", testIgnore: /admin2?\.spec/, use: { ...devices["Pixel 7"], baseURL: `http://localhost:${PORT}` } },
     // Admin preview server: in-memory data + ADMIN_PREVIEW=1 (never used against Supabase)
-    { name: "admin", testMatch: /admin\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${ADMIN_PORT}` } },
+    { name: "admin", testMatch: /admin2?\.spec/, use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, baseURL: `http://localhost:${ADMIN_PORT}` } },
   ],
   webServer: [
     { command: `npm run start -- -p ${PORT}`, port: PORT, reuseExistingServer: !process.env.CI, timeout: 120_000, env },

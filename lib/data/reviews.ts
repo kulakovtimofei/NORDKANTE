@@ -4,8 +4,8 @@ import { createClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/database";
 import type { Locale } from "@/lib/i18n/routing";
 import { getSupabaseEnv } from "@/lib/supabase/env";
-import { reviews as seedReviews } from "@/supabase/seed-data/community";
-import { products as seedProducts } from "@/supabase/seed-data/products";
+import { memReviews } from "@/lib/admin/memory-store";
+import { memProducts, seedUuid } from "@/lib/admin/memory-db";
 
 export type HomeReview = {
   productSlug?: string;
@@ -22,23 +22,14 @@ export type HomeReview = {
 export const REVIEWS_TAG = "reviews";
 
 function fromSeed(locale: Locale): HomeReview[] {
-  const DAY = 86_400_000;
-  const now = Math.floor(Date.now() / DAY) * DAY;
-  return seedReviews
-    .map((r, i) => ({ r, i }))
-    .filter(({ r }) => r.approved !== false)
-    .map(({ r, i }) => {
-      const p = seedProducts.find((x) => x.slug === r.product);
+  return [...memReviews().values()]
+    .filter((r) => r.isApproved)
+    .map((r) => {
+      const p = memProducts().get(seedUuid(`product:${r.productSlug}`)) ?? [...memProducts().values()].find((x) => x.slug === r.productSlug);
+      const name = p ? p.translations[locale].name || p.translations.en.name : null;
       return {
-        id: `seed-${i}`,
-        author: r.author,
-        rating: r.rating,
-        title: r.title,
-        body: r.body,
-        locale: r.locale,
-        createdAt: new Date(now - r.daysAgo * DAY).toISOString(),
-        product: p ? { slug: p.slug, name: p.copy[locale][0] } : null,
-        productSlug: r.product,
+        id: r.id, author: r.author, rating: r.rating, title: r.title, body: r.body, locale: r.locale, createdAt: r.createdAt,
+        product: p && name ? { slug: p.slug, name } : null, productSlug: r.productSlug,
       };
     });
 }
@@ -77,7 +68,7 @@ const cached = unstable_cache(fromSupabase, ["home-reviews"], { tags: [REVIEWS_T
 
 /** Approved reviews, the visitor's language first, then newest. */
 export async function getHomeReviews(locale: Locale, limit = 9) {
-  const all = getSupabaseEnv() ? await cached(locale) : fromSeed(locale);
+  const all = getSupabaseEnv() && process.env.CART_DEV_MEMORY !== "1" ? await cached(locale) : fromSeed(locale);
   const sorted = [...all].sort(
     (a, b) => Number(b.locale === locale) - Number(a.locale === locale) || b.createdAt.localeCompare(a.createdAt),
   );
@@ -87,7 +78,7 @@ export async function getHomeReviews(locale: Locale, limit = 9) {
 
 /** All approved reviews for one product (newest first) + star breakdown. */
 export async function getProductReviews(locale: Locale, slug: string) {
-  const all = getSupabaseEnv() ? await cached(locale) : fromSeed(locale);
+  const all = getSupabaseEnv() && process.env.CART_DEV_MEMORY !== "1" ? await cached(locale) : fromSeed(locale);
   const items = all.filter((r) => r.productSlug === slug).sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   const breakdown = [5, 4, 3, 2, 1].map((stars) => ({ stars, count: items.filter((r) => r.rating === stars).length }));
   const average = items.length ? Math.round((items.reduce((s, r) => s + r.rating, 0) / items.length) * 10) / 10 : 0;
