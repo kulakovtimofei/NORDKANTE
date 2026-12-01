@@ -2,7 +2,7 @@
 export default function GlobalNotFound() {
   return (
     <html lang="en">
-      <body style={{ background: "#0E1A14", color: "#F4F1EA", fontFamily: "sans-serif", display: "grid", placeItems: "center", minHeight: "100vh", margin: 0 }}>
+      <body style={{ background: "#061619", color: "#EEF6F4", fontFamily: "sans-serif", display: "grid", placeItems: "center", minHeight: "100vh", margin: 0 }}>
         <h1>404</h1>
       </body>
     </html>

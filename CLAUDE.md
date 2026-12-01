@@ -5,11 +5,12 @@ Full plan: PLAN.md. Work phase by phase; after each phase run build, lint, `tsc 
 ## Stack
 Next.js 16 (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · POD / bank transfer (Stripe deferred — do not add until owner asks) · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
 
-## Design tokens
-forest-950 #0E1A14 · forest-800 #1C3328 · moss-500 #5C7A4A · bone-50 #F4F1EA · stone-400 #A8A396 · ember-500 #E2632B (CTAs/badges/sale) · lake-400 #6FA3B5 (secondary, muted water tones) · aqua-400 #6FD3C8 = Pantone 14-4812 Aqua Splash (links, focus rings, highlights; approx. sRGB).
-Radius: cards 16px, pills 999px. Alternate dark/bone sections. Film grain on dark sections.
+## Design tokens (palette built around Pantone 14-4812 Aqua Splash — NOT camo/forest green)
+abyss-950 #061619 (main dark bg) · deep-800 #0C2A30 (dark surfaces) · tide-600 #145A5E · aqua-400 #6FD3C8 (Pantone Aqua Splash, approx.: primary CTAs, links, focus) · aqua-200 #B9ECE6 · foam-50 #EEF6F4 (light sections, text on dark) · pebble-400 #94A8A6 (muted text) · buoy-500 #FF6B4A (sale/low-stock/alerts ONLY).
+Semantic: bg-primary = aqua on dark (dark text); `.theme-foam` sections invert (abyss buttons, aqua text). `text-sale` for sale prices.
+Radius: cards 16px, pills 999px. Alternate abyss/foam sections. Film grain on dark sections.
 Fonts (next/font, subsets latin, latin-ext, cyrillic): Oswald 600–700 display (uppercase, tight); Inter 400/500/600 body; JetBrains Mono for specs/SKUs/prices in tables.
-Admin: neutral shadcn dashboard, same fonts + ember accent.
+Admin: neutral shadcn dashboard, same fonts + aqua accent.
 
 ## i18n rules
 - NEVER hardcode visible strings (incl. aria-labels, alt, toasts, zod errors). Use messages/{en,de,ru}.json namespaces: common, nav, home, catalog, product, cart, checkout, account, cookies, errors, meta, admin (admin: en+ru).

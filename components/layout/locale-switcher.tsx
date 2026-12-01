@@ -25,7 +25,7 @@ function Switcher() {
           aria-label={t(locale)}
           className={cn(
             "rounded-full px-3 py-1 font-mono text-xs uppercase transition-colors",
-            locale === current ? "bg-bone-50 text-forest-950" : "text-stone-400 hover:text-bone-50",
+            locale === current ? "bg-aqua-400 text-abyss-950" : "text-pebble-400 hover:text-foam-50",
           )}
         >
           {locale}

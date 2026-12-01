@@ -15,13 +15,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         <LocaleSwitcher />
       </header>
       <section className="relative z-10 flex flex-1 flex-col justify-center gap-8 px-4 py-16 md:px-10">
-        <p className="font-mono text-xs tracking-[0.3em] text-stone-400 uppercase">
+        <p className="font-mono text-xs tracking-[0.3em] text-pebble-400 uppercase">
           {t("eyebrow")}
         </p>
-        <h1 className="text-display max-w-5xl text-[clamp(2.5rem,9vw,7.5rem)]">
+        <h1 className="text-display bg-gradient-to-br from-foam-50 via-aqua-200 to-aqua-400 bg-clip-text text-transparent max-w-5xl text-[clamp(2.5rem,9vw,7.5rem)]">
           {t("title")}
         </h1>
-        <p className="max-w-xl text-lg text-stone-400">{t("subtitle")}</p>
+        <p className="max-w-xl text-lg text-pebble-400">{t("subtitle")}</p>
         <div className="flex flex-wrap gap-3">
           <Button size="lg">{t("primaryCta")}</Button>
           <Button size="lg" variant="ghost">
@@ -29,19 +29,19 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           </Button>
         </div>
       </section>
-      <section className="theme-bone bg-background px-4 py-12 text-foreground md:px-10">
+      <section className="theme-foam bg-background px-4 py-12 text-foreground md:px-10">
         <h2 className="text-display mb-6 text-3xl">{t("tokensTitle")}</h2>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
           {(
             [
-              ["forest-950", "bg-forest-950"],
-              ["forest-800", "bg-forest-800"],
-              ["moss-500", "bg-moss-500"],
-              ["bone-50", "bg-bone-50 ring-1 ring-black/10"],
-              ["stone-400", "bg-stone-400"],
-              ["ember-500", "bg-ember-500"],
-              ["lake-400", "bg-lake-400"],
+              ["abyss-950", "bg-abyss-950"],
+              ["deep-800", "bg-deep-800"],
+              ["tide-600", "bg-tide-600"],
               ["aqua-400", "bg-aqua-400"],
+              ["aqua-200", "bg-aqua-200"],
+              ["foam-50", "bg-foam-50 ring-1 ring-black/10"],
+              ["pebble-400", "bg-pebble-400"],
+              ["buoy-500", "bg-buoy-500"],
             ] as const
           ).map(([name, cls]) => (
             <li key={name} className="rounded-[16px] bg-card p-3">

@@ -221,6 +221,9 @@ After each phase: `npm run build`, `npm run lint`, `npx tsc --noEmit`, tests; Pl
 
 ---
 
+## 5b. Visual direction update (owner, 2026-12-01)
+Palette rebuilt around Pantone 14-4812 Aqua Splash to stand out from typical camo-green fishing stores: deep-water abyss/teal darks, aqua primary, cool foam lights, buoy orange only for sale/alerts. Mood shifts from "pine forest" to "clear cold water at dawn". Tokens in CLAUDE.md.
+
 ## 6. Defaults I chose (please review)
 
 1. **Tailwind v4** (CSS-first `@theme` tokens) — current shadcn default. Tokens defined once in `app/globals.css`.

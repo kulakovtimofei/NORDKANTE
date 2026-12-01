@@ -4,63 +4,67 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Brand tokens */
-  --forest-950: #0e1a14;
-  --forest-800: #1c3328;
-  --moss-500: #5c7a4a;
-  --bone-50: #f4f1ea;
-  --stone-400: #a8a396;
-  --ember-500: #e2632b;
-  --lake-400: #6fa3b5;
-  --aqua-400: #6fd3c8; /* Pantone 14-4812 Aqua Splash (Color of the Year 2027), approx. sRGB */
+  /* Brand palette — built around Pantone 14-4812 Aqua Splash */
+  --abyss-950: #061619; /* main dark background: deep water */
+  --deep-800: #0c2a30; /* raised dark surfaces */
+  --tide-600: #145a5e; /* dark teal, secondary surfaces */
+  --aqua-400: #6fd3c8; /* Pantone 14-4812 Aqua Splash (approx. sRGB) — primary accent */
+  --aqua-200: #b9ece6; /* light aqua tint */
+  --foam-50: #eef6f4; /* light sections / text on dark */
+  --pebble-400: #94a8a6; /* muted text */
+  --buoy-500: #ff6b4a; /* sale prices, low-stock, alerts only */
 
-  /* shadcn semantic tokens — storefront is dark by default */
   --radius: 1rem;
-  --background: var(--forest-950);
-  --foreground: var(--bone-50);
-  --card: var(--forest-800);
-  --card-foreground: var(--bone-50);
-  --popover: var(--forest-800);
-  --popover-foreground: var(--bone-50);
-  --primary: var(--ember-500);
-  --primary-foreground: #ffffff;
-  --secondary: var(--forest-800);
-  --secondary-foreground: var(--bone-50);
-  --muted: #16261e;
-  --muted-foreground: var(--stone-400);
-  --accent: var(--moss-500);
-  --accent-foreground: var(--bone-50);
-  --destructive: #d9412b;
-  --border: rgb(244 241 234 / 0.12);
-  --input: rgb(244 241 234 / 0.18);
+  --background: var(--abyss-950);
+  --foreground: var(--foam-50);
+  --card: var(--deep-800);
+  --card-foreground: var(--foam-50);
+  --popover: var(--deep-800);
+  --popover-foreground: var(--foam-50);
+  --primary: var(--aqua-400);
+  --primary-foreground: var(--abyss-950);
+  --secondary: var(--deep-800);
+  --secondary-foreground: var(--foam-50);
+  --muted: #0a2227;
+  --muted-foreground: var(--pebble-400);
+  --accent: var(--tide-600);
+  --accent-foreground: var(--foam-50);
+  --sale: var(--buoy-500);
+  --destructive: #e5484d;
+  --border: rgb(238 246 244 / 0.12);
+  --input: rgb(238 246 244 / 0.18);
   --ring: var(--aqua-400);
 }
 
-/* Light (bone) sections and the admin light theme */
-.theme-bone {
-  --background: var(--bone-50);
-  --foreground: var(--forest-950);
+/* Light (foam) sections */
+.theme-foam {
+  --background: var(--foam-50);
+  --foreground: var(--abyss-950);
   --card: #ffffff;
-  --card-foreground: var(--forest-950);
+  --card-foreground: var(--abyss-950);
   --popover: #ffffff;
-  --popover-foreground: var(--forest-950);
-  --secondary: #e8e3d8;
-  --secondary-foreground: var(--forest-950);
-  --muted: #ebe7de;
-  --muted-foreground: #5f5b52;
-  --border: rgb(14 26 20 / 0.12);
-  --input: rgb(14 26 20 / 0.2);
+  --popover-foreground: var(--abyss-950);
+  --primary: var(--abyss-950);
+  --primary-foreground: var(--aqua-400);
+  --secondary: #dcebe8;
+  --secondary-foreground: var(--abyss-950);
+  --muted: #e3efec;
+  --muted-foreground: #4b6461;
+  --sale: #d8432a;
+  --border: rgb(6 22 25 / 0.12);
+  --input: rgb(6 22 25 / 0.2);
+  --ring: var(--tide-600);
 }
 
 @theme inline {
-  --color-forest-950: var(--forest-950);
-  --color-forest-800: var(--forest-800);
-  --color-moss-500: var(--moss-500);
-  --color-bone-50: var(--bone-50);
-  --color-stone-400: var(--stone-400);
-  --color-ember-500: var(--ember-500);
-  --color-lake-400: var(--lake-400);
+  --color-abyss-950: var(--abyss-950);
+  --color-deep-800: var(--deep-800);
+  --color-tide-600: var(--tide-600);
   --color-aqua-400: var(--aqua-400);
+  --color-aqua-200: var(--aqua-200);
+  --color-foam-50: var(--foam-50);
+  --color-pebble-400: var(--pebble-400);
+  --color-buoy-500: var(--buoy-500);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -76,6 +80,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-sale: var(--sale);
   --color-destructive: var(--destructive);
   --color-border: var(--border);
   --color-input: var(--input);
@@ -105,7 +110,7 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
   :focus-visible {
-    outline: 2px solid var(--aqua-400);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
   h1, h2, h3, .font-display {
@@ -115,7 +120,7 @@
   /* thin custom scrollbar */
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--moss-500) transparent;
+    scrollbar-color: var(--tide-600) transparent;
   }
 }
 
