@@ -274,3 +274,9 @@ Palette rebuilt around Pantone 14-4812 Aqua Splash to stand out from typical cam
 - Store pages are dynamic because the currency cookie is read on the server; revisit in Phase 12 for performance (e.g. client-side currency or PPR).
 - Admin guard rewrites to `/<locale>/__404` (localized not-found); a `[...rest]` catch-all renders 404 for unknown paths.
 - SQL setup in one paste: `npm run db:bundle` → `supabase/setup-all.sql`.
+
+## 11. Hero 3D diorama (owner request, part of Phase 5)
+- `components/three/pond-scene.tsx`: procedural low-poly floating island — Aqua Splash pond with ripple rings around a bobbing float, jetty with flickering lantern light, angler in modern gear (orange puffer, aqua beanie, teal pack, aqua-soled boots) holding a rod with a live sagging line, pines, rocks, reeds, fireflies, stars, fog; dawn key light + cool rim light, ACES tone mapping, shadows.
+- `components/three/hero-scene.tsx`: loaded via `next/dynamic` (ssr:false) only at ≥768px after idle; rendering paused off-screen (IntersectionObserver → frameloop "never"); `prefers-reduced-motion` freezes all motion; canvas is decorative (aria-hidden). dpr [1, 1.5]. No external assets/HDRs.
+- Header: full desktop nav from 1280px (DE/RU fit), language switcher in the header from 1400px; below that both live in the drawer.
+- Remaining for Phase 5: 4-slide hero slider (Ken Burns, word-by-word headlines, glass product card) with per-slide 3D objects; procedural product models for the product page.

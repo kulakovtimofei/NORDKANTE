@@ -68,14 +68,14 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
         onMouseLeave={() => hover(null)}
       >
         <div className="mx-auto flex h-16 max-w-[1920px] items-center gap-4 px-4 md:h-20 md:px-8">
-          <button type="button" className={cn(iconBtn, "lg:hidden")} aria-label={t("openMenu")} onClick={() => setMobileNavOpen(true)}>
+          <button type="button" className={cn(iconBtn, "xl:hidden")} aria-label={t("openMenu")} onClick={() => setMobileNavOpen(true)}>
             <Menu className="size-5" />
           </button>
           <Link href="/" className="shrink-0" aria-label={t("home")}>
             <Logo className="[&>span]:hidden sm:[&>span]:inline" />
           </Link>
 
-          <nav aria-label={t("main")} className="hidden flex-1 justify-center lg:flex">
+          <nav aria-label={t("main")} className="hidden flex-1 justify-center xl:flex">
             <ul className="flex items-center gap-1">
               {nav.map((item) => (
                 <li key={item.slug} onMouseEnter={() => hover(item.slug)}>
@@ -115,11 +115,11 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <div className="ml-auto flex items-center gap-1 xl:ml-0">
             <button type="button" className={iconBtn} aria-label={t("search")} onClick={() => setSearchOpen(true)}>
               <Search className="size-5" />
             </button>
-            <div className="hidden xl:block">
+            <div className="hidden min-[1400px]:block">
               <LocaleSwitcher />
             </div>
             <Link href="/wishlist" className={cn(iconBtn, "hidden sm:grid")} aria-label={t("wishlist")}>
@@ -142,7 +142,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
         {/* Mega menu */}
         {open && (
           <div
-            className="absolute inset-x-0 top-full hidden border-b border-border bg-abyss-950 shadow-2xl shadow-black/50 lg:block animate-in fade-in slide-in-from-top-2 duration-200"
+            className="absolute inset-x-0 top-full hidden border-b border-border bg-abyss-950 shadow-2xl shadow-black/50 xl:block animate-in fade-in slide-in-from-top-2 duration-200"
             onMouseEnter={() => hover(open)}
           >
             <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_minmax(260px,320px)] gap-10 px-8 py-10">
