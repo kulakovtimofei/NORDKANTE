@@ -20,7 +20,7 @@ Browser ──► Vercel (Next.js App Router, Node runtime)
               ├─ Auth: email/password + magic link (cookie sessions via @supabase/ssr)
               ├─ Storage: product-images (public), product-models (public), category-images (public)
               └─ Realtime: product_variants (stock), orders (admin new-order toasts)
-          Stripe (test mode): Checkout Sessions + webhook
+          Stripe: deferred (not connected yet)
           Resend (optional, env-flagged) / console logger fallback
 ```
 
@@ -211,7 +211,7 @@ Realtime publication: `product_variants` (columns id, product_id, stock_quantity
 | 5 | Hero & 3D | Hero slider with animations, procedural hero scene, procedural product models library. |
 | 6 | Product page | Gallery + lightbox, 3D viewer + hotspots, buy box, Realtime stock, reviews, Q&A, related, recently viewed, metadata, JSON-LD. |
 | 7 | Cart | Guest/user DB cart, merge, drawer, cart page, server totals, promo, change warnings, unit tests. |
-| 8 | Accounts & checkout | Auth pages, account area, multi-step checkout, place_order, POD, Stripe + webhook, success page, expiry cleanup, email service. |
+| 8 | Accounts & checkout | Auth pages, account area, multi-step checkout, place_order, POD / bank transfer (Stripe deferred), success page, expiry cleanup, email service. |
 | 9 | Admin I | Layout, guard, dashboard, products list, full product editor. |
 | 10 | Admin II | Inventory + CSV, orders, categories, brands, customers, promo codes, reviews, settings, Realtime toasts. |
 | 11 | Home sections | Bento, 3D featured product, bundles, tabs, story, journal, reviews, newsletter. |
