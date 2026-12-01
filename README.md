@@ -18,4 +18,24 @@ npm run dev
 | `npm run test:e2e` | Playwright e2e (builds must exist: `npm run build` first) |
 | `npm run i18n:check` | fails if any message key is missing in a locale |
 
-Full setup docs (Supabase, seed, admin user, deploy) are added in later phases.
+## Database (Supabase)
+
+1. Create a project at supabase.com (free tier is fine). In **Project Settings → API** copy the URL, `anon` key and `service_role` key into `.env.local` (see `.env.example`). Also set `SUPABASE_PROJECT_ID`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+2. Apply migrations and seed — either:
+   - **CLI:** `npx supabase login`, `npx supabase link --project-ref <id>`, `npx supabase db push`, then run `supabase/seed.sql` in the SQL editor (or `npx supabase db reset --linked` on a fresh project — this wipes data);
+   - **Dashboard:** paste each file from `supabase/migrations/` in order into **SQL Editor**, then `supabase/seed.sql`.
+3. Create the admin: `npm run db:admin`.
+4. Optional: regenerate types with `npm run db:types`.
+
+What the schema contains: catalog with translations, variants with stock, carts, orders with snapshots, stock movement audit log, promo codes, reviews, bundles, EU VAT rates per country, RLS on every table, and transactional functions (`place_order`, `cancel_order`, `restock_variant`, `set_order_status`, `merge_carts`, `expire_pending_orders`, `validate_promo`, `check_rate_limit`). Expired pending orders are cancelled every 5 min by `pg_cron` (if enabled) and by the Vercel cron route.
+
+### Seed data
+Edit `supabase/seed-data/*.ts`, then `npm run db:seed:generate` → `supabase/seed.sql`. Includes 40 products (EN/DE/RU), 5 brands, 16 categories, promo codes `TRAIL10` (−10 %), `CAMP20` (−€20 over €150), `SHIPFREE`, reviews and 3 bundles.
+
+### Database tests (no Docker needed)
+```bash
+TEST_DATABASE_URL=postgres://postgres@localhost:5432/postgres npm run test:db
+```
+Builds a throwaway database from a Supabase shim + migrations + seed and tests orders, stock races, VAT, promos, cancellation and RLS.
+
+Further docs (deploy, Stripe later, adding products/3D models) follow in later phases.

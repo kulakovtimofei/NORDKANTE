@@ -1,0 +1,20 @@
+# Minimal Supabase CLI config (local stack: `npx supabase start`, needs Docker).
+project_id = "nordkante"
+
+[api]
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+
+[db]
+major_version = 15
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+
+[storage]
+file_size_limit = "50MiB"

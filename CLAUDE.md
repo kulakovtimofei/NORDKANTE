@@ -48,3 +48,14 @@ Admin: neutral shadcn dashboard, same fonts + aqua accent.
 
 ## Commands
 `npm run dev | build | lint | typecheck | test | test:e2e | i18n:check | check`
+
+## Database rules
+- Migrations: supabase/migrations/*.sql (never edit an applied migration — add a new one).
+- Every NEW function: `security definer set search_path = ''`, fully qualified names, and explicit
+  `revoke execute ... from public, anon, authenticated` + targeted grants (Supabase auto-grants execute on new functions!).
+- Never use `current_user` for auth checks inside SECURITY DEFINER; use `is_admin()` / `is_service_role()`.
+- Error contract: `raise exception 'CODE' using detail = '<json>'` → app maps CODE to translated text.
+- Seed data lives in supabase/seed-data/*.ts → `npm run db:seed:generate` writes supabase/seed.sql (deterministic UUIDs).
+- Integration tests: `TEST_DATABASE_URL=postgres://postgres@localhost:5432/postgres npm run test:db`
+  (plain Postgres + supabase/tests/supabase-shim.sql — no Docker needed).
+- Types: `npm run db:types` (hosted) or `npm run db:types:local` after schema changes.

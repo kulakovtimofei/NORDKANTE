@@ -257,3 +257,11 @@ Palette rebuilt around Pantone 14-4812 Aqua Splash to stand out from typical cam
 - Stripe: not connected for now; POD/bank transfer only.
 - VAT: European rates per destination country (see Defaults §4).
 - Brand: NORDKANTE with minimalist pike logo.
+
+## 9. Implementation notes / deviations (Phase 2)
+- `payment_method` enum: `stripe | cash_on_delivery | bank_transfer` (POD and bank transfer split so the admin can enable them separately). Default enabled: COD + bank transfer.
+- Order numbers: `NK-YYYY-000123` (brand NORDKANTE).
+- VAT: `vat_rates` (EU-27) + `store_settings.home_country` (DE). `place_order` re-grosses unit prices for the destination: `round(base * (100+dest)/(100+home))`, VAT included = `grand - round(grand*100/(100+dest))`. Shipping amounts are fixed gross.
+- `catalog_facets()` (filter option counts) moved to Phase 4 together with the catalog query builder.
+- Seed is generated from TypeScript data (`supabase/seed-data`) for maintainability; product images are SVG placeholders until real photos are uploaded.
+- SQL tested against plain Postgres 16 with `supabase/tests/supabase-shim.sql` (auth.uid(), roles). Storage buckets, Realtime publication and pg_cron are created only when present (i.e. on real Supabase) — verify these on the hosted project.
