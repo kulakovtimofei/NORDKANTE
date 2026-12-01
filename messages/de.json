@@ -1,0 +1,40 @@
+{
+  "common": {
+    "brand": "NORDKANTE",
+    "tagline": "Ausrüstung für die stillen Stunden.",
+    "locale": {
+      "label": "Sprache",
+      "en": "English",
+      "de": "Deutsch",
+      "ru": "Русский"
+    }
+  },
+  "meta": {
+    "title": "NORDKANTE — Outdoor- & Angelausrüstung",
+    "description": "Hochwertiges Angelzubehör, Zelte, Schlafsäcke und Wanderausrüstung. Ausrüstung für die stillen Stunden."
+  },
+  "home": {
+    "placeholder": {
+      "eyebrow": "Outdoor- & Angelausrüstung",
+      "title": "Ausrüstung für die stillen Stunden",
+      "subtitle": "Ruten, Rollen, Zelte und Trail-Ausrüstung für Morgen am stillen Wasser und Nächte jenseits der Karte.",
+      "primaryCta": "Ausrüstung entdecken",
+      "secondaryCta": "Unsere Geschichte",
+      "tokensTitle": "Farbpalette"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Im Wald verirrt",
+      "body": "Dieser Pfad führt nirgendwohin. Wir bringen dich zurück ins Lager.",
+      "back": "Zur Startseite"
+    }
+  },
+  "nav": {},
+  "catalog": {},
+  "product": {},
+  "cart": {},
+  "checkout": {},
+  "account": {},
+  "cookies": {}
+}

@@ -1,0 +1,41 @@
+{
+  "common": {
+    "brand": "NORDKANTE",
+    "tagline": "Gear for the quiet hours.",
+    "locale": {
+      "label": "Language",
+      "en": "English",
+      "de": "Deutsch",
+      "ru": "Русский"
+    }
+  },
+  "meta": {
+    "title": "NORDKANTE — Outdoor & Fishing Supply",
+    "description": "Premium fishing tackle, tents, sleeping bags and hiking gear. Gear for the quiet hours."
+  },
+  "home": {
+    "placeholder": {
+      "eyebrow": "Outdoor & Fishing Supply",
+      "title": "Gear for the quiet hours",
+      "subtitle": "Rods, reels, tents and trail gear for dawns on still water and nights where the map ends.",
+      "primaryCta": "Shop the gear",
+      "secondaryCta": "Our story",
+      "tokensTitle": "Palette"
+    }
+  },
+  "errors": {
+    "notFound": {
+      "title": "Lost in the woods",
+      "body": "The trail you followed doesn't lead anywhere. Let's get you back to camp.",
+      "back": "Back to the homepage"
+    }
+  },
+  "nav": {},
+  "catalog": {},
+  "product": {},
+  "cart": {},
+  "checkout": {},
+  "account": {},
+  "cookies": {},
+  "admin": {}
+}

@@ -3,7 +3,7 @@
 Full plan: PLAN.md. Work phase by phase; after each phase run build, lint, `tsc --noEmit`, tests, screenshots (375/768/1440 × en/de/ru), commit, summarize, stop.
 
 ## Stack
-Next.js (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · POD / bank transfer (Stripe deferred — do not add until owner asks) · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
+Next.js 16 (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · POD / bank transfer (Stripe deferred — do not add until owner asks) · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
 
 ## Design tokens
 forest-950 #0E1A14 · forest-800 #1C3328 · moss-500 #5C7A4A · bone-50 #F4F1EA · stone-400 #A8A396 · ember-500 #E2632B (CTAs/badges/sale) · lake-400 #6FA3B5 (links, focus rings).
@@ -36,3 +36,14 @@ Admin: neutral shadcn dashboard, same fonts + ember accent.
 - Respect prefers-reduced-motion for all animation.
 - Unsplash: only curl-verified URLs, listed in IMAGES.md.
 - Folders: see PLAN.md §3.
+
+## Next.js 16 specifics (read node_modules/next/dist/docs before using unfamiliar APIs)
+- `middleware.ts` is now `proxy.ts` (export `proxy`, Node runtime). Ours: next-intl → Supabase session refresh → /admin guard (404 via rewrite).
+- `params`/`cookies()` are async; use generated `PageProps<"/[locale]">` / `LayoutProps` (run `next typegen`; `npm run typecheck` does it).
+- `cacheComponents` is OFF (next-intl + cookie-based auth friction). Cached reads use `unstable_cache` + tags; `revalidateTag(tag, "max")`.
+- Tailwind v4 runs through the `@tailwindcss/turbopack` loader in next.config.ts (no postcss config).
+- shadcn registry (ui.shadcn.com) is blocked in the cloud sandbox: add components by hand into components/ui using `radix-ui`.
+- i18n config lives in lib/i18n/{routing,request,navigation}.ts.
+
+## Commands
+`npm run dev | build | lint | typecheck | test | test:e2e | i18n:check | check`

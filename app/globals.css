@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand tokens */
+  --forest-950: #0e1a14;
+  --forest-800: #1c3328;
+  --moss-500: #5c7a4a;
+  --bone-50: #f4f1ea;
+  --stone-400: #a8a396;
+  --ember-500: #e2632b;
+  --lake-400: #6fa3b5;
+
+  /* shadcn semantic tokens — storefront is dark by default */
+  --radius: 1rem;
+  --background: var(--forest-950);
+  --foreground: var(--bone-50);
+  --card: var(--forest-800);
+  --card-foreground: var(--bone-50);
+  --popover: var(--forest-800);
+  --popover-foreground: var(--bone-50);
+  --primary: var(--ember-500);
+  --primary-foreground: #ffffff;
+  --secondary: var(--forest-800);
+  --secondary-foreground: var(--bone-50);
+  --muted: #16261e;
+  --muted-foreground: var(--stone-400);
+  --accent: var(--moss-500);
+  --accent-foreground: var(--bone-50);
+  --destructive: #d9412b;
+  --border: rgb(244 241 234 / 0.12);
+  --input: rgb(244 241 234 / 0.18);
+  --ring: var(--lake-400);
+}
+
+/* Light (bone) sections and the admin light theme */
+.theme-bone {
+  --background: var(--bone-50);
+  --foreground: var(--forest-950);
+  --card: #ffffff;
+  --card-foreground: var(--forest-950);
+  --popover: #ffffff;
+  --popover-foreground: var(--forest-950);
+  --secondary: #e8e3d8;
+  --secondary-foreground: var(--forest-950);
+  --muted: #ebe7de;
+  --muted-foreground: #5f5b52;
+  --border: rgb(14 26 20 / 0.12);
+  --input: rgb(14 26 20 / 0.2);
+}
+
+@theme inline {
+  --color-forest-950: var(--forest-950);
+  --color-forest-800: var(--forest-800);
+  --color-moss-500: var(--moss-500);
+  --color-bone-50: var(--bone-50);
+  --color-stone-400: var(--stone-400);
+  --color-ember-500: var(--ember-500);
+  --color-lake-400: var(--lake-400);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-oswald);
+  --font-mono: var(--font-jetbrains);
+
+  --radius-sm: calc(var(--radius) - 8px);
+  --radius-md: calc(var(--radius) - 6px);
+  --radius-lg: calc(var(--radius) - 4px);
+  --radius-xl: var(--radius);
+  --radius-card: 16px;
+  --radius-pill: 999px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    hyphens: auto;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--lake-400);
+    outline-offset: 2px;
+  }
+  h1, h2, h3, .font-display {
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  /* thin custom scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--moss-500) transparent;
+  }
+}
+
+@layer utilities {
+  .text-display {
+    font-family: var(--font-oswald);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+  }
+  /* Film grain overlay for dark sections */
+  .grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("/textures/grain.svg");
+    background-size: 200px 200px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
