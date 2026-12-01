@@ -144,7 +144,8 @@ const cachedSupabase = unstable_cache(fetchFromSupabase, ["catalog-snapshot"], {
 /** Full catalog for a locale. Cached with tag "catalog"; revalidate after admin edits/orders. */
 export const getCatalog = cache(async (requested: Locale): Promise<CatalogSnapshot> => {
   const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
-  if (dataSource() === "seed") return seedSnapshot(locale);
+  // In-memory mode: data lives in this process — never put it in the shared on-disk cache.
+  if (dataSource() === "seed" || process.env.CART_DEV_MEMORY === "1") return seedSnapshot(locale);
   return cachedSupabase(locale);
 });
 
