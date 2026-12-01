@@ -1,9 +1,9 @@
-# CLAUDE.md — TIMBERLINE store rules
+# CLAUDE.md — NORDKANTE store rules
 
 Full plan: PLAN.md. Work phase by phase; after each phase run build, lint, `tsc --noEmit`, tests, screenshots (375/768/1440 × en/de/ru), commit, summarize, stop.
 
 ## Stack
-Next.js (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · Stripe Checkout (test) + POD · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
+Next.js (App Router) + TypeScript strict + Tailwind v4 + shadcn/ui · Supabase (Postgres, Auth, Storage, Realtime) via @supabase/ssr · next-intl (/en default, /de, /ru) · Server Actions + zod · POD / bank transfer (Stripe deferred — do not add until owner asks) · three/R3F/drei (client-only) · motion · embla · zustand (UI state only) · react-hook-form · tanstack table · recharts · Vitest + Playwright.
 
 ## Design tokens
 forest-950 #0E1A14 · forest-800 #1C3328 · moss-500 #5C7A4A · bone-50 #F4F1EA · stone-400 #A8A396 · ember-500 #E2632B (CTAs/badges/sale) · lake-400 #6FA3B5 (links, focus rings).
@@ -25,7 +25,8 @@ Admin: neutral shadcn dashboard, same fonts + ember accent.
 - zod-validate every server action / route input. Rate-limit auth, promo, add-to-cart.
 - Service role key: only in `lib/supabase/admin.ts` (`import 'server-only'`). Never in client code.
 - No secrets in git; .env.example lists names; .env*.local ignored.
-- Stripe webhook: verify signature, idempotent via stripe_events.
+- VAT: EU per-destination rates from vat_rates; display at home-country rate until shipping country known.
+- Brand assets: public/brand/logo.svg, logo-mark.svg (currentColor).
 
 ## Conventions
 - Server Components by default; "use client" only when needed. 3D via next/dynamic ssr:false.

@@ -1,4 +1,6 @@
-# TIMBERLINE — Implementation Plan
+# NORDKANTE — Implementation Plan
+
+Brand: **NORDKANTE — Outdoor & Fishing Supply** (replaces NORDKANTE placeholder). Tagline: "Gear for the quiet hours." Logo: minimalist line-art pike, `public/brand/logo.svg` + `logo-mark.svg` (currentColor, works on dark/bone).
 
 Status: **awaiting approval** (Phase 0). No application code is written until this plan is approved.
 
@@ -45,7 +47,7 @@ Runtime
 - `embla-carousel-react`, `embla-carousel-autoplay`
 - `three`, `@react-three/fiber`, `@react-three/drei`
 - `@tanstack/react-table`, `recharts`
-- `stripe` (server), `resend` (optional)
+- `resend` (optional) — Stripe NOT installed for now (owner decision)
 - `@dnd-kit/core`, `@dnd-kit/sortable` (image/category reorder in admin)
 - `browser-image-compression` (client-side resize before upload)
 - `papaparse` (CSV import/export)
@@ -224,8 +226,9 @@ After each phase: `npm run build`, `npm run lint`, `npx tsc --noEmit`, tests; Pl
 1. **Tailwind v4** (CSS-first `@theme` tokens) — current shadcn default. Tokens defined once in `app/globals.css`.
 2. **Supabase local dev** via Supabase CLI + Docker for migrations/tests. ⚠️ This cloud container may not have Docker; if not, I will write and lint migrations here and validate them against your hosted project once `.env.local` is filled (or you run `supabase db reset` locally). Phase 2 summary will say exactly what was verified.
 3. **Description format: Markdown** with live preview (sanitized), not a WYSIWYG editor — smaller bundle, safe rendering, translatable.
-4. **Shipping:** standard flat (€5.90) + express (€12.90), free standard over €100. VAT 21% included (brief's example). Single flat rate for all countries; shipping countries limited to EU + UK + CH + NO (config list).
-5. **Stock reservation for Stripe:** reserved at order creation; 30-min expiry, Stripe Session `expires_at` set to 30 min to match.
+4. **Shipping:** standard flat (€5.90) + express (€12.90), free standard over €100. Shipping countries: EU-27 (config list).
+   **VAT (EU, per destination country, OSS model):** table `vat_rates(country, rate)` seeded with standard rates of all 27 EU countries. Catalog prices are shown incl. VAT at the store's home-country rate (`store_settings.home_country`, default DE 19%); at checkout, once the shipping country is known, the net price is recomputed with the destination country's rate ("incl. 21% VAT" etc.). Same logic in `lib/pricing` and `place_order`, unit-tested. Admin can edit rates in Settings.
+5. **Stripe — deferred by owner.** Only Pay on delivery / bank transfer for now. Schema keeps `payment_method` enum, `stripe_session_id`, `stripe_events`, pending_payment expiry so Stripe can be added later without migrations; webhook/Checkout code is NOT written. Original note: reserved at order creation; 30-min expiry, Stripe Session `expires_at` set to 30 min to match.
 6. **Pay on delivery / bank transfer:** order goes to `processing` with `payment_status=pending`; admin marks paid manually.
 7. **"Or 4 payments of €X"** is display-only text (no BNPL integration).
 8. **Rate limiting:** Postgres table `rate_limits` via RPC (works across Vercel instances); in-memory fallback in dev.
@@ -247,7 +250,7 @@ After each phase: `npm run build`, `npm run lint`, `npx tsc --noEmit`, tests; Pl
 - Lighthouse ≥ 90 mobile on a page with a hero 3D canvas is tight; mitigated by no 3D on mobile, priority hero image, deferred canvas mount after idle.
 - Scope is very large (12 phases); each phase ends with a stop for your review as requested.
 
-## 8. Questions that are truly yours
-1. Do you have a Supabase project + Stripe test keys ready (or should I assume local Supabase via Docker on your machine for verification)?
-2. Is the VAT 21% / €100 free shipping / EU shipping list fine as defaults?
-3. Brand name: the repo is called **NORDKANTE** but the brief says **TIMBERLINE**. I'll use TIMBERLINE (configurable in one place, `lib/brand.ts`) unless you say otherwise.
+## 8. Owner decisions (2026-12-01)
+- Stripe: not connected for now; POD/bank transfer only.
+- VAT: European rates per destination country (see Defaults §4).
+- Brand: NORDKANTE with minimalist pike logo.
