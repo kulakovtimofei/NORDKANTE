@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { flySource, flyToCart } from "@/lib/cart/fly";
 import { addManyToCart, addToCart, applyPromoCode, removePromoCode, updateCartQuantity } from "@/actions/cart";
 import { useMoney } from "@/components/providers/store-provider";
 import { usePathname } from "@/lib/i18n/navigation";
@@ -77,8 +78,10 @@ export function CartProvider({ initial, children }: { initial: CartView; childre
       setDrawerOpen,
       bump,
       add: async (variantId, quantity, name) => {
+        const from = flySource();
         const r = await run(() => addToCart({ locale, variantId, quantity }));
         if (r.ok) {
+          flyToCart(from);
           setBump((b) => b + 1);
           setDrawerOpen(true);
           toast.success(t("toast.added", { name }));
@@ -86,8 +89,10 @@ export function CartProvider({ initial, children }: { initial: CartView; childre
         return r.ok;
       },
       addMany: async (variantIds) => {
+        const from = flySource();
         const r = await run(() => addManyToCart({ locale, variantIds }));
         if (r.ok) {
+          flyToCart(from);
           setBump((b) => b + 1);
           setDrawerOpen(true);
           toast.success(t("toast.addedMany"));

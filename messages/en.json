@@ -1155,7 +1155,9 @@
         "CANNOT_DEMOTE_SELF": "You can't remove your own admin role.",
         "PREVIEW": "Roles need real accounts (database)."
       },
-      "previewNote": "Preview: grouped by order email (no accounts without the database)."
+      "previewNote": "Preview: grouped by order email (no accounts without the database).",
+      "aov": "Average order",
+      "ordersTitle": "Orders"
     },
     "promo": {
       "code": "Code",

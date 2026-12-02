@@ -22,13 +22,14 @@ function Switcher() {
           href={{ pathname, query }}
           locale={locale}
           aria-current={locale === current ? "true" : undefined}
-          aria-label={t(locale)}
+          title={t(locale)}
           className={cn(
             "rounded-full px-3 py-1 font-mono text-xs uppercase transition-colors",
             locale === current ? "bg-aqua-400 text-abyss-950" : "text-pebble-400 hover:text-foam-50",
           )}
         >
           {locale}
+          <span className="sr-only"> {t(locale)}</span>
         </Link>
       ))}
     </nav>

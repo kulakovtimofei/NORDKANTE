@@ -6,7 +6,7 @@ import { ArrowDown, ArrowUp, GripVertical, Pencil, Plus, Star, Trash2 } from "lu
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { useRouter } from "@/lib/i18n/navigation";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import { formatMoney } from "@/lib/format/money";
 import {
   deleteBrand, deleteCategory, deletePromo, moderateReview, reorderCategories, saveBrand, saveCategory, savePromo, saveSettings, setCustomerRole,
@@ -195,7 +195,7 @@ export function CustomersView({ rows, preview, selfId }: { rows: CustomerRow[]; 
             <tbody className="divide-y divide-border">
               {shown.map((c) => (
                 <tr key={c.id}>
-                  <td className="px-3 py-2">{c.email}</td>
+                  <td className="px-3 py-2"><Link href={`/admin/customers/${encodeURIComponent(c.id)}`} className="text-primary hover:underline">{c.email}</Link></td>
                   <td className="px-3 py-2">{c.name ?? "—"}</td>
                   <td className="px-3 py-2 font-mono">{c.orders}</td>
                   <td className="px-3 py-2 font-mono">{formatMoney(c.spent, { locale, currency: "EUR", usdRate: 1 })}</td>

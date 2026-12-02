@@ -48,3 +48,19 @@ Builds a throwaway database from a Supabase shim + migrations + seed and tests o
 - Payment methods enabled by default: bank transfer (prepayment) and cash on delivery. Bank details come from `store_settings.bank_details` (seeded placeholder — replace before launch).
 
 Further docs (deploy, Stripe later, adding products/3D models) follow in later phases.
+
+## Deploy (Vercel + Supabase)
+
+1. **Supabase**: SQL editor → paste and run `supabase/setup-all.sql` (all migrations + seed). Auth → URL configuration: Site URL `https://<domain>`, redirect URL `https://<domain>/*/auth/callback`.
+2. **Vercel**: import the repo (framework: Next.js). Environment variables (Production + Preview):
+   | Name | Notes |
+   |---|---|
+   | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | public |
+   | `SUPABASE_SERVICE_ROLE_KEY` | **secret**, server only (newsletter, notify-me, customer emails) |
+   | `NEXT_PUBLIC_SITE_URL` | `https://<domain>` — used for sitemap, emails, OG |
+   | `CRON_SECRET` | protects `/api/cron/expire-orders` |
+   | `EMAIL_PROVIDER=resend`, `RESEND_API_KEY`, `EMAIL_FROM` | otherwise emails are only logged |
+   Never set `CART_DEV_MEMORY` or `ADMIN_PREVIEW` in production.
+3. First admin: locally with the production env in `.env.local` run `ADMIN_EMAIL=… ADMIN_PASSWORD=… npm run db:admin`.
+4. After deploy: check `/sitemap.xml`, `/robots.txt`, place a test order (bank transfer), mark it paid in `/en/admin/orders`.
+5. Before going live: have imprint / privacy / terms / withdrawal texts reviewed by a lawyer; enter real bank details in `/en/admin/settings`.

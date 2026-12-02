@@ -341,3 +341,11 @@ Cookie consent (§ 25 TDDDG, GDPR, DSK guidance): "Alle ablehnen" on the first l
 - Home order: … top sellers → **Gear in focus** (3D viewer, count-up specs, live price/stock, add to cart) → brands → new arrivals → **Bundles** (sum of current item prices, no bundle discount; sold-out items flagged, "add N available") → reviews → **Brand story** (parallax, reduced-motion aware) → **Field journal** (3 static teasers) → FAQ → newsletter.
 - Newsletter: `actions/newsletter.ts` double opt-in (zod, mandatory consent, rate limit, no enumeration), migration `20261201000005`, confirm page `/[locale]/newsletter/confirm?token=…`. Memory mode uses an in-process store.
 - "Catalog on home" intentionally skipped (duplicates category cards).
+
+### Phase 12 — done (2026-12-02)
+- SEO: `app/sitemap.ts` (all public pages × en/de/ru with hreflang alternates, rendered on request) and `app/robots.ts` (admin/account/checkout/cart/auth/order/api disallowed).
+- Accessibility: axe-core e2e (`tests/e2e/a11y.spec.ts`, WCAG 2.1 AA, 8 key pages × desktop/mobile, serious+critical must be zero). Fixed: label/visible-text mismatches (logo, language switcher, review filters), sale red contrast on light sections (#b3361f), empty facet contrast, nested interactive in the 3D viewer (role group).
+- Fly-to-cart: dot arcs from the clicked button to the header cart (`lib/cart/fly.ts`), skipped with reduced motion.
+- Admin: customer detail page `/admin/customers/[id]` (KPIs + orders), linked from the list.
+- README: deploy guide (Vercel + Supabase, env vars, first admin, go-live checklist).
+- Not done: Lighthouse score run (no Lighthouse in the sandbox); store pages stay dynamic because of the currency cookie.

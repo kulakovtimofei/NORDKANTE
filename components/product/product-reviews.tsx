@@ -42,7 +42,6 @@ export function ProductReviews({
                   type="button"
                   disabled={!count}
                   aria-pressed={filter === stars}
-                  aria-label={t("filter", { n: stars })}
                   onClick={() => setFilter((f) => (f === stars ? null : stars))}
                   className={cn("flex w-full items-center gap-3 rounded-lg px-2 py-1 text-sm transition-colors disabled:opacity-40", filter === stars ? "bg-aqua-400/10 text-aqua-400" : "hover:bg-foam-50/5")}
                 >
@@ -51,6 +50,7 @@ export function ProductReviews({
                     <span className="block h-full rounded-full bg-aqua-400" style={{ width: total ? `${(count / total) * 100}%` : 0 }} />
                   </span>
                   <span className="w-6 text-right font-mono text-xs">{count}</span>
+                  <span className="sr-only">{t("filter", { n: stars })}</span>
                 </button>
               </li>
             ))}

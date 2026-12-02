@@ -187,7 +187,7 @@ export function FilterPanel(p: Props) {
               const n = count(facets.brands, b.slug);
               const on = f.brands.includes(b.slug);
               return (
-                <label key={b.slug} className={cn(row, n === 0 && !on && "opacity-40")}>
+                <label key={b.slug} className={cn(row, n === 0 && !on && "text-pebble-400")}>
                   <Checkbox checked={on} disabled={n === 0 && !on} onCheckedChange={() => p.apply({ brands: toggle(f.brands, b.slug) })} />
                   {b.name}
                   <span className={countCls}>{n}</span>

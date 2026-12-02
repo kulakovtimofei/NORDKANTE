@@ -77,7 +77,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
           <button type="button" className={cn(iconBtn, "xl:hidden")} aria-label={t("openMenu")} onClick={() => setMobileNavOpen(true)}>
             <Menu className="size-5" />
           </button>
-          <Link href="/" className="shrink-0" aria-label={t("home")}>
+          <Link href="/" className="shrink-0" aria-label={`NORDKANTE – ${t("home")}`}>
             <Logo className="[&>span]:hidden sm:[&>span]:inline" />
           </Link>
 

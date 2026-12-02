@@ -101,7 +101,7 @@ export default function Viewer3D({
   const btn = "grid size-10 place-items-center rounded-full border border-foam-50/15 bg-abyss-950/60 text-foam-50 backdrop-blur transition-colors hover:border-aqua-400 hover:text-aqua-400";
 
   return (
-    <div ref={wrap} className="relative size-full bg-[radial-gradient(70%_60%_at_50%_40%,#145a5e_0%,#0c2a30_55%,#061619_100%)]" role="img" aria-label={t("label", { name })}>
+    <div ref={wrap} className="relative size-full bg-[radial-gradient(70%_60%_at_50%_40%,#145a5e_0%,#0c2a30_55%,#061619_100%)]" role="group" aria-label={t("label", { name })}>
       <Canvas dpr={[1, 1.75]} camera={{ position: HOME.toArray(), fov: 38 }} gl={{ antialias: true }} onCreated={({ gl }) => {
         gl.toneMapping = THREE.ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.1;
