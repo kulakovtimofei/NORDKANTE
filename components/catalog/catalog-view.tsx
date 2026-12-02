@@ -38,7 +38,7 @@ export function CatalogView(props: Props) {
   const { apply, navigateCategory, pending } = useFilterNav(f, props.basePath);
   const [sheet, setSheet] = useState(false);
   const [view, setView] = useState<"grid" | "list">(props.initialView);
-  const [cols, setCols] = useState<3 | 4>(3);
+  const [cols, setCols] = useState<3 | 4>(4);
 
   useEffect(() => {
     if (hasConsent("preferences")) {
@@ -194,8 +194,14 @@ export function CatalogView(props: Props) {
           <ul
             className={cn(
               "grid gap-3 sm:gap-5",
-              view === "grid" ? cn("grid-cols-2 md:grid-cols-3", cols === 4 && "xl:grid-cols-4") : "grid-cols-1",
+              // Phones: always 2 columns. From sm up the grid is fluid: as many columns as fit at
+              // ≥12rem per card, capped at the chosen 3/4 (+1 on very wide screens) — so cards never shrink when the filter
+              // sidebar appears and never balloon on wide screens.
+              view === "grid"
+                ? "grid-cols-2 [--c:var(--cols)] min-[1680px]:[--c:calc(var(--cols)+1)] sm:grid-cols-[repeat(auto-fill,minmax(max(12rem,calc((100%-(var(--c)-1)*1.25rem)/var(--c))),1fr))]"
+                : "grid-cols-1",
             )}
+            style={{ "--cols": cols } as React.CSSProperties}
           >
             {props.items.map((p, i) => (
               <li key={p.slug} className="flex">
