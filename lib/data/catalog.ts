@@ -148,7 +148,13 @@ export const getCatalog = cache(async (requested: Locale): Promise<CatalogSnapsh
   // In-memory mode: data lives in this process — never put it in the shared on-disk cache.
   // `connection()` also opts these renders out of prerendering: in-memory data changes at runtime.
   if (dataSource() === "seed" || process.env.CART_DEV_MEMORY === "1") {
-    await connection();
+    try {
+      await connection();
+    } catch (e) {
+      // Outside a request (unit tests, scripts) there is nothing to opt out of; during prerendering
+      // Next throws a special error that must propagate.
+      if (!(e instanceof Error && e.message.includes("outside a request scope"))) throw e;
+    }
     return seedSnapshot(locale);
   }
   return cachedSupabase(locale);
