@@ -5,6 +5,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Eye, Loader2, ShoppingBag } from "lucide-react";
 import { useCart } from "@/components/cart/cart-provider";
+import { motion, useMotionTemplate, useMotionValue, useSpring } from "motion/react";
+import { useDesktopFx } from "@/lib/motion/use-desktop-fx";
 import { Link } from "@/lib/i18n/navigation";
 import { Price } from "@/components/product/price";
 import { Stars } from "@/components/product/stars";
@@ -34,6 +36,14 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
   const [adding, setAdding] = useState(false);
   // One purchasable variant → add straight from the card; several → pick options in quick view.
   const singleVariant = product.variants.length === 1 ? product.variants[0] : null;
+  const desktopFx = useDesktopFx();
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const gx = useMotionValue(50);
+  const gy = useMotionValue(50);
+  const srx = useSpring(rx, { stiffness: 220, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 220, damping: 18 });
+  const sheen = useMotionTemplate`radial-gradient(420px circle at ${gx}% ${gy}%, rgba(238,246,244,0.55), transparent 45%)`;
 
   const badges: { label: string; tone: string }[] = [];
   if (pct > 0) badges.push({ label: t("discount", { percent: pct }), tone: "bg-buoy-500 text-abyss-950" });
@@ -42,13 +52,37 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
   if (stock.state === "out_of_stock") badges.push({ label: ts("out_of_stock"), tone: "bg-abyss-950/80 text-foam-50" });
   else if (stock.state === "low_stock") badges.push({ label: ts("low_stock_short"), tone: "bg-abyss-950/80 text-buoy-500" });
 
+  const tilt = desktopFx && layout === "grid";
   return (
-    <article
+    <motion.article
+      onPointerMove={
+        tilt
+          ? (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              rx.set((0.5 - y) * 10);
+              ry.set((x - 0.5) * 12);
+              gx.set(x * 100);
+              gy.set(y * 100);
+            }
+          : undefined
+      }
+      onPointerLeave={tilt ? () => (rx.set(0), ry.set(0)) : undefined}
+      style={tilt ? { rotateX: srx, rotateY: sry, transformPerspective: 900 } : undefined}
       className={cn(
-        "group relative flex rounded-[16px] border border-border bg-card transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-aqua-400/40",
+        "group relative flex rounded-[16px] border border-border bg-card transition-[border-color,translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-aqua-400/40",
+        tilt && "hover:-translate-y-1.5 hover:shadow-[0_24px_48px_-20px_rgba(111,211,200,0.35)]",
         layout === "grid" ? "flex-col" : "flex-row gap-4 p-3",
       )}
     >
+      {tilt && (
+        <motion.span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] rounded-[16px] opacity-0 mix-blend-soft-light transition-opacity duration-300 group-hover:opacity-100"
+          style={{ background: sheen }}
+        />
+      )}
       <div className={cn("relative overflow-hidden bg-deep-800", layout === "grid" ? "aspect-[4/5] rounded-t-[16px]" : "aspect-square w-32 shrink-0 rounded-xl sm:w-44")}>
         {img1 && (
           <Image
@@ -135,7 +169,7 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }
 

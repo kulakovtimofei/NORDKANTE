@@ -1,3 +1,4 @@
+import { ScrollReveal } from "@/components/motion/scroll-reveal";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCatalog } from "@/lib/data/catalog";
 import { getHomeReviews } from "@/lib/data/reviews";
@@ -39,13 +40,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     p ? { slug: p.slug, name: p.name, brand: p.brand?.name ?? null, price: p.price, compareAt: p.compareAt, image: p.images[0]?.url ?? null } : null;
   const heroSlides: HeroSlide[] = [
     { key: "s0", href: "/catalog/fishing", secondaryHref: "/catalog", product: card(bySlug("silverfin-stillwater-spin-270")),
-      background: "radial-gradient(80% 70% at 70% 60%, #145a5e 0%, #0c2a30 45%, #061619 100%)" },
+      photo: { position: "78% 62%", grade: "linear-gradient(180deg, rgba(6,22,25,0.15) 0%, rgba(6,22,25,0.55) 100%)" } },
     { key: "s1", href: "/catalog/camping", secondaryHref: "/catalog/tents", product: card(bySlug("northpine-summit-2")),
-      background: "radial-gradient(70% 60% at 72% 70%, #3a2a2a 0%, #1a1d2e 40%, #070b18 100%)" },
+      photo: { position: "30% 55%", grade: "linear-gradient(180deg, rgba(7,11,24,0.78) 0%, rgba(7,11,24,0.62) 100%)", filter: "saturate(0.55) brightness(0.8) hue-rotate(-10deg)" } },
     { key: "s2", href: "/catalog/hiking", secondaryHref: "/catalog/backpacks", product: card(bySlug("ridgeway-ascent-45")),
-      background: "linear-gradient(180deg, #0c2a30 0%, #1d4a42 55%, #b97b5f 100%)" },
+      photo: { position: "45% 12%", grade: "linear-gradient(180deg, rgba(6,22,25,0.05) 0%, rgba(6,22,25,0.6) 100%)" } },
     { key: "s3", href: { pathname: "/catalog", query: { sale: "1" } }, secondaryHref: "/catalog", product: card(bestSale),
-      background: "radial-gradient(60% 60% at 70% 50%, #6fd3c8 0%, #145a5e 40%, #061619 100%)" },
+      photo: { position: "55% 80%", grade: "linear-gradient(180deg, rgba(20,90,94,0.45) 0%, rgba(6,22,25,0.75) 100%)", filter: "saturate(0.8)" } },
   ];
   const focus = bySlug("silverfin-stillwater-spin-270") ?? snap.products.find((p) => p.featured) ?? null;
   const img = (slug: string) => bySlug(slug)?.images[0]?.url ?? null;
@@ -53,6 +54,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   return (
     <main>
+      <ScrollReveal />
       <HeroSlider slides={heroSlides} />
 
       <UspStrip freeShippingThreshold={snap.settings.freeShippingThreshold} />

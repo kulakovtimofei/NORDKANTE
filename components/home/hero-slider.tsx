@@ -9,13 +9,15 @@ import { Link } from "@/lib/i18n/navigation";
 import { HeroScene } from "@/components/three/hero-scene";
 import { Price } from "@/components/product/price";
 import { cn } from "@/lib/utils";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
+import { useDesktopFx } from "@/lib/motion/use-desktop-fx";
 
 export type HeroSlide = {
   key: "s0" | "s1" | "s2" | "s3";
   href: string | { pathname: string; query?: Record<string, string> };
   secondaryHref: string | { pathname: string; query?: Record<string, string> };
-  /** CSS background for the Ken Burns layer */
-  background: string;
+  /** Crop + colour grade of the shared lake photo for this slide */
+  photo: { position: string; grade: string; filter?: string };
   product: { slug: string; name: string; brand: string | null; price: number; compareAt: number | null; image: string | null } | null;
 };
 
@@ -43,6 +45,15 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const [cycle, setCycle] = useState(0); // restarts progress animation
   const touch = useRef<number | null>(null);
   const paused = hovered || userPaused || reduced;
+  const desktopFx = useDesktopFx();
+  // Pointer parallax (springy) + scroll parallax for the photo stack.
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 60, damping: 20 });
+  const sy = useSpring(my, { stiffness: 60, damping: 20 });
+  const { scrollY } = useScroll();
+  const px = useTransform(sx, (v) => v * -24);
+  const py = useTransform([sy, scrollY], ([v, s]: number[]) => v * -16 + Math.min(s, 1200) * 0.3);
   const n = slides.length;
 
   const go = useCallback(
@@ -74,6 +85,12 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         if (e.key === "ArrowRight") go(index + 1);
         if (e.key === "ArrowLeft") go(index - 1);
       }}
+      onPointerMove={(e) => {
+        if (!desktopFx) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
+        my.set(((e.clientY - r.top) / r.height) * 2 - 1);
+      }}
       onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
       onTouchEnd={(e) => {
         if (touch.current === null) return;
@@ -82,20 +99,37 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         touch.current = null;
       }}
     >
-      {/* Ken Burns background layers (crossfade) */}
-      {slides.map((s, i) => (
-        <div
-          key={s.key}
+      {/* Photo layers (crossfade + Ken Burns); on desktop the whole stack follows the pointer and scroll */}
+      <motion.div aria-hidden="true" className="absolute -inset-[4%]" style={desktopFx ? { x: px, y: py } : undefined}>
+        {slides.map((s, i) => (
+          <div key={s.key} className={cn("absolute inset-0 transition-opacity duration-1000", i === index ? "opacity-100" : "opacity-0")}>
+            <div
+              key={i === index ? cycle : "idle"}
+              className={cn("absolute inset-0", i === index && !reduced && "animate-[kenburns_9s_ease-out_forwards]")}
+            >
+              <Image
+                src="/images/hero/misty-lake.webp"
+                alt=""
+                fill
+                priority={i === 0}
+                sizes="100vw"
+                className="object-cover"
+                style={{ objectPosition: s.photo.position, filter: s.photo.filter }}
+              />
+              <div className="absolute inset-0" style={{ background: s.photo.grade }} />
+            </div>
+          </div>
+        ))}
+      </motion.div>
+      {/* Drifting mist over the water (desktop only) */}
+      {desktopFx && (
+        <motion.div
           aria-hidden="true"
-          className={cn("absolute inset-0 transition-opacity duration-1000", i === index ? "opacity-100" : "opacity-0")}
-        >
-          <div
-            key={i === index ? cycle : "idle"}
-            className={cn("absolute inset-0", i === index && !reduced && "animate-[kenburns_9s_ease-out_forwards]")}
-            style={{ background: s.background }}
-          />
-        </div>
-      ))}
+          className="pointer-events-none absolute inset-x-[-20%] bottom-[18%] h-[30%] bg-[radial-gradient(50%_50%_at_50%_50%,rgba(238,246,244,0.16),transparent_70%)] blur-2xl"
+          animate={{ x: ["-6%", "6%", "-6%"], opacity: [0.5, 0.85, 0.5] }}
+          transition={{ duration: 24, repeat: Infinity, ease: "easeInOut" }}
+        />
+      )}
       <div className="absolute inset-0 bg-gradient-to-r from-abyss-950/90 via-abyss-950/50 to-transparent" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1440px] items-center gap-6 px-4 pt-28 pb-28 md:grid-cols-[1fr_1fr] md:px-10 xl:grid-cols-[1.05fr_1fr]">
