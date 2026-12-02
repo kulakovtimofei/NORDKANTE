@@ -11,20 +11,26 @@ import { BrandsSection } from "@/components/home/brands-section";
 import { ReviewsSection } from "@/components/home/reviews-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { NewsletterCta } from "@/components/home/newsletter-cta";
+import { GearInFocus } from "@/components/home/gear-in-focus";
+import { BundlesSection } from "@/components/home/bundles-section";
+import { BrandStory } from "@/components/home/brand-story";
+import { FieldJournal } from "@/components/home/field-journal";
+import { getBundles } from "@/lib/marketing/bundles";
 import type { Locale } from "@/lib/i18n/routing";
 
 /**
  * Home: hero → trust strip → category cards → top sellers → brands → new arrivals →
- * reviews → FAQ → newsletter. Dark/light sections alternate for rhythm.
+ * gear in focus (after top sellers) → bundles (after new arrivals) → reviews → story → journal → FAQ → newsletter. Dark/light sections alternate for rhythm.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [th, snap, currency, reviews] = await Promise.all([
+  const [th, snap, currency, reviews, bundles] = await Promise.all([
     getTranslations("home"),
     getCatalog(locale as Locale),
     getCurrency(),
     getHomeReviews(locale as Locale),
+    getBundles(locale as Locale),
   ]);
   const inStockFirst = (a: { variants: { stock: number }[] }, b: { variants: { stock: number }[] }) =>
     Number(b.variants.some((v) => v.stock > 0)) - Number(a.variants.some((v) => v.stock > 0));
@@ -43,6 +49,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     { key: "s3", href: { pathname: "/catalog", query: { sale: "1" } }, secondaryHref: "/catalog", product: card(bestSale),
       background: "radial-gradient(60% 60% at 70% 50%, #6fd3c8 0%, #145a5e 40%, #061619 100%)" },
   ];
+  const focus = bySlug("silverfin-stillwater-spin-270") ?? snap.products.find((p) => p.featured) ?? null;
+  const img = (slug: string) => bySlug(slug)?.images[0]?.url ?? null;
   const newArrivals = [...snap.products].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
 
   return (
@@ -58,6 +66,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         products={topSellers}
         link={{ href: "/catalog", label: th("featured.cta") }}
       />
+      {focus && <GearInFocus product={focus} />}
       <BrandsSection snap={snap} />
       <ProductRail
         id="home-new"
@@ -66,7 +75,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         products={newArrivals}
         link={{ href: { pathname: "/catalog", query: { sort: "newest" } }, label: th("featured.cta") }}
       />
+      <BundlesSection bundles={bundles} />
       <ReviewsSection reviews={reviews.items} total={reviews.total} average={reviews.average} />
+      <BrandStory image={img("northpine-basecamp-4")} />
+      <FieldJournal images={[img("silverfin-stillwater-spin-270"), img("ridgeway-solo-ul-1"), img("coldwater-carp-classic-360")]} />
       <FaqSection />
       <NewsletterCta />
     </main>

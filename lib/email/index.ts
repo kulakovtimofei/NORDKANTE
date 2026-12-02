@@ -6,7 +6,7 @@ import type { OrderView } from "@/lib/orders/types";
 type Mail = { to: string; subject: string; text: string };
 
 /** Pluggable email: Resend when EMAIL_PROVIDER=resend + RESEND_API_KEY, otherwise logs to the console. */
-async function send(mail: Mail) {
+export async function sendMail(mail: Mail) {
   if (process.env.EMAIL_PROVIDER === "resend" && process.env.RESEND_API_KEY) {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -24,7 +24,7 @@ export async function sendOrderConfirmation(order: OrderView, link: string) {
   const t = await getTranslations({ locale, namespace: "email.order" });
   const m = (c: number) => formatMoney(c, { locale, currency: "EUR", usdRate: 1 });
   const lines = order.items.map((i) => `${i.quantity} × ${i.name}${i.label ? ` (${i.label})` : ""} — ${m(i.lineTotal)}`).join("\n");
-  await send({
+  await sendMail({
     to: order.email,
     subject: t("subject", { number: order.orderNumber }),
     text: [

@@ -167,7 +167,19 @@
       "body": "Neue Ausrüstung, Praxistipps und früher Zugang zu Sales — einmal im Monat. Plus 10 % Rabatt auf deine erste Bestellung.",
       "consent": "Ich möchte den Newsletter erhalten und kann mich jederzeit abmelden. Details in der Datenschutzerklärung.",
       "privacy": "Datenschutzerklärung",
-      "doubleOptIn": "Du erhältst zuerst eine Bestätigungs-E-Mail (Double-Opt-in)."
+      "doubleOptIn": "Du erhältst zuerst eine Bestätigungs-E-Mail (Double-Opt-in).",
+      "sent": "Fast geschafft — bitte bestätige deine Adresse über den Link in deinem Postfach.",
+      "error": {
+        "INVALID": "Bitte gib eine gültige E-Mail-Adresse ein.",
+        "CONSENT": "Bitte stimme dem Empfang des Newsletters zu.",
+        "RATE_LIMITED": "Zu viele Versuche. Bitte versuche es später erneut.",
+        "UNAVAILABLE": "Die Anmeldung ist vorübergehend nicht verfügbar."
+      },
+      "confirmedTitle": "Du bist dabei",
+      "confirmedBody": "Dein Abo ist bestätigt. Petri Heil!",
+      "invalidTitle": "Link ungültig",
+      "invalidBody": "Dieser Bestätigungslink ist ungültig oder wurde bereits verwendet.",
+      "cta": "Zum Shop"
     },
     "featured": {
       "cta": "Alle Ausrüstung ansehen"
@@ -211,6 +223,62 @@
           "cta": "Zum Sale",
           "secondary": "Alle Produkte"
         }
+      }
+    },
+    "focus": {
+      "eyebrow": "Ausrüstung im Fokus",
+      "body": "Drehen, zoomen, Daten prüfen. Preis und Bestand werden live aktualisiert.",
+      "add": "In den Warenkorb",
+      "details": "Alle Details"
+    },
+    "bundles": {
+      "eyebrow": "Stell deine Tour zusammen",
+      "title": "Fertige Sets",
+      "subtitle": "Ausgewählte Ausrüstung, die zusammenpasst. Du zahlst die Summe der Artikel — ohne Haken.",
+      "total": "{count, plural, one {# Artikel} other {# Artikel}} zusammen",
+      "add": "Alle in den Warenkorb",
+      "unavailable": "Ausverkauft",
+      "addAvailable": "{count, plural, one {# verfügbaren Artikel} other {# verfügbare Artikel}} hinzufügen",
+      "soldOut": "ausverkauft"
+    },
+    "story": {
+      "eyebrow": "Unsere Geschichte",
+      "title": "Geboren an der Nordkante",
+      "quote": "Wir haben NORDKANTE gegründet, weil die besten Stunden am Wasser die stillen sind — und Ausrüstung sollte dabei nie das Thema sein.",
+      "author": "Gründer, NORDKANTE",
+      "stats": {
+        "s0": {
+          "label": "Stunden Praxistest am Wasser",
+          "value": "1.200 h"
+        },
+        "s1": {
+          "label": "Lieferländer",
+          "value": "27"
+        },
+        "s2": {
+          "label": "Rückgabefrist",
+          "value": "30 Tage"
+        }
+      }
+    },
+    "journal": {
+      "eyebrow": "Feldtagebuch",
+      "title": "Notizen vom Wasser",
+      "readTime": "{min} Min. Lesezeit",
+      "a0": {
+        "tag": "Hecht",
+        "title": "Herbsthechte in flachen Buchten",
+        "body": "Warum große Fische bei sinkender Temperatur aufziehen — und welche Köder mitmüssen."
+      },
+      "a1": {
+        "tag": "Camping",
+        "title": "Die Ein-Kilo-Übernachtung",
+        "body": "Eine Packliste für eine Solo-Nacht, die in einen Tagesrucksack passt."
+      },
+      "a2": {
+        "tag": "Karpfen",
+        "title": "Einen neuen See lesen",
+        "body": "Wind, Tiefe und Strukturen: So wählst du am ersten Tag deinen Platz."
       }
     }
   },
@@ -948,6 +1016,11 @@
       "bankTransfer": "Bitte überweise den Gesamtbetrag mit deiner Bestellnummer als Verwendungszweck. Wir versenden nach Zahlungseingang.",
       "cod": "Du bezahlst beim Kurier bei Lieferung.",
       "track": "Bestellung verfolgen: {link}"
+    },
+    "newsletter": {
+      "subject": "Bitte bestätige deinen NORDKANTE-Newsletter",
+      "body": "Bitte bestätige dein Abo über diesen Link:",
+      "ignore": "Falls du dich nicht angemeldet hast, ignoriere diese E-Mail einfach."
     }
   },
   "auth": {

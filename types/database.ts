@@ -193,14 +193,14 @@ isOneToOne: false
                   ]
                 },"newsletter_subscribers": {
                   Row: {
-                    "consent_at": string,"created_at": string,"email": string,"id": string,"locale": Database["public"]['Enums']["locale"],"source": string | null
+                    "consent_at": string,"created_at": string,"email": string,"id": string,"locale": Database["public"]['Enums']["locale"],"source": string | null,"confirm_token": string | null,"confirmed_at": string | null,"unsubscribed_at": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "consent_at"?: string,"created_at"?: string,"email": string,"id"?: string,"locale"?: Database["public"]['Enums']["locale"],"source"?: string | null
+                    "consent_at"?: string,"created_at"?: string,"email": string,"id"?: string,"locale"?: Database["public"]['Enums']["locale"],"source"?: string | null,"confirm_token"?: string | null,"confirmed_at"?: string | null,"unsubscribed_at"?: string | null
                   }
                   Update: {
-                    "consent_at"?: string,"created_at"?: string,"email"?: string,"id"?: string,"locale"?: Database["public"]['Enums']["locale"],"source"?: string | null
+                    "consent_at"?: string,"created_at"?: string,"email"?: string,"id"?: string,"locale"?: Database["public"]['Enums']["locale"],"source"?: string | null,"confirm_token"?: string | null,"confirmed_at"?: string | null,"unsubscribed_at"?: string | null
                   }
                   Relationships: [
                     

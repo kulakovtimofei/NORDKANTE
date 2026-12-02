@@ -1,18 +1,21 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useState, useTransition } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { subscribeNewsletter } from "@/actions/newsletter";
 import { Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "@/lib/i18n/navigation";
 
-/** Newsletter CTA with explicit, unticked consent (GDPR / UWG) and double opt-in notice. DB signup lands with Phase 11. */
+/** Newsletter CTA with explicit, unticked consent (GDPR / UWG) and double opt-in notice. Stores the address only after the emailed link is confirmed. */
 export function NewsletterCta() {
   const t = useTranslations("home.newsletter");
   const tf = useTranslations("footer");
   const [agreed, setAgreed] = useState(false);
-  const [sent, setSent] = useState(false);
+  const locale = useLocale();
+  const [status, setStatus] = useState<"idle" | "sent" | "INVALID" | "CONSENT" | "RATE_LIMITED" | "UNAVAILABLE">("idle");
+  const [pending, start] = useTransition();
   return (
     <section aria-labelledby="home-newsletter" className="relative overflow-hidden bg-aqua-400 text-abyss-950">
       <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-aqua-200/60 blur-3xl" aria-hidden="true" />
@@ -26,20 +29,25 @@ export function NewsletterCta() {
           className="space-y-3"
           onSubmit={(e) => {
             e.preventDefault();
-            if (agreed) setSent(true);
+            const email = String(new FormData(e.currentTarget).get("email") ?? "");
+            start(async () => {
+              const r = await subscribeNewsletter({ email, locale, consent: agreed, source: "home" });
+              setStatus(r.ok ? "sent" : (r.error ?? "INVALID"));
+            });
           }}
         >
           <div className="flex flex-col gap-2 sm:flex-row">
             <label htmlFor="nl-email" className="sr-only">{tf("emailLabel")}</label>
             <input
               id="nl-email"
+              name="email"
               type="email"
               required
               autoComplete="email"
               placeholder={tf("emailLabel")}
               className="h-13 min-w-0 flex-1 rounded-full border border-abyss-950/20 bg-foam-50 px-6 text-base placeholder:text-abyss-950/50"
             />
-            <Button type="submit" size="lg" disabled={!agreed} className="bg-abyss-950 text-aqua-400 hover:bg-tide-600 hover:shadow-none">
+            <Button type="submit" size="lg" disabled={!agreed || pending} className="bg-abyss-950 text-aqua-400 hover:bg-tide-600 hover:shadow-none">
               {tf("subscribe")}
             </Button>
           </div>
@@ -51,7 +59,9 @@ export function NewsletterCta() {
             </span>
           </label>
           <p className="text-xs text-abyss-950/70">{t("doubleOptIn")}</p>
-          {sent && <p role="status" className="text-sm font-semibold">{tf("newsletterSoon")}</p>}
+          <p role="status" aria-live="polite" className="text-sm font-semibold empty:hidden">
+            {status === "sent" ? t("sent") : status !== "idle" ? t(`error.${status}`) : ""}
+          </p>
         </form>
       </div>
     </section>

@@ -336,3 +336,8 @@ Cookie consent (§ 25 TDDDG, GDPR, DSK guidance): "Alle ablehnen" on the first l
 - Settings: shipping rates, payment methods, home country, USD rate, EU VAT table, store email, low-stock alerts, bank details.
 - In-memory preview now holds categories, brands, promo codes, reviews and settings in mutable stores (`lib/admin/memory-store.ts`) that the storefront reads; memory orders keep a status history and mirror the SQL transition table.
 - Bugs caught by e2e: admin lists kept a stale copy of server data in local state (new category / CSV import not shown until reload) — lists now render server data with optimistic overrides only.
+
+### Phase 11 — done (2026-12-02)
+- Home order: … top sellers → **Gear in focus** (3D viewer, count-up specs, live price/stock, add to cart) → brands → new arrivals → **Bundles** (sum of current item prices, no bundle discount; sold-out items flagged, "add N available") → reviews → **Brand story** (parallax, reduced-motion aware) → **Field journal** (3 static teasers) → FAQ → newsletter.
+- Newsletter: `actions/newsletter.ts` double opt-in (zod, mandatory consent, rate limit, no enumeration), migration `20261201000005`, confirm page `/[locale]/newsletter/confirm?token=…`. Memory mode uses an in-process store.
+- "Catalog on home" intentionally skipped (duplicates category cards).

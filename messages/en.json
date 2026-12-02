@@ -167,7 +167,19 @@
       "body": "New gear, field tips and early access to sales — once a month. Get 10% off your first order.",
       "consent": "I agree to receive the newsletter. I can unsubscribe at any time. Details in the privacy policy.",
       "privacy": "privacy policy",
-      "doubleOptIn": "We'll send a confirmation email first (double opt-in)."
+      "doubleOptIn": "We'll send a confirmation email first (double opt-in).",
+      "sent": "Almost done — check your inbox and confirm your address.",
+      "error": {
+        "INVALID": "Please enter a valid email address.",
+        "CONSENT": "Please agree to receive the newsletter.",
+        "RATE_LIMITED": "Too many attempts. Please try again later.",
+        "UNAVAILABLE": "Signup is temporarily unavailable."
+      },
+      "confirmedTitle": "You are in",
+      "confirmedBody": "Your subscription is confirmed. Tight lines!",
+      "invalidTitle": "Link not valid",
+      "invalidBody": "This confirmation link is invalid or was already used.",
+      "cta": "Browse the shop"
     },
     "featured": {
       "cta": "Shop all gear"
@@ -211,6 +223,62 @@
           "cta": "Shop the sale",
           "secondary": "All gear"
         }
+      }
+    },
+    "focus": {
+      "eyebrow": "Gear in focus",
+      "body": "Spin it, zoom in, check the numbers. Price and stock update live.",
+      "add": "Add to cart",
+      "details": "Full details"
+    },
+    "bundles": {
+      "eyebrow": "Build your trip",
+      "title": "Ready-to-go kits",
+      "subtitle": "Hand-picked gear that works together. You pay the sum of the items — nothing hidden.",
+      "total": "{count, plural, one {# item} other {# items}} together",
+      "add": "Add all to cart",
+      "unavailable": "Sold out",
+      "addAvailable": "Add {count, plural, one {# available item} other {# available items}}",
+      "soldOut": "sold out"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "Born at the northern edge",
+      "quote": "We started NORDKANTE because the best hours on the water are the quiet ones — and gear should never be the thing you think about.",
+      "author": "Founders, NORDKANTE",
+      "stats": {
+        "s0": {
+          "label": "Gear tested on the water",
+          "value": "1,200 h"
+        },
+        "s1": {
+          "label": "Countries we ship to",
+          "value": "27"
+        },
+        "s2": {
+          "label": "Return window",
+          "value": "30 days"
+        }
+      }
+    },
+    "journal": {
+      "eyebrow": "Field journal",
+      "title": "Notes from the water",
+      "readTime": "{min} min read",
+      "a0": {
+        "tag": "Pike",
+        "title": "Autumn pike on shallow bays",
+        "body": "Why big fish move up as water cools — and which lures to bring."
+      },
+      "a1": {
+        "tag": "Camping",
+        "title": "The one-kilo overnighter",
+        "body": "A packing list for a solo night out that fits in a daypack."
+      },
+      "a2": {
+        "tag": "Carp",
+        "title": "Reading a new lake",
+        "body": "Wind, depth and features: how to choose your swim on day one."
       }
     }
   },
@@ -1333,6 +1401,11 @@
       "bankTransfer": "Please transfer the total using your order number as reference. We ship once the payment arrives.",
       "cod": "You'll pay the courier on delivery.",
       "track": "Track your order: {link}"
+    },
+    "newsletter": {
+      "subject": "Confirm your NORDKANTE newsletter",
+      "body": "Please confirm your subscription by opening this link:",
+      "ignore": "If you did not sign up, simply ignore this email."
     }
   },
   "auth": {
