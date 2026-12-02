@@ -54,7 +54,8 @@
       "low_stock": "Only {count} left",
       "low_stock_short": "Low stock",
       "out_of_stock": "Out of stock"
-    }
+    },
+    "slogan": "Less scrolling. More exploring."
   },
   "meta": {
     "title": "NORDKANTE — Outdoor & Fishing Supply",
@@ -560,7 +561,9 @@
       "label": "Quick purchase"
     },
     "reviewsLink": "Read reviews",
-    "noRating": "No reviews yet"
+    "noRating": "No reviews yet",
+    "quickAdd": "Add {name} to cart",
+    "chooseOptions": "Choose options for {name}"
   },
   "cart": {
     "title": "Your cart",

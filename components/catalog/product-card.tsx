@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Eye } from "lucide-react";
+import { Eye, Loader2, ShoppingBag } from "lucide-react";
+import { useCart } from "@/components/cart/cart-provider";
 import { Link } from "@/lib/i18n/navigation";
 import { Price } from "@/components/product/price";
 import { Stars } from "@/components/product/stars";
@@ -28,6 +30,10 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
   const colors = [...new Map(product.variants.filter((v) => v.colorKey).map((v) => [v.colorKey!, v.colorHex])).entries()];
   const distinctPrices = new Set(product.variants.map((v) => v.price)).size > 1;
   const [img1, img2] = product.images;
+  const { add } = useCart();
+  const [adding, setAdding] = useState(false);
+  // One purchasable variant → add straight from the card; several → pick options in quick view.
+  const singleVariant = product.variants.length === 1 ? product.variants[0] : null;
 
   const badges: { label: string; tone: string }[] = [];
   if (pct > 0) badges.push({ label: t("discount", { percent: pct }), tone: "bg-buoy-500 text-abyss-950" });
@@ -101,13 +107,31 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
           </div>
         )}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">
-          <Price price={product.price} compareAt={product.compareAt} from={distinctPrices} />
-          {colors.length > 0 && (
-            <ul className="flex -space-x-1" aria-label={t("colorsAvailable", { count: colors.length })}>
-              {colors.slice(0, 4).map(([key, hex]) => (
-                <li key={key} title={tr(`colors.${key}` as "colors.aqua")} className="size-3.5 rounded-full border-2 border-card" style={{ background: hex ?? undefined }} />
-              ))}
-            </ul>
+          <div className="flex min-w-0 flex-col gap-1.5">
+            <Price price={product.price} compareAt={product.compareAt} from={distinctPrices} />
+            {colors.length > 0 && (
+              <ul className="flex -space-x-1" aria-label={t("colorsAvailable", { count: colors.length })}>
+                {colors.slice(0, 4).map(([key, hex]) => (
+                  <li key={key} title={tr(`colors.${key}` as "colors.aqua")} className="size-3.5 rounded-full border-2 border-card" style={{ background: hex ?? undefined }} />
+                ))}
+              </ul>
+            )}
+          </div>
+          {stock.state !== "out_of_stock" && (
+            <button
+              type="button"
+              disabled={adding}
+              aria-label={singleVariant ? t("quickAdd", { name: product.name }) : t("chooseOptions", { name: product.name })}
+              title={singleVariant ? t("addToCart") : t("quickView")}
+              onClick={async () => {
+                if (!singleVariant) return openQuickView(product.slug);
+                setAdding(true);
+                await add(singleVariant.id, 1, product.name).finally(() => setAdding(false));
+              }}
+              className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-aqua-400 text-abyss-950 transition-[transform,background-color] hover:scale-105 hover:bg-aqua-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400 disabled:opacity-60"
+            >
+              {adding ? <Loader2 className="size-4 animate-spin" /> : <ShoppingBag className="size-4" />}
+            </button>
           )}
         </div>
       </div>

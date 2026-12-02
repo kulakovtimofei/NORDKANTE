@@ -7,6 +7,7 @@ import "server-only";
 import { createHash, randomUUID } from "node:crypto";
 import { products as seedProducts } from "@/supabase/seed-data/products";
 import { seedSku } from "@/supabase/seed-data/sku";
+import { seedProductImageUrl } from "@/supabase/seed-data/images";
 import type { ProductRecord } from "./types";
 
 export const seedUuid = (key: string) => {
@@ -44,7 +45,7 @@ function fromSeed(): Map<string, ProductRecord> {
       weightG: p.weightG,
       specs: { ...p.specs },
       translations: { en: tr("en"), de: tr("de"), ru: tr("ru") },
-      images: [{ url: `/images/placeholders/${rootOf[p.category] ?? "fishing"}.svg`, alt: { en: p.copy.en[0], de: p.copy.de[0], ru: p.copy.ru[0] } }],
+      images: [{ url: seedProductImageUrl(p.model, rootOf[p.category] ?? "fishing"), alt: { en: p.copy.en[0], de: p.copy.de[0], ru: p.copy.ru[0] } }],
       variants: p.variants.map(([colorKey, colorHex, size, stock, override], i) => ({
         id: seedUuid(`variant:${p.slug}:${colorKey ?? ""}|${size ?? ""}`),
         sku: seedSku(p.slug, colorKey, size, i),

@@ -54,7 +54,8 @@
       "low_stock": "Nur noch {count} verfügbar",
       "low_stock_short": "Fast ausverkauft",
       "out_of_stock": "Ausverkauft"
-    }
+    },
+    "slogan": "Weniger scrollen. Mehr entdecken."
   },
   "meta": {
     "title": "NORDKANTE — Outdoor- & Angelausrüstung",
@@ -560,7 +561,9 @@
       "label": "Schnellkauf"
     },
     "reviewsLink": "Bewertungen lesen",
-    "noRating": "Noch keine Bewertungen"
+    "noRating": "Noch keine Bewertungen",
+    "quickAdd": "{name} in den Warenkorb legen",
+    "chooseOptions": "Optionen für {name} wählen"
   },
   "cart": {
     "title": "Dein Warenkorb",

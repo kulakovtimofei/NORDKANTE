@@ -10,6 +10,7 @@ import { brands, categories, promoCodes, vatRates } from "../supabase/seed-data/
 import { products } from "../supabase/seed-data/products";
 import { bundles, reviews } from "../supabase/seed-data/community";
 import { seedSku } from "../supabase/seed-data/sku";
+import { seedProductImageUrl } from "../supabase/seed-data/images";
 
 const uuid = (key: string) => {
   const h = createHash("md5").update(key).digest("hex");
@@ -91,7 +92,7 @@ for (const p of products) {
       )}, '${l}', ${q(name)}, ${q(description)}, ${j(features)}, ${q(name)}, ${q(description.slice(0, 155))}) on conflict do nothing;`,
     );
   }
-  const placeholder = `/images/placeholders/${parentOf[p.category]}.svg`;
+  const placeholder = seedProductImageUrl(p.model, parentOf[p.category]!);
   sql.push(
     `insert into public.product_images (id, product_id, url, alt, sort_order) values (${q(uuid(`image:${p.slug}:0`))}, ${q(
       id,

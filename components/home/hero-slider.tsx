@@ -35,6 +35,7 @@ function useReducedMotion() {
 
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const t = useTranslations("home.hero");
+  const tc = useTranslations("common");
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -105,6 +106,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           aria-label={`${index + 1} / ${n}`}
           className="space-y-7" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         >
+          <p className="font-display text-sm tracking-[0.08em] text-aqua-400 uppercase sm:text-base">{tc("slogan")}</p>
           <p className={cn("font-mono text-xs tracking-[0.3em] text-aqua-200 uppercase", !reduced && "animate-in fade-in duration-700")}>
             {t(`slides.${slide.key}.eyebrow`)}
           </p>

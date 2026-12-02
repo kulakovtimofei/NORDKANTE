@@ -9,6 +9,7 @@ const KEY = "nk_announce_dismissed";
 
 export function AnnouncementBar() {
   const t = useTranslations("announcement");
+  const tc = useTranslations("common");
   const { freeShippingThreshold } = useStore();
   const { format } = useMoney();
   const [dismissedNow, setDismissedNow] = useState(false);
@@ -28,6 +29,7 @@ export function AnnouncementBar() {
   const [paused, setPaused] = useState(false);
 
   const messages = [
+    tc("slogan"),
     t("freeShipping", { amount: format(freeShippingThreshold, 0) }),
     t("returns"),
     t("advice"),
