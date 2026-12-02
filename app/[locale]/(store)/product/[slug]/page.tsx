@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ChevronRight, Feather, Leaf, ShieldCheck, Wrench } from "lucide-react";
-import { getCatalog, getProductBySlug } from "@/lib/data/catalog";
+import { getCatalog, getProductBySlug, getStaticProductSlugs } from "@/lib/data/catalog";
 import { getProductReviews } from "@/lib/data/reviews";
 import { getQuestions } from "@/lib/data/questions";
 import { Link } from "@/lib/i18n/navigation";
@@ -14,6 +14,12 @@ import { ProductReviews } from "@/components/product/product-reviews";
 import { RecentlyViewed } from "@/components/product/recently-viewed";
 import { ProductRail } from "@/components/home/product-rail";
 import { productStock } from "@/lib/catalog/types";
+
+/** Prerender every product at build time; new products render on first request and are then cached. */
+export async function generateStaticParams({ params }: { params: { locale: string } }) {
+  const slugs = await getStaticProductSlugs(params.locale as Locale).catch(() => []);
+  return slugs.map((slug) => ({ slug }));
+}
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/product/[slug]">): Promise<Metadata> {
   const { locale, slug } = await params;

@@ -1,22 +1,23 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { CURRENCIES, CURRENCY_COOKIE } from "@/lib/format/money";
+import { CURRENCIES, type Currency } from "@/lib/format/money";
 import { useStore } from "@/components/providers/store-provider";
 import { cn } from "@/lib/utils";
-import { setClientCookie } from "@/lib/utils/cookies";
 
 export function CurrencySwitcher({ className }: { className?: string }) {
   const t = useTranslations("common.currency");
-  const { currency } = useStore();
+  const { currency, setCurrency } = useStore();
   const router = useRouter();
+  const pathname = usePathname();
   const [pending, start] = useTransition();
 
-  const choose = (c: string) => {
-    setClientCookie(CURRENCY_COOKIE, c, 31536000);
-    start(() => router.refresh());
+  const choose = (c: Currency) => {
+    setCurrency(c);
+    // Only the catalog filters by price on the server (in the display currency).
+    if (pathname.includes("/catalog")) start(() => router.refresh());
   };
 
   return (

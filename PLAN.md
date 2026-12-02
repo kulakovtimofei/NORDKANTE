@@ -349,3 +349,10 @@ Cookie consent (§ 25 TDDDG, GDPR, DSK guidance): "Alle ablehnen" on the first l
 - Admin: customer detail page `/admin/customers/[id]` (KPIs + orders), linked from the list.
 - README: deploy guide (Vercel + Supabase, env vars, first admin, go-live checklist).
 - Not done: Lighthouse score run (no Lighthouse in the sandbox); store pages stay dynamic because of the currency cookie.
+
+### Performance — static store pages (2026-12-02)
+- Store layout reads no cookies: cart / wishlist / session load on the client via `getViewerState` (server action) after hydration and on each navigation (`components/providers/viewer-providers.tsx`).
+- Display currency is read from the `tl_currency` cookie on the client (`useSyncExternalStore`, server HTML = EUR); switching no longer needs a server round-trip (catalog pages still refresh because price filters run on the server).
+- Home, product pages (`generateStaticParams`), legal/info pages are prerendered (SSG) and revalidated via the `catalog`/`reviews` tags (`updateTag` in admin actions/checkout) or every 5 min. Catalog listings stay dynamic (search params).
+- In-memory mode calls `connection()` so pages stay dynamic there; `npm run test:e2e` builds with `CART_DEV_MEMORY=1` first.
+- 3D viewer hotspots + loader are DOM overlays projected in `useFrame` (drei `<Html>` created extra React roots → "synchronously unmount a root" warning).

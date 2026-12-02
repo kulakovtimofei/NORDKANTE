@@ -3,7 +3,7 @@
 import { Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Center, ContactShadows, Environment, Html, Lightformer, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
+import { Center, ContactShadows, Environment, Lightformer, OrbitControls, useGLTF, useProgress } from "@react-three/drei";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useTranslations } from "next-intl";
 import { Maximize2, Minimize2, Move3d, RotateCcw } from "lucide-react";
@@ -53,11 +53,12 @@ function CameraRig({ resetSignal, controls }: { resetSignal: number; controls: R
   return null;
 }
 
+/** Loading ring as a plain DOM overlay (drei <Html> mounts extra React roots that unmount mid-render). */
 function Loader({ label }: { label: (p: number) => string }) {
   const { progress, active } = useProgress();
   if (!active) return null;
   return (
-    <Html center>
+    <div className="pointer-events-none absolute inset-0 grid place-items-center">
       <div className="flex flex-col items-center gap-3 text-xs whitespace-nowrap text-pebble-400" role="status">
         <svg viewBox="0 0 36 36" className="size-12 -rotate-90" aria-hidden="true">
           <circle cx="18" cy="18" r="16" fill="none" stroke="currentColor" strokeOpacity="0.2" strokeWidth="3" />
@@ -65,8 +66,25 @@ function Loader({ label }: { label: (p: number) => string }) {
         </svg>
         {label(Math.round(progress))}
       </div>
-    </Html>
+    </div>
   );
+}
+
+/** Projects hotspot positions to screen space every frame and moves the DOM labels via refs. */
+function HotspotProjector({ points, els }: { points: [number, number, number][]; els: React.RefObject<(HTMLElement | null)[]> }) {
+  const { camera, size } = useThree();
+  const v = useRef(new THREE.Vector3());
+  useFrame(() => {
+    points.forEach((p, i) => {
+      const el = els.current[i];
+      if (!el) return;
+      v.current.set(...p).project(camera);
+      const hidden = v.current.z > 1;
+      el.style.transform = `translate(${((v.current.x + 1) / 2) * size.width}px, ${((1 - v.current.y) / 2) * size.height}px) translate(-10px, -50%)`;
+      el.style.opacity = hidden ? "0" : "1";
+    });
+  });
+  return null;
 }
 
 export default function Viewer3D({
@@ -98,6 +116,7 @@ export default function Viewer3D({
   }, []);
 
   const hotspots = HOTSPOTS[type] ?? [];
+  const hotspotEls = useRef<(HTMLElement | null)[]>([]);
   const btn = "grid size-10 place-items-center rounded-full border border-foam-50/15 bg-abyss-950/60 text-foam-50 backdrop-blur transition-colors hover:border-aqua-400 hover:text-aqua-400";
 
   return (
@@ -113,23 +132,11 @@ export default function Viewer3D({
           <Lightformer intensity={1.5} position={[-4, 1, -2]} rotation-y={Math.PI / 2} scale={[4, 3, 1]} color="#6fd3c8" />
           <Lightformer intensity={1.2} position={[4, 0, 1]} rotation-y={-Math.PI / 2} scale={[4, 3, 1]} color="#ffd9c4" />
         </Environment>
-        <Suspense fallback={<Loader label={(p) => t("loading", { progress: p })} />}>
+        <Suspense fallback={null}>
           <Center>
             {modelUrl ? <Glb url={modelUrl} color={color ?? undefined} /> : <ProductModel type={type} color={color ?? undefined} />}
           </Center>
-          {hotspots.map((h) => (
-            <Html key={h.key} position={h.pos} distanceFactor={3.2} zIndexRange={[10, 0]}>
-              <span className="group relative flex items-center">
-                <span className="relative grid size-5 place-items-center rounded-full border border-aqua-400 bg-abyss-950/70">
-                  <span className="size-1.5 rounded-full bg-aqua-400" />
-                  <span className="absolute inset-0 animate-ping rounded-full border border-aqua-400/60 motion-reduce:animate-none" />
-                </span>
-                <span className="ml-2 rounded-full bg-abyss-950/80 px-2.5 py-1 text-[11px] whitespace-nowrap text-foam-50 backdrop-blur">
-                  {th(`${type}.${h.key}` as "rod.tip")}
-                </span>
-              </span>
-            </Html>
-          ))}
+          <HotspotProjector points={hotspots.map((h) => h.pos)} els={hotspotEls} />
         </Suspense>
         <ContactShadows position={[0, -1.05, 0]} opacity={0.55} scale={6} blur={2.4} far={2.5} />
         <OrbitControls
@@ -154,6 +161,24 @@ export default function Viewer3D({
         <CameraRig resetSignal={reset} controls={controls} />
       </Canvas>
 
+      <Loader label={(p) => t("loading", { progress: p })} />
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        {hotspots.map((h, i) => (
+          <span
+            key={h.key}
+            ref={(el) => { hotspotEls.current[i] = el; }}
+            className="absolute top-0 left-0 flex items-center opacity-0 transition-opacity"
+          >
+            <span className="relative grid size-5 place-items-center rounded-full border border-aqua-400 bg-abyss-950/70">
+              <span className="size-1.5 rounded-full bg-aqua-400" />
+              <span className="absolute inset-0 animate-ping rounded-full border border-aqua-400/60 motion-reduce:animate-none" />
+            </span>
+            <span className="ml-2 rounded-full bg-abyss-950/80 px-2.5 py-1 text-[11px] whitespace-nowrap text-foam-50 backdrop-blur">
+              {th(`${type}.${h.key}` as "rod.tip")}
+            </span>
+          </span>
+        ))}
+      </div>
       <p className={cn("pointer-events-none absolute inset-x-0 bottom-5 flex items-center justify-center gap-2 text-xs text-[#94a8a6] transition-opacity duration-700", interacted && "opacity-0")}>
         <Move3d className="size-4" aria-hidden="true" />
         {t("hint")}

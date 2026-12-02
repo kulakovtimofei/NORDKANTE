@@ -1,11 +1,10 @@
-import { getLocale, getTranslations } from "next-intl/server";
+import { getTranslations } from "next-intl/server";
 import { Fish, Headset, ShieldCheck, Truck } from "lucide-react";
-import { formatMoney, type Currency } from "@/lib/format/money";
+import { Money } from "@/components/providers/store-provider";
 
-export async function UspStrip({ freeShippingThreshold, currency, usdRate }: { freeShippingThreshold: number; currency: Currency; usdRate: number }) {
+export async function UspStrip({ freeShippingThreshold }: { freeShippingThreshold: number }) {
   const t = await getTranslations("home.usp");
-  const locale = await getLocale();
-  const amount = formatMoney(freeShippingThreshold, { locale, currency, usdRate, fractionDigits: 0 });
+  const amount = <Money cents={freeShippingThreshold} fractionDigits={0} />;
   const items = [
     { key: "shipping", Icon: Truck },
     { key: "service", Icon: Headset },
@@ -22,7 +21,7 @@ export async function UspStrip({ freeShippingThreshold, currency, usdRate }: { f
             </span>
             <div>
               <h3 className="font-display text-lg leading-tight uppercase">{t(`${key}.title`)}</h3>
-              <p className="mt-1 text-sm text-pebble-400">{t(`${key}.body`, { amount })}</p>
+              <p className="mt-1 text-sm text-pebble-400">{t(`${key}.body`, { amount: "\u0000" }).split("\u0000").flatMap((part, i) => (i ? [<span key={i}>{amount}</span>, part] : [part]))}</p>
             </div>
           </li>
         ))}

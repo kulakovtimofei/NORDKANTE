@@ -11,6 +11,12 @@ const C = createContext<Ctx | null>(null);
 
 export function WishlistProvider({ initial, children }: { initial: string[]; children: React.ReactNode }) {
   const [ids, setIds] = useState(() => new Set(initial));
+  // Server state arrives after hydration: adopt it when the prop changes.
+  const [seen, setSeen] = useState(initial);
+  if (seen !== initial) {
+    setSeen(initial);
+    setIds(new Set(initial));
+  }
   const [pending, start] = useTransition();
   const toggle = useCallback((id: string) => {
     setIds((s) => {

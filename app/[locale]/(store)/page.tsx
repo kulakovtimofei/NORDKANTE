@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getCatalog } from "@/lib/data/catalog";
-import { getCurrency } from "@/lib/data/currency";
 import { getHomeReviews } from "@/lib/data/reviews";
 import { HeroSlider, type HeroSlide } from "@/components/home/hero-slider";
 import { discountPercent, type CatalogProduct } from "@/lib/catalog/types";
@@ -25,10 +24,9 @@ import type { Locale } from "@/lib/i18n/routing";
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [th, snap, currency, reviews, bundles] = await Promise.all([
+  const [th, snap, reviews, bundles] = await Promise.all([
     getTranslations("home"),
     getCatalog(locale as Locale),
-    getCurrency(),
     getHomeReviews(locale as Locale),
     getBundles(locale as Locale),
   ]);
@@ -57,7 +55,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <main>
       <HeroSlider slides={heroSlides} />
 
-      <UspStrip freeShippingThreshold={snap.settings.freeShippingThreshold} currency={currency} usdRate={snap.settings.usdRate} />
+      <UspStrip freeShippingThreshold={snap.settings.freeShippingThreshold} />
       <CategoryCards snap={snap} />
       <ProductRail
         id="home-bestsellers"

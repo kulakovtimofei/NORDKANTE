@@ -36,6 +36,11 @@ export function CartProvider({ initial, children }: { initial: CartView; childre
   const t = useTranslations("cart");
   const { format } = useMoney();
   const [cart, setCart] = useState(initial);
+  const [seenInitial, setSeenInitial] = useState(initial);
+  if (seenInitial !== initial) {
+    setSeenInitial(initial);
+    setCart(initial);
+  }
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [bump, setBump] = useState(0);
   const [pending, start] = useTransition();

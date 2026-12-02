@@ -11,7 +11,7 @@
     "format": "prettier --write .",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test --trace off",
+    "test:e2e": "CART_DEV_MEMORY=1 next build && playwright test --trace off",
     "i18n:check": "tsx scripts/i18n-check.ts",
     "db:types": "supabase gen types typescript --project-id \"$SUPABASE_PROJECT_ID\" --schema public > types/database.ts && prettier --write types/database.ts",
     "check": "npm run i18n:check && npm run typecheck && npm run lint && npm test",

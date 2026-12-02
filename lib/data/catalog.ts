@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { unstable_cache } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { cache } from "react";
@@ -145,9 +146,19 @@ const cachedSupabase = unstable_cache(fetchFromSupabase, ["catalog-snapshot"], {
 export const getCatalog = cache(async (requested: Locale): Promise<CatalogSnapshot> => {
   const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   // In-memory mode: data lives in this process — never put it in the shared on-disk cache.
-  if (dataSource() === "seed" || process.env.CART_DEV_MEMORY === "1") return seedSnapshot(locale);
+  // `connection()` also opts these renders out of prerendering: in-memory data changes at runtime.
+  if (dataSource() === "seed" || process.env.CART_DEV_MEMORY === "1") {
+    await connection();
+    return seedSnapshot(locale);
+  }
   return cachedSupabase(locale);
 });
+
+/** Product slugs for generateStaticParams (no request APIs, so it is safe at build time). */
+export async function getStaticProductSlugs(locale: Locale): Promise<string[]> {
+  const snap = dataSource() === "seed" || process.env.CART_DEV_MEMORY === "1" ? await seedSnapshot(locale) : await cachedSupabase(locale);
+  return snap.products.map((p) => p.slug);
+}
 
 export async function getProductBySlug(locale: Locale, slug: string) {
   const snap = await getCatalog(locale);
