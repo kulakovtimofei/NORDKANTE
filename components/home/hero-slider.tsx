@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { ChevronDown, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/lib/i18n/navigation";
-import { HeroScene } from "@/components/three/hero-scene";
+import { HeroGuide } from "@/components/assistant/hero-guide";
 import { Price } from "@/components/product/price";
 import { cn } from "@/lib/utils";
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from "motion/react";
@@ -174,8 +174,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
         </div>
 
         <div className="relative hidden aspect-square w-full md:block md:max-h-[70svh] md:self-center">
-          <HeroScene slide={index} />
-          {slide.product && <ProductGlassCard slide={slide} reduced={reduced} label={t("featured")} sr={t("view")} className="absolute right-2 bottom-2 w-64 xl:right-6 xl:bottom-6" onHover={setHovered} />}
+          <HeroGuide />
         </div>
       </div>
 

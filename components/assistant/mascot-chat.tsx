@@ -8,6 +8,7 @@ import { ArrowRight, Send, X } from "lucide-react";
 import { Link } from "@/lib/i18n/navigation";
 import { Price } from "@/components/product/price";
 import { INTENTS, QUICK_INTENTS, matchIntent, type Intent, type IntentKey } from "@/lib/assistant/intents";
+import { useUI } from "@/store/ui";
 import { GuideCharacter } from "./guide-character";
 
 export type AssistantProduct = { slug: string; name: string; price: number; compareAt: number | null; image: string | null };
@@ -17,7 +18,11 @@ type Msg = { id: number; from: "bot" | "me"; text: string; intent?: Intent };
 export function MascotChat({ categories, products }: { categories: Record<string, string>; products: Record<string, AssistantProduct> }) {
   const t = useTranslations("assistant");
   const reduced = useReducedMotion();
-  const [open, setOpen] = useState(false);
+  const open = useUI((s) => s.guideOpen);
+  const setOpen = useUI((s) => s.setGuideOpen);
+  const heroGuide = useUI((s) => s.heroGuide);
+  const guideAsk = useUI((s) => s.guideAsk);
+  const askGuide = useUI((s) => s.askGuide);
   const [teaser, setTeaser] = useState(false);
   const [input, setInput] = useState("");
   const [msgs, setMsgs] = useState<Msg[]>(() => [{ id: 0, from: "bot", text: t("hello") }]);
@@ -41,7 +46,7 @@ export function MascotChat({ categories, products }: { categories: Record<string
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, setOpen]);
   useEffect(() => {
     list.current?.scrollTo({ top: list.current.scrollHeight, behavior: reduced ? "auto" : "smooth" });
   }, [msgs, reduced]);
@@ -59,6 +64,13 @@ export function MascotChat({ categories, products }: { categories: Record<string
     setInput("");
   };
   const quick = (key: IntentKey) => ask(t(`quick.${key}`), INTENTS.find((i) => i.key === key));
+  // A quick trip picked in the hero: answer it here (the store already opened the chat).
+  useEffect(() => {
+    if (!guideAsk) return;
+    const intent = INTENTS.find((i) => i.key === guideAsk);
+    if (intent) ask(t(`quick.${intent.key}`), intent);
+    askGuide(null);
+  }, [guideAsk]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div className="fixed right-4 bottom-4 z-50 flex flex-col items-end gap-3 md:right-6 md:bottom-6">
@@ -157,7 +169,7 @@ export function MascotChat({ categories, products }: { categories: Record<string
 
       <div className="flex items-end gap-2">
         <AnimatePresence>
-          {teaser && !open && (
+          {teaser && !open && !heroGuide && (
             <motion.button
               type="button"
               onClick={() => setOpen(true)}
@@ -170,15 +182,19 @@ export function MascotChat({ categories, products }: { categories: Record<string
             </motion.button>
           )}
         </AnimatePresence>
-        <button
+        {!heroGuide && (
+        <motion.button
+          layoutId="nord-guide"
+          transition={reduced ? { duration: 0 } : { type: "spring", stiffness: 260, damping: 22 }}
           type="button"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpen(!open)}
           aria-expanded={open}
           aria-label={open ? t("close") : t("open")}
           className="guide-bob grid size-16 place-items-center overflow-hidden rounded-full border-2 border-aqua-400 bg-tide-600 shadow-[0_12px_32px_-8px_rgba(111,211,200,0.5)] transition-transform hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua-400"
         >
           <GuideCharacter bust happy={happy || open} className="size-16" />
-        </button>
+        </motion.button>
+        )}
       </div>
     </div>
   );

@@ -1081,6 +1081,8 @@
     }
   },
   "assistant": {
+    "heroHello": "Hallo, ich bin Nord! Sag mir, wohin es geht — ich stelle deine Ausrüstung zusammen.",
+    "heroCta": "Mit Nord chatten",
     "name": "Nord",
     "role": "Dein Outdoor-Guide · antwortet sofort",
     "title": "Ausrüstungs-Assistent",

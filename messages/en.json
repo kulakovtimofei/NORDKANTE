@@ -1468,6 +1468,8 @@
     }
   },
   "assistant": {
+    "heroHello": "Hi, I’m Nord! Tell me where you’re heading and I’ll put your gear list together.",
+    "heroCta": "Chat with Nord",
     "name": "Nord",
     "role": "Your trail guide · replies instantly",
     "title": "Gear assistant",
