@@ -104,14 +104,15 @@ export function MascotChat({ categories, products }: { categories: Record<string
                       </ul>
                       <ul className="grid w-full grid-cols-2 gap-2">
                         {m.intent.products.map((s) => products[s]).filter(Boolean).map((p) => (
-                          <li key={p.slug}>
-                            <Link href={`/product/${p.slug}`} onClick={() => setOpen(false)} className="group block overflow-hidden rounded-xl border border-foam-50/10 bg-deep-800 transition-colors hover:border-aqua-400/50">
-                              <span className="relative block aspect-[4/3] bg-abyss-950">
+                          <li key={p.slug} className="flex">
+                            <Link href={`/product/${p.slug}`} onClick={() => setOpen(false)} className="group flex w-full flex-col overflow-hidden rounded-xl border border-foam-50/10 bg-deep-800 transition-colors hover:border-aqua-400/50">
+                              <span className="relative block aspect-[4/3] shrink-0 overflow-hidden bg-abyss-950">
                                 {p.image && <Image src={p.image} alt="" fill sizes="170px" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                               </span>
-                              <span className="block p-2">
-                                <span className="line-clamp-2 text-xs leading-snug font-medium">{p.name}</span>
-                                <span className="mt-1 block text-xs"><Price price={p.price} compareAt={p.compareAt} /></span>
+                              <span className="flex flex-1 flex-col p-2">
+                                {/* Always two lines tall, so every card in the grid has the same height. */}
+                                <span className="line-clamp-2 min-h-[2lh] text-xs leading-snug font-medium">{p.name}</span>
+                                <span className="mt-auto block pt-1 text-xs"><Price price={p.price} compareAt={p.compareAt} /></span>
                               </span>
                             </Link>
                           </li>
