@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import { motion, useReducedMotion } from "motion/react";
 import { useTranslations } from "next-intl";
 import { ArrowRight, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +12,7 @@ import { useMoney } from "@/components/providers/store-provider";
 import { useCart } from "@/components/cart/cart-provider";
 import { useLiveStock } from "@/lib/data/use-live-stock";
 import { StockIndicator } from "@/components/product/stock-badge";
+import { cn } from "@/lib/utils";
 import { variantStockState, type CatalogProduct } from "@/lib/catalog/types";
 
 const Viewer3D = dynamic(() => import("@/components/product/viewer-3d"), {
@@ -47,7 +50,57 @@ function Counter({ value }: { value: number }) {
 const UNITS: Record<string, string> = { _m: "m", _g: "g", _kg: "kg", _cm: "cm", _mm: "mm", _l: "l", _h: "h", _w: "W", _c: "°C", _min: "min" };
 const unitOf = (k: string) => Object.entries(UNITS).find(([s]) => k.endsWith(s))?.[1] ?? "";
 
-export function GearInFocus({ product }: { product: CatalogProduct }) {
+/** "Gear in focus": a few popular products, each viewable as a live 3D model or as a photo. */
+export function GearInFocus({ products }: { products: CatalogProduct[] }) {
+  const t = useTranslations("home.focus");
+  const [idx, setIdx] = useState(0);
+  const [mode, setMode] = useState<"3d" | "photo">("3d");
+  const product = products[idx] ?? products[0];
+  if (!product) return null;
+  const photo = product.images[0];
+  const tab = (active: boolean) =>
+    cn("rounded-full px-4 py-1.5 font-mono text-xs uppercase transition-colors disabled:opacity-40", active ? "bg-aqua-400 text-abyss-950" : "text-foam-50/80 hover:text-aqua-400");
+  return (
+    <section aria-labelledby="home-focus" className="grain relative overflow-hidden bg-abyss-950 text-foam-50">
+      <div className="relative z-10 mx-auto grid max-w-[1440px] gap-8 px-4 py-14 md:px-10 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="min-w-0">
+          <div className="relative aspect-square overflow-hidden rounded-[16px] border border-foam-50/10 bg-deep-800 sm:aspect-[4/3]">
+            {mode === "3d" || !photo ? (
+              <Viewer3D key={product.id} type={product.model3d} modelUrl={null} color={null} name={product.name} />
+            ) : (
+              <Image key={product.id} src={photo.url} alt={photo.alt} fill sizes="(min-width:1024px) 55vw, 100vw" className="object-cover" />
+            )}
+            <div role="group" aria-label={t("view")} className="absolute top-3 left-3 z-10 flex rounded-full border border-foam-50/15 bg-abyss-950/80 p-1 backdrop-blur">
+              <button type="button" aria-pressed={mode === "3d"} onClick={() => setMode("3d")} className={tab(mode === "3d")}>{t("view3d")}</button>
+              <button type="button" aria-pressed={mode === "photo"} onClick={() => setMode("photo")} disabled={!photo} className={tab(mode === "photo")}>{t("viewPhoto")}</button>
+            </div>
+          </div>
+          {products.length > 1 && (
+            <ul aria-label={t("pick")} className="mt-3 grid grid-cols-4 gap-2 sm:gap-3">
+              {products.map((p, i) => (
+                <li key={p.id}>
+                  <button
+                    type="button"
+                    aria-pressed={i === idx}
+                    aria-label={p.name}
+                    onClick={() => setIdx(i)}
+                    className={cn("relative block aspect-[4/3] w-full overflow-hidden rounded-xl border-2 bg-deep-800 transition-[opacity,border-color]", i === idx ? "border-aqua-400" : "border-transparent opacity-60 hover:opacity-100")}
+                  >
+                    {p.images[0] && <Image src={p.images[0].url} alt="" fill sizes="160px" className="object-cover" />}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <FocusInfo key={product.id} product={product} />
+      </div>
+    </section>
+  );
+}
+
+function FocusInfo({ product }: { product: CatalogProduct }) {
+  const reduced = useReducedMotion();
   const t = useTranslations("home.focus");
   const ts = useTranslations("catalog.specs");
   const { format } = useMoney();
@@ -56,12 +109,7 @@ export function GearInFocus({ product }: { product: CatalogProduct }) {
   const variant = variants.find((v) => v.stock > 0) ?? variants[0];
   const numeric = Object.entries(product.specs).filter(([k, v]) => typeof v === "number" && ts.has(k)).slice(0, 4) as [string, number][];
   return (
-    <section aria-labelledby="home-focus" className="grain relative overflow-hidden bg-abyss-950 text-foam-50">
-      <div className="relative z-10 mx-auto grid max-w-[1440px] gap-8 px-4 py-14 md:px-10 md:py-20 lg:grid-cols-[1.2fr_1fr] lg:items-center">
-        <div className="aspect-square min-w-0 overflow-hidden rounded-[16px] border border-foam-50/10 sm:aspect-[4/3]">
-          <Viewer3D type={product.model3d} modelUrl={null} color={variant?.colorHex ?? null} name={product.name} />
-        </div>
-        <div className="min-w-0">
+    <motion.div className="min-w-0" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
           <p className="mb-2 font-mono text-xs tracking-[0.25em] text-aqua-400 uppercase">{t("eyebrow")}</p>
           <h2 id="home-focus" className="text-display text-[clamp(2rem,5vw,4rem)] hyphens-auto">{product.name}</h2>
           {product.brand && <p className="mt-1 text-pebble-400">{product.brand.name}</p>}
@@ -88,8 +136,6 @@ export function GearInFocus({ product }: { product: CatalogProduct }) {
               <Link href={`/product/${product.slug}`}>{t("details")} <ArrowRight className="size-4" aria-hidden="true" /></Link>
             </Button>
           </div>
-        </div>
-      </div>
-    </section>
+        </motion.div>
   );
 }

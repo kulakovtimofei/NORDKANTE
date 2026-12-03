@@ -230,7 +230,11 @@
       "eyebrow": "Gear in focus",
       "body": "Spin it, zoom in, check the numbers. Price and stock update live.",
       "add": "Add to cart",
-      "details": "Full details"
+      "details": "Full details",
+      "view": "View",
+      "view3d": "3D",
+      "viewPhoto": "Photo",
+      "pick": "Choose a product"
     },
     "bundles": {
       "eyebrow": "Build your trip",

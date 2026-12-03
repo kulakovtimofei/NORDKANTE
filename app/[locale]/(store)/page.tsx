@@ -48,7 +48,12 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     { key: "s3", href: { pathname: "/catalog", query: { sale: "1" } }, secondaryHref: "/catalog", product: card(bestSale),
       photo: { position: "55% 80%", grade: "linear-gradient(180deg, rgba(20,90,94,0.45) 0%, rgba(6,22,25,0.75) 100%)", filter: "saturate(0.8)" } },
   ];
-  const focus = bySlug("silverfin-stillwater-spin-270") ?? snap.products.find((p) => p.featured) ?? null;
+  // Gear in focus: the hero rod + popular products with a 3D model, one per model type.
+  const focus: CatalogProduct[] = [];
+  for (const p of [bySlug("silverfin-stillwater-spin-270"), ...topSellers, ...snap.products]) {
+    if (p && p.model3d !== "none" && !focus.some((f) => f.id === p.id || f.model3d === p.model3d)) focus.push(p);
+    if (focus.length === 4) break;
+  }
   const img = (slug: string) => bySlug(slug)?.images[0]?.url ?? null;
   const newArrivals = [...snap.products].sort((a, b) => b.createdAt.localeCompare(a.createdAt)).slice(0, 10);
 
@@ -66,7 +71,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         products={topSellers}
         link={{ href: "/catalog", label: th("featured.cta") }}
       />
-      {focus && <GearInFocus product={focus} />}
+      {focus.length > 0 && <GearInFocus products={focus} />}
       <BrandsSection snap={snap} />
       <ProductRail
         id="home-new"

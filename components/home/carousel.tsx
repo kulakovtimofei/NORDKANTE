@@ -68,7 +68,7 @@ export function Carousel({
         className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:gap-5 md:-mx-10 md:scroll-px-10 md:px-10 [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
-          <li className={cn("shrink-0 snap-start", itemClassName)}>{child}</li>
+          <li className={cn("flex shrink-0 snap-start *:w-full", itemClassName)}>{child}</li>
         ))}
       </ul>
     </div>

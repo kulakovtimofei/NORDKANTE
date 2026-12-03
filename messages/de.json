@@ -230,7 +230,11 @@
       "eyebrow": "Ausrüstung im Fokus",
       "body": "Drehen, zoomen, Daten prüfen. Preis und Bestand werden live aktualisiert.",
       "add": "In den Warenkorb",
-      "details": "Alle Details"
+      "details": "Alle Details",
+      "view": "Ansicht",
+      "view3d": "3D",
+      "viewPhoto": "Foto",
+      "pick": "Produkt wählen"
     },
     "bundles": {
       "eyebrow": "Stell deine Tour zusammen",
