@@ -20,7 +20,7 @@ export async function CategoryCards({ snap }: { snap: CatalogSnapshot }) {
   );
   return (
     <section aria-labelledby="home-categories" className="theme-foam relative bg-background py-16 text-foreground md:py-24">
-      <BlueprintCanvas className="pointer-events-none absolute inset-0 z-[1]" />
+      <BlueprintCanvas />
       <div className="mx-auto max-w-[1440px] px-4 md:px-10">
         <SectionHeading id="home-categories" title={t("title")} subtitle={t("subtitle")} />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
