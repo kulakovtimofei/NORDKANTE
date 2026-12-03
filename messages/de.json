@@ -1075,5 +1075,37 @@
       "UNAVAILABLE": "Konten sind gerade nicht verfügbar.",
       "GENERIC": "Etwas ist schiefgelaufen. Bitte versuche es erneut."
     }
+  },
+  "assistant": {
+    "name": "Nord",
+    "role": "Dein Outdoor-Guide · antwortet sofort",
+    "title": "Ausrüstungs-Assistent",
+    "open": "Nord nach Ausrüstung fragen",
+    "close": "Assistent schließen",
+    "teaser": "Rausgehen? Sag mir wohin – ich stelle die Ausrüstung zusammen.",
+    "hello": "Hi, ich bin Nord! Wohin geht's? Schreib es einfach – z. B. „Hechtangeln am Samstag“ oder „eine Nacht in den Bergen“.",
+    "suggestions": "Vorschläge",
+    "inputLabel": "Deine Frage",
+    "placeholder": "Ich will auf Hecht angeln…",
+    "send": "Senden",
+    "unknown": "Hmm, das habe ich nicht ganz verstanden. Versuch eine Tour oder einen Fisch: „Forelle“, „Camping am Wochenende“, „Wandern“, „Regenjacke“.",
+    "quick": {
+      "pike": "Auf Hecht angeln",
+      "weekend": "Wochenend-Camping",
+      "mountains": "Eine Nacht in den Bergen",
+      "hike": "Tageswanderung"
+    },
+    "answers": {
+      "pike": "Hechte brauchen eine kräftige Rute, eine feine Bremse und auffällige Köder. Mein Set:",
+      "trout": "Forelle heißt leicht: UL-Rute, kleine Rolle, kleine Spinner.",
+      "bigfish": "Auf die Großen! Schwere Rute, Freilaufrolle und ein richtiger Kescher – Wale nicht inbegriffen.",
+      "mountains": "Nachts wird es in den Bergen kalt. 4-Jahreszeiten-Zelt, Daunenschlafsack und Hardshell:",
+      "weekend": "Klassisches Wochenende draußen: geräumiges Zelt, leichter Schlafsack, Kocher und Laterne.",
+      "hike": "Für einen Tag auf dem Trail: leichter Rucksack, Stöcke, Stirnlampe und Merino.",
+      "rain": "Trocken bleiben: wasserdichte Jacke plus warme Baselayer.",
+      "cook": "Warmes Essen draußen – Kocher, Töpfe, Kessel, Becher:",
+      "light": "Licht fürs Dunkle: Laterne fürs Lager, Stirnlampe für den Weg.",
+      "fishing": "Angeln also! Das Wichtigste für den Start:"
+    }
   }
 }

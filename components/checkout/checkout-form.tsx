@@ -45,7 +45,7 @@ export function CheckoutForm({
   const locale = useLocale();
   const router = useRouter();
   const { format } = useMoney();
-  const { cart: liveCart } = useCart();
+  const { cart: liveCart, ready } = useCart();
   const def = saved[0];
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<Form>({
@@ -131,6 +131,13 @@ export function CheckoutForm({
     </div>
   );
 
+  if (!ready) {
+    return (
+      <div className="grid min-h-[40vh] place-items-center" aria-busy="true">
+        <Loader2 className="size-6 animate-spin text-aqua-400" aria-hidden="true" />
+      </div>
+    );
+  }
   if (!liveCart.items.length) {
     return (
       <div className="grid place-items-center gap-4 rounded-[16px] border border-dashed border-border p-12 text-center">

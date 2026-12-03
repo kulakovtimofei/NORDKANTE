@@ -1,5 +1,7 @@
 "use client";
 
+import { Loader2 } from "lucide-react";
+
 import { useTranslations } from "next-intl";
 import { AlertTriangle, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -12,8 +14,15 @@ import { FreeShippingBar, PromoForm, SummaryRows } from "./summary";
 export function CartPage() {
   const t = useTranslations("cart");
   const { format } = useMoney();
-  const { cart } = useCart();
+  const { ready, cart } = useCart();
 
+  if (!ready) {
+    return (
+      <div className="grid min-h-[40vh] place-items-center" aria-busy="true">
+        <Loader2 className="size-6 animate-spin text-aqua-400" aria-hidden="true" />
+      </div>
+    );
+  }
   if (!cart.items.length) {
     return (
       <div className="grid place-items-center gap-4 rounded-[16px] border border-dashed border-border px-6 py-20 text-center">

@@ -26,7 +26,7 @@ export function ViewerProviders({ emptyCart, children }: { emptyCart: CartView; 
   return (
     <SessionProvider user={state?.user ?? null}>
       <WishlistProvider initial={state?.wishlist ?? EMPTY}>
-        <CartProvider initial={state?.cart ?? emptyCart}>{children}</CartProvider>
+        <CartProvider initial={state?.cart ?? emptyCart} ready={!!state}>{children}</CartProvider>
       </WishlistProvider>
     </SessionProvider>
   );

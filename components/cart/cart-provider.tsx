@@ -21,6 +21,8 @@ type CartCtx = {
   applyPromo: (code: string) => Promise<string | null>;
   removePromo: () => Promise<void>;
   bump: number;
+  /** false until the visitor's cart has been loaded after hydration */
+  ready: boolean;
 };
 
 const Ctx = createContext<CartCtx | null>(null);
@@ -31,7 +33,7 @@ export function useCart() {
   return v;
 }
 
-export function CartProvider({ initial, children }: { initial: CartView; children: React.ReactNode }) {
+export function CartProvider({ initial, ready = true, children }: { initial: CartView; ready?: boolean; children: React.ReactNode }) {
   const locale = useLocale();
   const t = useTranslations("cart");
   const { format } = useMoney();
@@ -82,6 +84,7 @@ export function CartProvider({ initial, children }: { initial: CartView; childre
       drawerOpen,
       setDrawerOpen,
       bump,
+      ready,
       add: async (variantId, quantity, name) => {
         const from = flySource();
         const r = await run(() => addToCart({ locale, variantId, quantity }));
@@ -123,7 +126,7 @@ export function CartProvider({ initial, children }: { initial: CartView; childre
         await run(() => removePromoCode(locale));
       },
     }),
-    [cart, pending, drawerOpen, bump, run, locale, t, errorText],
+    [cart, pending, drawerOpen, bump, run, locale, t, errorText, ready],
   );
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

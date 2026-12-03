@@ -1462,5 +1462,37 @@
       "UNAVAILABLE": "Accounts are not available right now.",
       "GENERIC": "Something went wrong. Please try again."
     }
+  },
+  "assistant": {
+    "name": "Nord",
+    "role": "Your trail guide · replies instantly",
+    "title": "Gear assistant",
+    "open": "Ask Nord for gear advice",
+    "close": "Close assistant",
+    "teaser": "Heading out? Tell me where — I'll pack the gear list.",
+    "hello": "Hi, I'm Nord! Where are you heading? Write it in your own words — e.g. “pike fishing on Saturday” or “a night in the mountains”.",
+    "suggestions": "Suggestions",
+    "inputLabel": "Your question",
+    "placeholder": "I want to go pike fishing…",
+    "send": "Send",
+    "unknown": "Hmm, I didn't quite catch that. Try a trip or a fish: “trout”, “weekend camping”, “hike”, “rain jacket”.",
+    "quick": {
+      "pike": "Going pike fishing",
+      "weekend": "Weekend camping",
+      "mountains": "A night in the mountains",
+      "hike": "Day hike"
+    },
+    "answers": {
+      "pike": "Pike want stiff rods, smooth drag and flashy lures. Here's my kit:",
+      "trout": "Trout means light: ultralight rod, small reel, tiny spinners.",
+      "bigfish": "Going big! Heavy rod, baitrunner reel and a proper landing net — whales not included.",
+      "mountains": "Mountains at night get cold. A 4-season tent, a down bag and a storm shell:",
+      "weekend": "Classic weekend out of town: roomy tent, light bag, stove and a lantern.",
+      "hike": "For a day on the trail: a light pack, poles, headlamp and merino.",
+      "rain": "Stay dry: a waterproof shell plus a warm base layer.",
+      "cook": "Hot food outdoors — stove, pots, kettle, mug:",
+      "light": "Light for the dark: lantern for camp, headlamp for the trail.",
+      "fishing": "Fishing it is! The essentials to start with:"
+    }
   }
 }
