@@ -45,7 +45,7 @@ function fromSeed(): Map<string, ProductRecord> {
       weightG: p.weightG,
       specs: { ...p.specs },
       translations: { en: tr("en"), de: tr("de"), ru: tr("ru") },
-      images: [{ url: seedProductImageUrl(p.model, rootOf[p.category] ?? "fishing"), alt: { en: p.copy.en[0], de: p.copy.de[0], ru: p.copy.ru[0] } }],
+      images: [{ url: seedProductImageUrl(p.slug, p.model, rootOf[p.category] ?? "fishing"), alt: { en: p.copy.en[0], de: p.copy.de[0], ru: p.copy.ru[0] } }],
       variants: p.variants.map(([colorKey, colorHex, size, stock, override], i) => ({
         id: seedUuid(`variant:${p.slug}:${colorKey ?? ""}|${size ?? ""}`),
         sku: seedSku(p.slug, colorKey, size, i),

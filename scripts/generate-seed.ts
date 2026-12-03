@@ -92,7 +92,7 @@ for (const p of products) {
       )}, '${l}', ${q(name)}, ${q(description)}, ${j(features)}, ${q(name)}, ${q(description.slice(0, 155))}) on conflict do nothing;`,
     );
   }
-  const placeholder = seedProductImageUrl(p.model, parentOf[p.category]!);
+  const placeholder = seedProductImageUrl(p.slug, p.model, parentOf[p.category]!);
   sql.push(
     `insert into public.product_images (id, product_id, url, alt, sort_order) values (${q(uuid(`image:${p.slug}:0`))}, ${q(
       id,

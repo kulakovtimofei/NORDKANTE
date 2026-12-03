@@ -1,0 +1,32 @@
+-- Per-product photos (Gemini-generated). Only rows still pointing at a shared model photo or placeholder.
+update public.product_images pi set url = '/images/products/' || p.slug || '.webp'
+from public.products p where pi.product_id = p.id and p.slug in (
+  'coldwater-baitrunner-6000',
+  'coldwater-carp-classic-360',
+  'coldwater-fishing-vest',
+  'coldwater-jerkbait-120',
+  'coldwater-landing-net',
+  'coldwater-pike-spoon-28',
+  'ember-and-ash-insulated-mug',
+  'ember-and-ash-kettle-1l',
+  'ember-and-ash-pot-set',
+  'northpine-arctic-minus-15-down',
+  'northpine-basecamp-4',
+  'northpine-merino-base-layer',
+  'northpine-polar-2',
+  'northpine-storm-shell-jacket',
+  'northpine-summer-plus-10',
+  'northpine-tackle-box-pro',
+  'ridgeway-baseplate-compass',
+  'ridgeway-carbon-trekking-poles',
+  'ridgeway-compact-1000',
+  'ridgeway-headlamp-400',
+  'ridgeway-solo-ul-1',
+  'ridgeway-trail-telescopic-300',
+  'silverfin-braid-x8-012',
+  'silverfin-ghost-minnow-90',
+  'silverfin-pike-hunter-240',
+  'silverfin-soft-shad-pack',
+  'silverfin-tidewalker-2500',
+  'silverfin-ul-trout-210'
+) and (pi.url like '/images/placeholders/%' or pi.url ~ '^/images/products/[a-z]+\.webp$');
