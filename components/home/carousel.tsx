@@ -55,7 +55,7 @@ export function Carousel({
 
   return (
     <div className="relative" role="region" aria-roledescription="carousel" aria-label={label}>
-      <div className="mb-4 flex justify-end gap-2">
+      <div className="flex justify-end gap-2">
         <button type="button" className={btn} onClick={() => scroll(-1)} disabled={edges.start} aria-label={prevLabel}>
           <ChevronLeft className="size-5" />
         </button>
@@ -65,7 +65,7 @@ export function Carousel({
       </div>
       <ul
         ref={track}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:gap-5 md:-mx-10 md:scroll-px-10 md:px-10 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pt-6 pb-6 [scrollbar-width:none] sm:gap-5 md:-mx-10 md:scroll-px-10 md:px-10 [&::-webkit-scrollbar]:hidden"
       >
         {Children.map(children, (child) => (
           <li className={cn("flex shrink-0 snap-start *:w-full", itemClassName)}>{child}</li>
