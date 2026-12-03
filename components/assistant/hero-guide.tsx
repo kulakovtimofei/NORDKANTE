@@ -6,7 +6,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { MessageCircle } from "lucide-react";
 import { useUI } from "@/store/ui";
 import { QUICK_INTENTS } from "@/lib/assistant/intents";
-import { GuideCharacter } from "./guide-character";
+import dynamic from "next/dynamic";
+
+const NordCanvas = dynamic(() => import("@/components/three/nord-model"), { ssr: false });
 
 /**
  * Big Nord in the hero: greets, offers quick trips and opens the chat. While this block is on
@@ -43,7 +45,8 @@ export function HeroGuide() {
       {/* speech bubble */}
       <motion.div
         initial={reduced ? false : { opacity: 0, y: 12, scale: 0.96 }}
-        animate={{ opacity: here ? 1 : 0, y: 0, scale: 1 }}
+        animate={{ opacity: here && !open ? 1 : 0, y: 0, scale: 1 }}
+        style={{ pointerEvents: here && !open ? "auto" : "none" }}
         transition={{ duration: 0.4, delay: reduced ? 0 : 0.6 }}
         className="absolute top-[4%] left-0 z-10 w-[min(100%,340px)] rounded-2xl rounded-bl-sm border border-foam-50/15 bg-abyss-950/75 p-4 text-foam-50 shadow-2xl backdrop-blur-xl xl:left-[4%]"
       >
@@ -72,10 +75,11 @@ export function HeroGuide() {
       </motion.div>
 
       {/* the figure; leaves for the floating window when this block scrolls away */}
-      <div className="relative h-[78%] w-full">
+      {/* While the chat is open it docks bottom-right, so Nord steps aside to the left. */}
+      <div className={`relative flex h-[88%] w-full ${open ? "justify-start" : "justify-end"}`}>
         {here && (
-          <motion.div layoutId="nord-guide" transition={spring} className="absolute inset-0 flex items-end justify-end">
-            <GuideCharacter happy={open} className="h-full w-auto max-w-full drop-shadow-[0_24px_40px_rgba(6,22,25,0.6)]" />
+          <motion.div layout layoutId="nord-guide" transition={spring} className={`relative h-full ${open ? "w-[45%]" : "w-[70%]"}`}>
+            <NordCanvas animate={!reduced} active={here} />
           </motion.div>
         )}
       </div>
