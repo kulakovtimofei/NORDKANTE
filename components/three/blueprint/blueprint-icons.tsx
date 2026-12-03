@@ -55,7 +55,12 @@ function Blueprint({ children }: { children: ReactNode }) {
     for (const o of meshes) {
       o.userData.blueprint = true;
       o.material = fillMat;
-      const edges = new THREE.EdgesGeometry(o.geometry, 14);
+      let edges = new THREE.EdgesGeometry(o.geometry, 14);
+      // Smooth shapes (rounded boxes) have no sharp creases → no outline; fall back to a finer threshold.
+      if (edges.attributes.position.count < 24) {
+        edges.dispose();
+        edges = new THREE.EdgesGeometry(o.geometry, 4);
+      }
       created.push(edges);
       const visible = new THREE.LineSegments(edges, lineMat);
       const hidden = new THREE.LineSegments(edges, hiddenMat);

@@ -25,10 +25,10 @@ export async function CategoryCards({ snap }: { snap: CatalogSnapshot }) {
         <SectionHeading id="home-categories" title={t("title")} subtitle={t("subtitle")} />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-6">
           {cards.map((c, i) => (
-            <li key={c.slug}>
+            <li key={c.slug} className="flex">
               <Link
                 href={`/catalog/${c.slug}`}
-                className="group block overflow-hidden rounded-[16px] bg-card shadow-sm ring-1 ring-border transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group flex w-full flex-col overflow-hidden rounded-[16px] bg-card shadow-sm ring-1 ring-border transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <div className="relative aspect-[5/4] overflow-hidden">
                   {BLUEPRINTS.has(c.slug) ? (
