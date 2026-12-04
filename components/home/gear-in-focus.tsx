@@ -110,8 +110,8 @@ function FocusInfo({ product }: { product: CatalogProduct }) {
   const numeric = Object.entries(product.specs).filter(([k, v]) => typeof v === "number" && ts.has(k)).slice(0, 4) as [string, number][];
   return (
     <motion.div className="min-w-0" initial={reduced ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}>
-          <p className="mb-2 font-mono text-xs tracking-[0.25em] text-aqua-400 uppercase">{t("eyebrow")}</p>
-          <h2 id="home-focus" className="text-display text-[clamp(2rem,5vw,4rem)] hyphens-auto">{product.name}</h2>
+          <p className="mb-2 eyebrow text-aqua-400">{t("eyebrow")}</p>
+          <h2 id="home-focus" className="heading-lg hyphens-auto">{product.name}</h2>
           {product.brand && <p className="mt-1 text-pebble-400">{product.brand.name}</p>}
           <p className="mt-4 max-w-xl text-foam-50/80">{t("body")}</p>
           {numeric.length > 0 && (

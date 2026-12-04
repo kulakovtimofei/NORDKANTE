@@ -33,7 +33,7 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
           <Accordion type="single" collapsible>
             {nav.map((item) => (
               <AccordionItem key={item.slug} value={item.slug}>
-                <AccordionTrigger className="font-display text-2xl uppercase">{item.name}</AccordionTrigger>
+                <AccordionTrigger className="heading-sm">{item.name}</AccordionTrigger>
                 <AccordionContent>
                   <ul className="space-y-1">
                     <li>
@@ -56,12 +56,12 @@ export function MobileNav({ nav }: { nav: NavItem[] }) {
           </Accordion>
           <ul className="mt-4 space-y-1">
             <li>
-              <Link href="/catalog" onClick={close} className="block py-3 font-display text-2xl uppercase">
+              <Link href="/catalog" onClick={close} className="block py-3 heading-sm">
                 {t("catalog")}
               </Link>
             </li>
             <li>
-              <Link href={{ pathname: "/catalog", query: { sale: "1" } }} onClick={close} className="block py-3 font-display text-2xl text-buoy-500 uppercase">
+              <Link href={{ pathname: "/catalog", query: { sale: "1" } }} onClick={close} className="block py-3 heading-sm text-buoy-500">
                 {t("sale")}
               </Link>
             </li>

@@ -18,7 +18,7 @@ export async function FieldJournal({ images }: { images: (string | null)[] }) {
               </div>
               <div className="p-5">
                 <p className="font-mono text-xs uppercase text-tide-600">{t(`${k}.tag`)} · {t("readTime", { min: 4 + i * 2 })}</p>
-                <h3 className="mt-2 font-display text-2xl uppercase hyphens-auto">{t(`${k}.title`)}</h3>
+                <h3 className="mt-2 heading-sm hyphens-auto">{t(`${k}.title`)}</h3>
                 <p className="mt-2 text-sm text-abyss-950/70">{t(`${k}.body`)}</p>
               </div>
             </li>

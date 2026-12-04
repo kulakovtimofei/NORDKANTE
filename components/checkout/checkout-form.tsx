@@ -215,7 +215,7 @@ export function CheckoutForm({
         )}
 
         <section aria-labelledby="co-step" className="rounded-[16px] border border-border bg-card p-5 md:p-8">
-          <h2 id="co-step" className="mb-6 font-display text-2xl uppercase">{t(`steps.${STEPS[step]}`)}</h2>
+          <h2 id="co-step" className="mb-6 heading-sm">{t(`steps.${STEPS[step]}`)}</h2>
           <form onSubmit={(e) => { e.preventDefault(); if (step < 3) next(); else submit(); }} noValidate className="space-y-5">
             {step === 0 && (
               <>

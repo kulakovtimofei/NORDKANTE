@@ -27,7 +27,7 @@ export default async function ConfirmPage({ params, searchParams }: PageProps<"/
   return (
     <main className="grain flex min-h-[60svh] flex-col items-center justify-center gap-4 px-4 py-20 text-center">
       {ok ? <CheckCircle2 className="relative z-10 size-12 text-aqua-400" aria-hidden="true" /> : <XCircle className="relative z-10 size-12 text-buoy-500" aria-hidden="true" />}
-      <h1 className="text-display relative z-10 text-[clamp(2rem,6vw,3.5rem)]">{ok ? t("confirmedTitle") : t("invalidTitle")}</h1>
+      <h1 className="heading-md relative z-10">{ok ? t("confirmedTitle") : t("invalidTitle")}</h1>
       <p className="relative z-10 max-w-md text-pebble-400">{ok ? t("confirmedBody") : t("invalidBody")}</p>
       <Button asChild className="relative z-10"><Link href="/catalog">{t("cta")}</Link></Button>
     </main>

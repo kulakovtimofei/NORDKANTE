@@ -78,7 +78,7 @@ export function MascotChat({ categories, products }: { categories: Record<string
                 <GuideCharacter bust happy={happy} className="size-11" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="font-display text-lg leading-none uppercase">{t("name")}</p>
+                <p className="heading-sm text-base leading-none">{t("name")}</p>
                 <p className="mt-1 text-xs text-pebble-400">{t("role")}</p>
               </div>
               <button type="button" onClick={() => setOpen(false)} aria-label={t("close")} className="grid size-9 place-items-center rounded-full transition-colors hover:bg-foam-50/10">

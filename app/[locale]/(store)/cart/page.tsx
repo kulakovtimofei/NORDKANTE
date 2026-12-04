@@ -13,7 +13,7 @@ export default async function Page({ params }: PageProps<"/[locale]/cart">) {
   const t = await getTranslations("cart");
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-8 pb-24 md:px-10">
-      <h1 className="text-display mb-8 text-[clamp(2.5rem,6vw,4.5rem)]">{t("title")}</h1>
+      <h1 className="heading-xl mb-8">{t("title")}</h1>
       <CartPage />
     </main>
   );

@@ -39,14 +39,14 @@ export default async function SuccessPage({ params, searchParams }: PageProps<"/
       <Confetti />
       <header className="space-y-4 text-center">
         <CheckCircle2 className="mx-auto size-14 text-aqua-400" aria-hidden="true" />
-        <h1 className="text-display text-[clamp(2.5rem,7vw,5rem)]">{t("success.title")}</h1>
+        <h1 className="heading-xl">{t("success.title")}</h1>
         <p className="mx-auto max-w-2xl text-pebble-400">{t("success.subtitle", { number: order.orderNumber, email: order.email })}</p>
         <p className="inline-flex rounded-full border border-aqua-400/40 bg-aqua-400/10 px-4 py-1 font-mono text-sm text-aqua-400">{order.orderNumber} · {t(`status.${order.status}` as "status.processing")}</p>
       </header>
 
       {order.paymentMethod === "bank_transfer" ? (
         <section aria-labelledby="bank" className="mx-auto max-w-2xl rounded-[16px] border border-aqua-400/40 bg-card p-6">
-          <h2 id="bank" className="font-display text-2xl uppercase">{t("success.bankTitle")}</h2>
+          <h2 id="bank" className="heading-sm">{t("success.bankTitle")}</h2>
           <p className="mt-2 text-sm text-pebble-400">{t("success.bankBody")}</p>
           <dl className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-2 text-sm">
             <dt className="text-pebble-400">{t("success.holder")}</dt><dd>{bank.account_holder}</dd>

@@ -118,7 +118,7 @@ export function ProductDetail({ product, specLabels }: { product: CatalogProduct
       <div className="min-w-0 space-y-6">
         <div>
           {product.brand && <p className="text-xs tracking-[0.2em] text-pebble-400 uppercase">{product.brand.name}</p>}
-          <h1 className="text-display mt-2 text-[clamp(2rem,4vw,3.25rem)]">{product.name}</h1>
+          <h1 className="heading-md mt-2">{product.name}</h1>
           <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-pebble-400">
             {product.ratingCount > 0 ? (
               <a href="#reviews" className="flex items-center gap-2 hover:text-aqua-400">

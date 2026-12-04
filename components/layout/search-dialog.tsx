@@ -98,7 +98,7 @@ export function SearchDialog() {
         <div className="max-h-[60svh] overflow-y-auto p-2">
           {q.trim().length < 2 ? (
             <div className="p-4">
-              <p className="mb-3 font-mono text-xs tracking-[0.2em] text-pebble-400 uppercase">{t("popular")}</p>
+              <p className="mb-3 eyebrow text-pebble-400">{t("popular")}</p>
               <div className="flex flex-wrap gap-2">
                 {POPULAR.map((p) => (
                   <button key={p} type="button" onClick={() => setQ(p)} className="rounded-full border border-border px-4 py-1.5 text-sm hover:border-aqua-400 hover:text-aqua-400">

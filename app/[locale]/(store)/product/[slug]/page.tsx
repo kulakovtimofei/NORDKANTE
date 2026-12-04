@@ -121,7 +121,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
 
       {p.features.length > 0 && (
         <section aria-labelledby="features-title">
-          <h2 id="features-title" className="font-display text-3xl uppercase">{t("keyFeatures")}</h2>
+          <h2 id="features-title" className="heading-md">{t("keyFeatures")}</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {p.features.map((f, i) => {
               const Icon = featureIcons[i % featureIcons.length];
@@ -141,7 +141,7 @@ export default async function ProductPage({ params }: PageProps<"/[locale]/produ
       <ProductReviews items={reviews.items} breakdown={reviews.breakdown} average={reviews.average} total={reviews.total} />
 
       <section aria-labelledby="qa-title">
-        <h2 id="qa-title" className="font-display text-3xl uppercase">{t("qa.title")}</h2>
+        <h2 id="qa-title" className="heading-md">{t("qa.title")}</h2>
         {questions.length ? (
           <ul className="mt-6 space-y-4">
             {questions.map((q) => (

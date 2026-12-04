@@ -36,7 +36,7 @@ export async function CatalogHero({
             ))}
           </ol>
         </nav>
-        <h1 className="text-display mt-4 text-[clamp(2.5rem,7vw,6rem)]">{title}</h1>
+        <h1 className="heading-xl mt-4">{title}</h1>
         {description && <p className="mt-3 max-w-2xl text-pebble-400 md:text-lg">{description}</p>}
       </div>
     </section>

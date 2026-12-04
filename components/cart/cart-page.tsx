@@ -27,7 +27,7 @@ export function CartPage() {
     return (
       <div className="grid place-items-center gap-4 rounded-[16px] border border-dashed border-border px-6 py-20 text-center">
         <ShoppingBag className="size-10 text-aqua-400" aria-hidden="true" />
-        <h2 className="font-display text-3xl uppercase">{t("empty.title")}</h2>
+        <h2 className="heading-md">{t("empty.title")}</h2>
         <p className="text-pebble-400">{t("empty.body")}</p>
         <Button asChild><Link href="/catalog">{t("empty.cta")}</Link></Button>
       </div>
@@ -54,7 +54,7 @@ export function CartPage() {
         <Link href="/catalog" className="inline-block text-sm text-aqua-400 underline-offset-4 hover:underline">← {t("continue")}</Link>
       </div>
       <aside aria-labelledby="summary-title" className="h-fit min-w-0 space-y-5 rounded-[16px] border border-border bg-card p-6 lg:sticky lg:top-24">
-        <h2 id="summary-title" className="font-display text-2xl uppercase">{t("summary.title")}</h2>
+        <h2 id="summary-title" className="heading-sm">{t("summary.title")}</h2>
         <PromoForm />
         <SummaryRows cart={cart} />
         <Button size="lg" className="w-full" asChild>

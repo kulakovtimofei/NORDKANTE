@@ -22,7 +22,7 @@ export function CompleteSetup({ main, extras }: { main: Item; extras: Item[] }) 
   if (!extras.length) return null;
   return (
     <section aria-labelledby="setup-title" className="rounded-[16px] border border-border p-5 md:p-8">
-      <h2 id="setup-title" className="font-display text-3xl uppercase">{t("bundle.title")}</h2>
+      <h2 id="setup-title" className="heading-md">{t("bundle.title")}</h2>
       <div className="mt-6 flex flex-col gap-6 lg:flex-row lg:items-center">
         <ul className="flex flex-1 flex-wrap items-center gap-3">
           {[main, ...extras].map((x, i) => (

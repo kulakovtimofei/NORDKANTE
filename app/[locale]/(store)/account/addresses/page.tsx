@@ -12,7 +12,7 @@ export default async function AddressesPage({ params }: PageProps<"/[locale]/acc
   const region = new Intl.DisplayNames([locale], { type: "region" });
   return (
     <section className="space-y-4">
-      <h2 className="font-display text-2xl uppercase">{t("nav.addresses")}</h2>
+      <h2 className="heading-sm">{t("nav.addresses")}</h2>
       {addresses.length === 0 ? (
         <p className="rounded-[16px] border border-dashed border-border p-8 text-center text-pebble-400">{t("addresses.empty")}</p>
       ) : (

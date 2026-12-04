@@ -13,7 +13,7 @@ export default async function OrderPage({ params }: PageProps<"/[locale]/account
   const t = await getTranslations("order");
   return (
     <section className="space-y-6">
-      <h2 className="font-display text-2xl uppercase">{order.orderNumber} · <span className="text-aqua-400">{t(`status.${order.status}` as "status.processing")}</span></h2>
+      <h2 className="heading-sm">{order.orderNumber} · <span className="text-aqua-400">{t(`status.${order.status}` as "status.processing")}</span></h2>
       <OrderDetails order={order} />
     </section>
   );

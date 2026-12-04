@@ -32,7 +32,7 @@ export function BundlesSection({ bundles }: { bundles: Bundle[] }) {
                   </span>
                 ))}
               </div>
-              <h3 className="mt-5 font-display text-2xl uppercase hyphens-auto">{b.name}</h3>
+              <h3 className="mt-5 heading-sm hyphens-auto">{b.name}</h3>
               <p className="mt-1 text-sm text-abyss-950/70">{b.description}</p>
               <ul className="mt-4 space-y-1 text-sm">
                 {b.items.map((i) => (

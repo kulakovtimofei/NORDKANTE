@@ -17,7 +17,7 @@ export async function Footer() {
   const year = new Date().getFullYear();
 
   const col = "space-y-3";
-  const head = "font-mono text-xs tracking-[0.2em] text-pebble-400 uppercase";
+  const head = "eyebrow text-pebble-400";
   const link = "text-sm transition-colors hover:text-aqua-400";
 
   return (

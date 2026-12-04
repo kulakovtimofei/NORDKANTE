@@ -34,8 +34,8 @@ export function BrandStory({ image }: { image: string | null }) {
       )}
       <div className="absolute inset-0 bg-gradient-to-b from-abyss-950/70 via-abyss-950/40 to-abyss-950" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1100px] px-4 py-20 md:px-10 md:py-32">
-        <p className="mb-3 font-mono text-xs tracking-[0.25em] text-aqua-400 uppercase">{t("eyebrow")}</p>
-        <h2 id="home-story" className="text-display text-[clamp(2rem,5vw,4rem)] hyphens-auto">{t("title")}</h2>
+        <p className="mb-3 eyebrow text-aqua-400">{t("eyebrow")}</p>
+        <h2 id="home-story" className="heading-lg hyphens-auto">{t("title")}</h2>
         <blockquote className="mt-8 border-l-2 border-aqua-400 pl-6 text-xl leading-relaxed md:text-2xl">
           <p>“{t("quote")}”</p>
           <footer className="mt-3 text-sm text-pebble-400">— {t("author")}</footer>
@@ -44,7 +44,7 @@ export function BrandStory({ image }: { image: string | null }) {
           {stats.map((s) => (
             <div key={s}>
               <dt className="text-sm text-pebble-400">{t(`stats.${s}.label`)}</dt>
-              <dd className="font-display text-5xl text-aqua-400">{t(`stats.${s}.value`)}</dd>
+              <dd className="heading-lg text-aqua-400">{t(`stats.${s}.value`)}</dd>
             </div>
           ))}
         </dl>

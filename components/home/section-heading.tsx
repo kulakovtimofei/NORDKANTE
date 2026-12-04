@@ -20,8 +20,8 @@ export function SectionHeading({
   return (
     <div className={cn("mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 md:mb-8", className)}>
       <div className="max-w-3xl">
-        {eyebrow && <p className="mb-2 font-mono text-xs tracking-[0.25em] uppercase opacity-70">{eyebrow}</p>}
-        <h2 id={id} className="text-display text-[clamp(2rem,5vw,4rem)]">{title}</h2>
+        {eyebrow && <p className="mb-2 eyebrow opacity-70">{eyebrow}</p>}
+        <h2 id={id} className="heading-lg">{title}</h2>
         {subtitle && <p className="mt-2 opacity-70">{subtitle}</p>}
       </div>
       {link && (

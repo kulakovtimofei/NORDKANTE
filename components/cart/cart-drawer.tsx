@@ -21,14 +21,14 @@ export function CartDrawer() {
     <Dialog open={drawerOpen} onOpenChange={setDrawerOpen}>
       <SheetContent side="right" closeLabel={tc("actions.close")} className="max-w-full sm:max-w-md">
         <div className="border-b border-border px-5 pt-5 pb-4">
-          <DialogTitle className="font-display text-2xl uppercase">{t("title")} <span className="font-mono text-base text-pebble-400">({cart.count})</span></DialogTitle>
+          <DialogTitle className="heading-sm">{t("title")} <span className="font-mono text-base text-pebble-400">({cart.count})</span></DialogTitle>
           <DialogDescription className="sr-only">{tc("items", { count: cart.count })}</DialogDescription>
           {cart.items.length > 0 && <div className="mt-3"><FreeShippingBar cart={cart} /></div>}
         </div>
         {cart.items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8 text-center">
             <ShoppingBag className="size-10 text-aqua-400" aria-hidden="true" />
-            <p className="font-display text-2xl uppercase">{t("empty.title")}</p>
+            <p className="heading-sm">{t("empty.title")}</p>
             <p className="text-sm text-pebble-400">{t("empty.body")}</p>
             <Button asChild onClick={close}><Link href="/catalog">{t("empty.cta")}</Link></Button>
           </div>

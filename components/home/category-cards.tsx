@@ -40,7 +40,7 @@ export async function CategoryCards({ snap }: { snap: CatalogSnapshot }) {
                 </div>
                 <div className="p-3 sm:p-4">
                   <p className="text-[11px] tracking-[0.15em] text-muted-foreground uppercase">{c.parent}</p>
-                  <p className="font-display text-lg leading-tight uppercase sm:text-xl">{c.name}</p>
+                  <p className="heading-sm">{c.name}</p>
                   <p className="mt-1 font-mono text-xs text-muted-foreground">{t("count", { count: c.count })}</p>
                 </div>
               </Link>

@@ -8,7 +8,7 @@
   --abyss-950: #061619; /* main dark background: deep water */
   --deep-800: #0c2a30; /* raised dark surfaces */
   --tide-600: #145a5e; /* dark teal, secondary surfaces */
-  --aqua-400: #6fd3c8; /* Pantone 14-4812 Aqua Splash (approx. sRGB) — primary accent */
+  --aqua-400: #2ee6c5; /* brighter accent (was #6fd3c8, Pantone 14-4812 Aqua Splash approx.) */
   --aqua-200: #b9ece6; /* light aqua tint */
   --foam-50: #eef6f4; /* light sections / text on dark */
   --pebble-400: #94a8a6; /* muted text */
@@ -86,8 +86,8 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --font-sans: var(--font-inter);
-  --font-display: var(--font-oswald);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-manrope);
   --font-mono: var(--font-jetbrains);
 
   --radius-sm: calc(var(--radius) - 8px);
@@ -125,12 +125,59 @@
 }
 
 @layer utilities {
+  /* Big headings: heavy slab serif, sentence case (small headings use font-display = Manrope 800 caps). */
   .text-display {
-    font-family: var(--font-oswald);
-    font-weight: 700;
+    font-family: var(--font-slab);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .font-display {
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  /*
+   * Design system — type scale (see DESIGN.md). Use these instead of ad-hoc sizes.
+   * heading-xl: hero / landing statements · heading-lg: section titles · heading-md: page titles
+   * heading-sm: card & block titles (Manrope caps) · eyebrow: small mono label above headings
+   */
+  .heading-xl, .heading-lg, .heading-md {
+    font-family: var(--font-slab);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    hyphens: manual;
+    overflow-wrap: break-word;
+  }
+  .heading-xl { font-size: clamp(2.5rem, 7vw, 5.5rem); }
+  .heading-lg { font-size: clamp(2rem, 5vw, 3.75rem); }
+  .heading-md { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.05; }
+  .heading-sm {
+    font-family: var(--font-manrope);
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    letter-spacing: -0.01em;
-    line-height: 0.95;
+  }
+  .eyebrow {
+    font-family: var(--font-jetbrains);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  /* Pill tag / filter chip */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    border: 1px solid color-mix(in oklab, currentColor 25%, transparent);
+    padding: 0.375rem 0.875rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: border-color 0.2s, background-color 0.2s, color 0.2s;
   }
   /* Film grain overlay for dark sections */
   .grain {

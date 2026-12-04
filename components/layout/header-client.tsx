@@ -162,7 +162,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
                 <ul className="grid grid-cols-3 content-start gap-x-8 gap-y-3">
                   {brands.map((b) => (
                     <li key={b.slug}>
-                      <Link href={{ pathname: "/catalog", query: { brand: b.slug } }} className="font-display text-2xl uppercase transition-colors hover:text-aqua-400">
+                      <Link href={{ pathname: "/catalog", query: { brand: b.slug } }} className="heading-sm transition-colors hover:text-aqua-400">
                         {b.name}
                       </Link>
                     </li>
@@ -175,7 +175,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
                   return (
                     <>
                       <div className="grid grid-cols-2 content-start gap-x-10 gap-y-2 xl:grid-cols-3">
-                        <Link href={`/catalog/${item.slug}`} className="col-span-full mb-3 font-display text-3xl uppercase hover:text-aqua-400">
+                        <Link href={`/catalog/${item.slug}`} className="col-span-full mb-3 heading-md hover:text-aqua-400">
                           {t("allIn", { category: item.name })}
                         </Link>
                         {item.children.map((c) => (

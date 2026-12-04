@@ -186,7 +186,7 @@ export function CatalogView(props: Props) {
 
         {props.items.length === 0 ? (
           <div className="grid place-items-center rounded-[16px] border border-dashed border-border px-6 py-20 text-center">
-            <h2 className="font-display text-3xl uppercase">{t("empty.title")}</h2>
+            <h2 className="heading-md">{t("empty.title")}</h2>
             <p className="mt-2 max-w-md text-muted-foreground">{t("empty.body")}</p>
             <Button className="mt-6" onClick={clearAll}>{t("empty.reset")}</Button>
           </div>
@@ -241,7 +241,7 @@ export function CatalogView(props: Props) {
       <Dialog open={sheet} onOpenChange={setSheet}>
         <SheetContent side="bottom" closeLabel={tc("actions.close")} className="lg:hidden">
           <div className="border-b border-border px-5 pt-5 pb-3">
-            <DialogTitle className="font-display text-2xl uppercase">{t("filterSort")}</DialogTitle>
+            <DialogTitle className="heading-sm">{t("filterSort")}</DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground">{t("results", { count: props.total })}</DialogDescription>
             <select
               value={f.sort}

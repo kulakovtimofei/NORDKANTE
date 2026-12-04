@@ -19,7 +19,7 @@ export default async function WishlistPage({ params }: PageProps<"/[locale]/wish
   const items = snap.products.filter((p) => ids.includes(p.id));
   return (
     <main className="mx-auto max-w-[1440px] px-4 pt-8 pb-24 md:px-10">
-      <h1 className="text-display mb-8 text-[clamp(2.5rem,6vw,4.5rem)]">{t("wishlist")}</h1>
+      <h1 className="heading-xl mb-8">{t("wishlist")}</h1>
       {items.length === 0 ? (
         <div className="grid place-items-center gap-4 rounded-[16px] border border-dashed border-border px-6 py-16 text-center">
           <p className="text-pebble-400">{ta("empty")}</p>

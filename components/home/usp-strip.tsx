@@ -20,7 +20,7 @@ export async function UspStrip({ freeShippingThreshold }: { freeShippingThreshol
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <div>
-              <h3 className="font-display text-lg leading-tight uppercase">{t(`${key}.title`)}</h3>
+              <h3 className="heading-sm">{t(`${key}.title`)}</h3>
               <p className="mt-1 text-sm text-pebble-400">{t(`${key}.body`, { amount: "\u0000" }).split("\u0000").flatMap((part, i) => (i ? [<span key={i}>{amount}</span>, part] : [part]))}</p>
             </div>
           </li>

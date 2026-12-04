@@ -22,7 +22,7 @@ export function NewsletterCta() {
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:px-10 md:py-20 lg:grid-cols-2">
         <div>
           <Mail className="mb-4 size-8" aria-hidden="true" />
-          <h2 id="home-newsletter" className="text-display text-[clamp(2rem,5vw,4rem)]">{t("title")}</h2>
+          <h2 id="home-newsletter" className="heading-lg">{t("title")}</h2>
           <p className="mt-3 max-w-xl text-abyss-950/80">{t("body")}</p>
         </div>
         <form

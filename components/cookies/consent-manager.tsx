@@ -37,7 +37,7 @@ export function ConsentManager() {
           data-testid="cookie-banner"
           className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-h-[85svh] max-w-3xl overflow-y-auto rounded-[16px] border border-border bg-deep-800/95 p-5 shadow-2xl backdrop-blur-xl animate-in fade-in slide-in-from-bottom-4 duration-500 md:inset-x-6 md:bottom-6 md:p-6"
         >
-          <h2 className="font-display text-xl uppercase">{t("bannerTitle")}</h2>
+          <h2 className="heading-sm">{t("bannerTitle")}</h2>
           <p className="mt-2 text-sm text-pebble-400">{t("bannerText")}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Button className={equal} onClick={() => save(all(true))}>{t("acceptAll")}</Button>
@@ -54,7 +54,7 @@ export function ConsentManager() {
 
       <Dialog open={dialogOpen} onOpenChange={(o) => (o ? openDialog() : closeDialog())}>
         <DialogContent closeLabel={tc("close")} className="max-w-2xl">
-          <DialogTitle className="pr-8 font-display text-2xl uppercase">{t("dialogTitle")}</DialogTitle>
+          <DialogTitle className="pr-8 heading-sm">{t("dialogTitle")}</DialogTitle>
           <DialogDescription className="mt-2 text-sm text-pebble-400">{t("dialogText")}</DialogDescription>
           <ConsentForm key={consent?.d ?? "none"} initial={consent?.c} hasConsent={!!consent} onSave={save} />
         </DialogContent>

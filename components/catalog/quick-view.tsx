@@ -60,7 +60,7 @@ export function QuickViewHost() {
             <div className="flex flex-col gap-4 p-6">
               <div>
                 <p className="text-xs tracking-[0.15em] text-muted-foreground uppercase">{product.brand?.name}</p>
-                <DialogTitle className="mt-1 pr-8 font-display text-3xl leading-tight uppercase">{product.name}</DialogTitle>
+                <DialogTitle className="mt-1 pr-8 heading-md">{product.name}</DialogTitle>
               </div>
               <Price price={variant.price} compareAt={product.compareAt} size="lg" />
               <DialogDescription className="line-clamp-3 text-sm text-muted-foreground">{product.description}</DialogDescription>

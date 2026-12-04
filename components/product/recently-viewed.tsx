@@ -36,7 +36,7 @@ export function RecentlyViewed({ current }: { current: string }) {
   if (!allowed || !items.length) return null;
   return (
     <section aria-labelledby="recent-title">
-      <h2 id="recent-title" className="font-display text-3xl uppercase">{t("recent")}</h2>
+      <h2 id="recent-title" className="heading-md">{t("recent")}</h2>
       <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
         {items.map((p) => (
           <li key={p.slug}><ProductCard product={p} /></li>

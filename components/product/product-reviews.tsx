@@ -29,10 +29,10 @@ export function ProductReviews({
 
   return (
     <section id="reviews" aria-labelledby="reviews-title" className="scroll-mt-24">
-      <h2 id="reviews-title" className="font-display text-3xl uppercase">{t("title")}</h2>
+      <h2 id="reviews-title" className="heading-md">{t("title")}</h2>
       <div className="mt-6 grid gap-10 lg:grid-cols-[300px_1fr]">
         <div className="space-y-4">
-          <p className="font-display text-6xl">{total ? fmt.number(average) : "–"}</p>
+          <p className="heading-xl">{total ? fmt.number(average) : "–"}</p>
           <Stars rating={average} label={tc("ratingLabel", { rating: fmt.number(average) })} />
           <p className="text-sm text-pebble-400">{t("based", { count: total })}</p>
           <ul className="space-y-1.5">

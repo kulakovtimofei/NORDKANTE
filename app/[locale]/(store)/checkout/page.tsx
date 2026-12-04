@@ -19,7 +19,7 @@ export default async function CheckoutPage({ params }: PageProps<"/[locale]/chec
   const saved = user ? await getMyAddresses().catch(() => []) : [];
   return (
     <main className="mx-auto max-w-[1280px] px-4 pt-8 pb-24 md:px-10">
-      <h1 className="text-display mb-8 text-[clamp(2.5rem,6vw,4.5rem)]">{t("title")}</h1>
+      <h1 className="heading-xl mb-8">{t("title")}</h1>
       <CheckoutForm
         userEmail={user?.email ?? null}
         countries={snap.settings.shippingCountries}

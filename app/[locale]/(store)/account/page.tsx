@@ -11,7 +11,7 @@ export default async function AccountOverview({ params }: PageProps<"/[locale]/a
   const orders = (await listUserOrders(user.id)).slice(0, 5);
   return (
     <section className="space-y-4">
-      <h2 className="font-display text-2xl uppercase">{t("orders")}</h2>
+      <h2 className="heading-sm">{t("orders")}</h2>
       <OrdersTable orders={orders} />
     </section>
   );

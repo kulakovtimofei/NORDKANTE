@@ -10,7 +10,7 @@ export default async function OrdersPage({ params }: PageProps<"/[locale]/accoun
   const t = await getTranslations("account.nav");
   return (
     <section className="space-y-4">
-      <h2 className="font-display text-2xl uppercase">{t("orders")}</h2>
+      <h2 className="heading-sm">{t("orders")}</h2>
       <OrdersTable orders={await listUserOrders(user.id)} />
     </section>
   );

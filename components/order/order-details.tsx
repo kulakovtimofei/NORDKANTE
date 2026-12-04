@@ -15,7 +15,7 @@ export async function OrderDetails({ order }: { order: OrderView }) {
   return (
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
       <section aria-labelledby="order-items" className="min-w-0">
-        <h2 id="order-items" className="mb-4 font-display text-2xl uppercase">{t("items")}</h2>
+        <h2 id="order-items" className="mb-4 heading-sm">{t("items")}</h2>
         <ul className="divide-y divide-border rounded-[16px] border border-border">
           {order.items.map((i, k) => (
             <li key={k} className="flex items-center gap-4 p-4">

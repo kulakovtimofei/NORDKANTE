@@ -22,8 +22,8 @@ export default async function AccountLayout({ children, params }: LayoutProps<"/
     <main className="mx-auto max-w-[1280px] px-4 pt-8 pb-24 md:px-10">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="font-mono text-xs tracking-[0.25em] text-pebble-400 uppercase">{t("title")}</p>
-          <h1 className="text-display text-[clamp(2.25rem,6vw,4rem)]">{t("hello", { name: user.fullName ?? user.email })}</h1>
+          <p className="eyebrow text-pebble-400">{t("title")}</p>
+          <h1 className="heading-lg">{t("hello", { name: user.fullName ?? user.email })}</h1>
         </div>
         <LogoutButton />
       </div>
