@@ -125,7 +125,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
             <button type="button" className={iconBtn} aria-label={t("search")} onClick={() => setSearchOpen(true)}>
               <Search className="size-5" />
             </button>
-            <div className="hidden min-[1400px]:block">
+            <div className="hidden md:block">
               <LocaleSwitcher />
             </div>
             <Link href="/wishlist" className={cn(iconBtn, "hidden sm:grid")} aria-label={`${t("wishlist")} (${wishIds.size})`}>
@@ -154,7 +154,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
         {/* Mega menu */}
         {open && (
           <div
-            className="absolute inset-x-0 top-full hidden border-b border-border bg-abyss-950 shadow-2xl shadow-black/50 xl:block animate-in fade-in slide-in-from-top-2 duration-200"
+            className="absolute inset-x-0 top-full hidden border-b border-border bg-abyss-950/92 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl shadow-black/50 xl:block animate-in fade-in slide-in-from-top-2 duration-200"
             onMouseEnter={() => hover(open)}
           >
             <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_minmax(260px,320px)] gap-10 px-8 py-10">
