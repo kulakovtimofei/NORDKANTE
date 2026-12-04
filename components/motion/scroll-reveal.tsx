@@ -26,10 +26,10 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
       // Move the content, never the section itself: its background must stay put, or a gap flashes between blocks.
       const inner = ([...section.children].find((c) => !c.hasAttribute("aria-hidden")) as HTMLElement | undefined) ?? section;
       inner.style.opacity = "0";
-      inner.style.transform = "translateY(56px)";
+      inner.style.transform = "translateY(20px)";
       items.forEach((el) => {
         el.style.opacity = "0";
-        el.style.transform = "translateY(40px) scale(0.97)";
+        el.style.transform = "translateY(16px)";
       });
       stops.push(
         inView(
@@ -37,7 +37,7 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
           () => {
             animate(inner, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.9, ease: [0.2, 0.7, 0.2, 1] });
             if (items.length)
-              animate(items, { opacity: 1, transform: "translateY(0px) scale(1)" }, { duration: 0.7, delay: stagger(0.07, { startDelay: 0.15 }), ease: [0.2, 0.7, 0.2, 1] });
+              animate(items, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.6, delay: stagger(0.05, { startDelay: 0.15 }), ease: [0.2, 0.7, 0.2, 1] });
           },
           { amount: 0.15 },
         ),

@@ -69,6 +69,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         eyebrow={th("bestsellers.eyebrow")}
         title={th("bestsellers.title")}
         products={topSellers}
+        background="/images/home/dock.webp"
         link={{ href: "/catalog", label: th("featured.cta") }}
       />
       {focus.length > 0 && <GearInFocus products={focus} />}
