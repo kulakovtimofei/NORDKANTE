@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { Link, usePathname } from "@/lib/i18n/navigation";
@@ -10,7 +9,6 @@ import { LocaleSwitcher } from "./locale-switcher";
 import { MobileNav } from "./mobile-nav";
 import { SearchDialog } from "./search-dialog";
 import { useUI } from "@/store/ui";
-import { useMoney } from "@/components/providers/store-provider";
 import { useCart } from "@/components/cart/cart-provider";
 import { useWishlist } from "@/components/wishlist/wishlist-provider";
 import { useSession } from "@/components/providers/session-provider";
@@ -24,7 +22,6 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const { setSearchOpen, setMobileNavOpen } = useUI();
-  const { format } = useMoney();
   const { cart, setDrawerOpen, bump } = useCart();
   const cartCount = cart.count;
   const { ids: wishIds } = useWishlist();
@@ -157,7 +154,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
             className="absolute inset-x-0 top-full hidden border-b border-border bg-abyss-950/92 backdrop-blur-2xl backdrop-saturate-150 shadow-2xl shadow-black/50 xl:block animate-in fade-in slide-in-from-top-2 duration-200"
             onMouseEnter={() => hover(open)}
           >
-            <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_minmax(260px,320px)] gap-10 px-8 py-10">
+            <div className="mx-auto max-w-[1440px] px-8 py-10">
               {open === "brands" ? (
                 <ul className="grid grid-cols-3 content-start gap-x-8 gap-y-3">
                   {brands.map((b) => (
@@ -174,7 +171,7 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
                   if (!item) return null;
                   return (
                     <>
-                      <div className="grid grid-cols-2 content-start gap-x-10 gap-y-2 xl:grid-cols-3">
+                      <div className="grid grid-cols-2 content-start gap-x-10 gap-y-2 xl:grid-cols-4">
                         <Link href={`/catalog/${item.slug}`} className="col-span-full mb-3 heading-md hover:text-aqua-400">
                           {t("allIn", { category: item.name })}
                         </Link>
@@ -189,24 +186,6 @@ export function HeaderClient({ nav, brands }: { nav: NavItem[]; brands: { slug: 
                           </Link>
                         ))}
                       </div>
-                      {item.featured && (
-                        <Link
-                          href={`/product/${item.featured.slug}`}
-                          className="group overflow-hidden rounded-[16px] border border-border bg-deep-800 transition-colors hover:border-aqua-400/50"
-                        >
-                          <div className="relative aspect-[4/3] overflow-hidden">
-                            {item.featured.image && (
-                              <Image src={item.featured.image} alt="" fill sizes="320px" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                            )}
-                          </div>
-                          <div className="space-y-1 p-4">
-                            <p className="font-mono text-[11px] tracking-[0.2em] text-aqua-400 uppercase">{t("featured")}</p>
-                            <p className="text-xs text-pebble-400">{item.featured.brand}</p>
-                            <p className="font-semibold">{item.featured.name}</p>
-                            <p className="font-mono text-sm">{format(item.featured.price)}</p>
-                          </div>
-                        </Link>
-                      )}
                     </>
                   );
                 })()
