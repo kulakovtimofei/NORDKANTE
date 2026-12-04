@@ -30,11 +30,13 @@ export function HeroScene({ slide = 0 }: { slide?: number }) {
 
   useEffect(() => {
     if (!wide) return;
-    const idle = (window as Window & { requestIdleCallback?: (cb: () => void) => number }).requestIdleCallback;
-    const id = idle ? idle(() => setReady(true)) : window.setTimeout(() => setReady(true), 200);
-    return () => {
-      if (!idle) clearTimeout(id);
-    };
+    // Idle callbacks can starve while other animations run every frame — cap the wait.
+    if ("requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(() => setReady(true), { timeout: 1200 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const id = window.setTimeout(() => setReady(true), 200);
+    return () => clearTimeout(id);
   }, [wide]);
 
   useEffect(() => {
