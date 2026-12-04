@@ -35,7 +35,7 @@ export function HeroScene({ slide = 0 }: { slide?: number }) {
       const id = window.requestIdleCallback(() => setReady(true), { timeout: 1200 });
       return () => window.cancelIdleCallback(id);
     }
-    const id = window.setTimeout(() => setReady(true), 200);
+    const id = setTimeout(() => setReady(true), 200);
     return () => clearTimeout(id);
   }, [wide]);
 
