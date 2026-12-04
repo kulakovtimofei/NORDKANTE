@@ -108,7 +108,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
               className={cn("absolute inset-0", i === index && !reduced && "animate-[kenburns_9s_ease-out_forwards]")}
             >
               <Image
-                src="/images/hero/misty-lake.webp"
+                src="/images/hero/fjord.webp"
                 alt=""
                 fill
                 priority={i === 0}

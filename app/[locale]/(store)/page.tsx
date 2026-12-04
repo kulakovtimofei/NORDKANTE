@@ -40,13 +40,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     p ? { slug: p.slug, name: p.name, brand: p.brand?.name ?? null, price: p.price, compareAt: p.compareAt, image: p.images[0]?.url ?? null } : null;
   const heroSlides: HeroSlide[] = [
     { key: "s0", href: "/catalog/fishing", secondaryHref: "/catalog", product: card(bySlug("silverfin-stillwater-spin-270")),
-      photo: { position: "78% 62%", grade: "linear-gradient(180deg, rgba(6,22,25,0.15) 0%, rgba(6,22,25,0.55) 100%)" } },
+      photo: { position: "50% 55%", grade: "linear-gradient(180deg, rgba(6,22,25,0.05) 0%, rgba(6,22,25,0.45) 100%)" } },
     { key: "s1", href: "/catalog/camping", secondaryHref: "/catalog/tents", product: card(bySlug("northpine-summit-2")),
-      photo: { position: "30% 55%", grade: "linear-gradient(180deg, rgba(7,11,24,0.78) 0%, rgba(7,11,24,0.62) 100%)", filter: "saturate(0.55) brightness(0.8) hue-rotate(-10deg)" } },
+      photo: { position: "35% 50%", grade: "linear-gradient(180deg, rgba(7,11,24,0.55) 0%, rgba(7,11,24,0.5) 100%)", filter: "saturate(0.55) brightness(0.8) hue-rotate(-10deg)" } },
     { key: "s2", href: "/catalog/hiking", secondaryHref: "/catalog/backpacks", product: card(bySlug("ridgeway-ascent-45")),
-      photo: { position: "45% 12%", grade: "linear-gradient(180deg, rgba(6,22,25,0.05) 0%, rgba(6,22,25,0.6) 100%)" } },
+      photo: { position: "55% 30%", grade: "linear-gradient(180deg, rgba(6,22,25,0) 0%, rgba(6,22,25,0.5) 100%)" } },
     { key: "s3", href: { pathname: "/catalog", query: { sale: "1" } }, secondaryHref: "/catalog", product: card(bestSale),
-      photo: { position: "55% 80%", grade: "linear-gradient(180deg, rgba(20,90,94,0.45) 0%, rgba(6,22,25,0.75) 100%)", filter: "saturate(0.8)" } },
+      photo: { position: "60% 70%", grade: "linear-gradient(180deg, rgba(20,90,94,0.3) 0%, rgba(6,22,25,0.6) 100%)", filter: "saturate(0.8)" } },
   ];
   // Gear in focus: the hero rod + popular products with a 3D model, one per model type.
   const focus: CatalogProduct[] = [];
