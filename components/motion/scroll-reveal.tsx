@@ -23,21 +23,33 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
       // Already on screen at mount → leave it alone (no flash).
       if (section.getBoundingClientRect().top < window.innerHeight * 0.9) continue;
       const items = [...(section.querySelector("ul")?.children ?? [])] as HTMLElement[];
+      // Heading group: eyebrow → title (curtain reveal) → subtitle, in sequence.
+      const title = section.querySelector<HTMLElement>("h2");
+      const heads = [section.querySelector<HTMLElement>(".eyebrow"), title, title?.nextElementSibling as HTMLElement | null].filter(
+        (el): el is HTMLElement => !!el && !items.some((i) => i.contains(el)),
+      );
+      // Background photo (aria-hidden layer with an <img>): slow settle-in zoom.
+      const bg = section.querySelector<HTMLElement>(":scope > [aria-hidden='true'] img");
       // Move the content, never the section itself: its background must stay put, or a gap flashes between blocks.
-      const inner = ([...section.children].find((c) => !c.hasAttribute("aria-hidden")) as HTMLElement | undefined) ?? section;
-      inner.style.opacity = "0";
-      inner.style.transform = "translateY(20px)";
+      heads.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(24px)";
+      });
+      if (title) title.style.clipPath = "inset(0 0 100% 0)";
       items.forEach((el) => {
         el.style.opacity = "0";
-        el.style.transform = "translateY(16px)";
+        el.style.transform = "translateY(28px)";
       });
+      if (bg) bg.style.transform = "scale(1.08)";
       stops.push(
         inView(
           section,
           () => {
-            animate(inner, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.9, ease: [0.2, 0.7, 0.2, 1] });
-            if (items.length)
-              animate(items, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.6, delay: stagger(0.05, { startDelay: 0.15 }), ease: [0.2, 0.7, 0.2, 1] });
+            const ease = [0.2, 0.7, 0.2, 1] as const;
+            if (heads.length) animate(heads, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.7, delay: stagger(0.12), ease });
+            if (title) animate(title, { clipPath: "inset(0 0 0% 0)" }, { duration: 0.9, delay: 0.1, ease });
+            if (items.length) animate(items, { opacity: 1, transform: "translateY(0px)" }, { duration: 0.7, delay: stagger(0.07, { startDelay: 0.3 }), ease });
+            if (bg) animate(bg, { transform: "scale(1)" }, { duration: 1.8, ease });
           },
           { amount: 0.15 },
         ),
@@ -45,16 +57,14 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
     }
     return () => {
       stops.forEach((s) => s());
-      for (const section of sections) {
-        for (const el of [section, ...section.children] as HTMLElement[]) {
-          el.style.opacity = "";
-          el.style.transform = "";
-        }
-        [...(section.querySelector("ul")?.children ?? [])].forEach((el) => {
-          (el as HTMLElement).style.opacity = "";
-          (el as HTMLElement).style.transform = "";
+      for (const section of sections)
+        section.querySelectorAll<HTMLElement>("*").forEach((el) => {
+          if (el.style.opacity === "0" || el.style.transform || el.style.clipPath) {
+            el.style.opacity = "";
+            el.style.transform = "";
+            el.style.clipPath = "";
+          }
         });
-      }
     };
   }, [enabled, skipFirst]);
 

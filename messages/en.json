@@ -237,6 +237,8 @@
       "pick": "Choose a product"
     },
     "bundles": {
+      "kitDiscount": "−{percent}% as a kit",
+      "kitNote": "Kit discount is applied automatically in the cart.",
       "eyebrow": "Build your trip",
       "title": "Ready-to-go kits",
       "subtitle": "Hand-picked gear that works together. You pay the sum of the items — nothing hidden.",

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { SectionHeading } from "./section-heading";
@@ -16,7 +17,12 @@ export async function FaqSection() {
     })),
   };
   return (
-    <section aria-labelledby="home-faq" className="grain relative py-16 md:py-24">
+    <section aria-labelledby="home-faq" className="grain relative overflow-hidden py-16 md:py-24">
+      <div aria-hidden="true" className="absolute inset-0">
+        <Image src="/images/home/aurora.webp" alt="" fill sizes="100vw" className="object-cover object-[50%_40%]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-abyss-950 via-abyss-950/80 to-abyss-950/40" />
+        <div className="absolute inset-0 bg-gradient-to-b from-abyss-950 via-transparent to-abyss-950" />
+      </div>
       <div className="relative z-10 mx-auto grid max-w-[1440px] gap-10 px-4 md:px-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <SectionHeading id="home-faq" eyebrow={t("eyebrow")} title={t("title")} />

@@ -14,13 +14,12 @@ import { NewsletterCta } from "@/components/home/newsletter-cta";
 import { GearInFocus } from "@/components/home/gear-in-focus";
 import { BundlesSection } from "@/components/home/bundles-section";
 import { BrandStory } from "@/components/home/brand-story";
-import { FieldJournal } from "@/components/home/field-journal";
 import { getBundles } from "@/lib/marketing/bundles";
 import type { Locale } from "@/lib/i18n/routing";
 
 /**
  * Home: hero → trust strip → category cards → top sellers → brands → new arrivals →
- * gear in focus (after top sellers) → bundles (after new arrivals) → reviews → story → journal → FAQ → newsletter. Dark/light sections alternate for rhythm.
+ * gear in focus (after top sellers) → bundles (after new arrivals) → reviews → story → FAQ → newsletter. Dark/light sections alternate for rhythm.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
   const { locale } = await params;
@@ -78,13 +77,13 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         id="home-new"
         eyebrow={th("newArrivals.eyebrow")}
         title={th("newArrivals.title")}
+        background="/images/home/camp.webp"
         products={newArrivals}
         link={{ href: { pathname: "/catalog", query: { sort: "newest" } }, label: th("featured.cta") }}
       />
       <BundlesSection bundles={bundles} />
       <ReviewsSection reviews={reviews.items} total={reviews.total} average={reviews.average} />
       <BrandStory image={img("northpine-basecamp-4")} />
-      <FieldJournal images={[img("silverfin-stillwater-spin-270"), img("ridgeway-solo-ul-1"), img("coldwater-carp-classic-360")]} />
       <FaqSection />
       <NewsletterCta />
     </main>

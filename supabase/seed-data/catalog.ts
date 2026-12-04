@@ -94,6 +94,7 @@ export const promoCodes = [
   { code: "TRAIL10", type: "percent", value: 10, min: 0 },
   { code: "CAMP20", type: "fixed", value: 2000, min: 15000 },
   { code: "SHIPFREE", type: "free_shipping", value: 0, min: 0 },
+  { code: "KIT10", type: "percent", value: 10, min: 0 }, // auto-applied when a kit is added (home "Ready-to-go kits")
 ] as const;
 
 /** EU-27 standard VAT rates (%). Review before going live — rates change. */

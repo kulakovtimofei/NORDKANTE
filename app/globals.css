@@ -149,6 +149,8 @@
     hyphens: manual;
     overflow-wrap: break-word;
   }
+  /* On light (foam) sections big headings are deep sea-teal, not flat black. */
+  .theme-foam :is(.heading-xl, .heading-lg, .heading-md) { color: var(--tide-600); }
   .heading-xl { font-size: clamp(2.5rem, 7vw, 5.5rem); }
   .heading-lg { font-size: clamp(2rem, 5vw, 3.75rem); }
   .heading-md { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.05; }

@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { subscribeNewsletter } from "@/actions/newsletter";
-import { Mail } from "lucide-react";
+import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link } from "@/lib/i18n/navigation";
@@ -21,7 +21,7 @@ export function NewsletterCta() {
       <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-aqua-200/60 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:px-10 md:py-20 lg:grid-cols-2">
         <div>
-          <Mail className="mb-4 size-8" aria-hidden="true" />
+          <span className="mb-5 grid size-14 place-items-center rounded-2xl bg-abyss-950 text-aqua-400 shadow-lg" aria-hidden="true"><Send className="size-6 -translate-x-px translate-y-px -rotate-12" /></span>
           <h2 id="home-newsletter" className="heading-lg">{t("title")}</h2>
           <p className="mt-3 max-w-xl text-abyss-950/80">{t("body")}</p>
         </div>

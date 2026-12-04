@@ -237,6 +237,8 @@
       "pick": "Produkt wählen"
     },
     "bundles": {
+      "kitDiscount": "−{percent} % im Set",
+      "kitNote": "Der Set-Rabatt wird im Warenkorb automatisch abgezogen.",
       "eyebrow": "Stell deine Tour zusammen",
       "title": "Fertige Sets",
       "subtitle": "Ausgewählte Ausrüstung, die zusammenpasst. Du zahlst die Summe der Artikel — ohne Haken.",

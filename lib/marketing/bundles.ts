@@ -6,17 +6,23 @@ import { getSupabaseEnv } from "@/lib/supabase/env";
 import { getCatalog } from "@/lib/data/catalog";
 import { bundles as seedBundles } from "@/supabase/seed-data/community";
 import { seedUuid } from "@/lib/admin/memory-db";
+import { KIT_DISCOUNT_PERCENT } from "./kit";
+export { KIT_DISCOUNT_PERCENT, KIT_PROMO_CODE } from "./kit";
 
 export type Bundle = {
   slug: string;
   name: string;
   description: string;
   items: { variantId: string; slug: string; name: string; image: string | null; price: number; inStock: boolean }[];
+  /** Sum of item prices (cents) and the kit price after KIT_DISCOUNT_PERCENT. */
   total: number;
+  kitPrice: number;
   available: boolean;
 };
 
-/** Curated kits. Prices are always the sum of current item prices (no hidden bundle discount). */
+/** Kits get this discount via the KIT10 promo (applied server-side in lib/pricing when the kit is added). */
+
+/** Curated kits: only in-stock items are shown; kits with fewer than two left are hidden. */
 export async function getBundles(locale: Locale): Promise<Bundle[]> {
   const snap = await getCatalog(locale);
   const byVariant = new Map(snap.products.flatMap((p) => p.variants.map((v) => [v.id, { p, v }] as const)));
@@ -51,9 +57,10 @@ export async function getBundles(locale: Locale): Promise<Bundle[]> {
     .map((b) => {
       const items = b.variantIds.flatMap((id) => {
         const m = byVariant.get(id);
-        return m ? [{ variantId: id, slug: m.p.slug, name: m.p.name, image: m.p.images[0]?.url ?? null, price: m.v.price, inStock: m.v.stock > 0 }] : [];
+        return m && m.v.stock > 0 ? [{ variantId: id, slug: m.p.slug, name: m.p.name, image: m.p.images[0]?.url ?? null, price: m.v.price, inStock: m.v.stock > 0 }] : [];
       });
-      return { slug: b.slug, name: b.t.name, description: b.t.description, items, total: items.reduce((s, i) => s + i.price, 0), available: items.length > 0 && items.every((i) => i.inStock) };
+      const total = items.reduce((s, i) => s + i.price, 0);
+      return { slug: b.slug, name: b.t.name, description: b.t.description, items, total, kitPrice: Math.round((total * (100 - KIT_DISCOUNT_PERCENT)) / 100), available: items.length > 1 };
     })
-    .filter((b) => b.items.length > 0);
+    .filter((b) => b.available);
 }
