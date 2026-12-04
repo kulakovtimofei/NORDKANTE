@@ -82,8 +82,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         link={{ href: { pathname: "/catalog", query: { sort: "newest" } }, label: th("featured.cta") }}
       />
       <BundlesSection bundles={bundles} />
-      <ReviewsSection reviews={reviews.items} total={reviews.total} average={reviews.average} />
       <BrandStory image={img("northpine-basecamp-4")} />
+      <ReviewsSection reviews={reviews.items} total={reviews.total} average={reviews.average} />
       <FaqSection />
       <NewsletterCta />
     </main>

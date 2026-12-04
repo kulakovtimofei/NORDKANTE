@@ -13,7 +13,7 @@ export async function ReviewsSection({ reviews, total, average }: { reviews: Hom
   const fmt = await getFormatter();
   if (!reviews.length) return null;
   return (
-    <section aria-labelledby="home-reviews" className="theme-foam bg-aqua-200 py-16 text-foreground md:py-24">
+    <section aria-labelledby="home-reviews" className="theme-foam bg-foam-50 py-16 text-foreground md:py-24">
       <div className="relative z-10 mx-auto max-w-[1440px] px-4 md:px-10">
         <SectionHeading id="home-reviews" eyebrow={t("eyebrow")} title={t("title")} />
         <p className="-mt-3 mb-2 flex items-center gap-2 text-sm text-muted-foreground">
