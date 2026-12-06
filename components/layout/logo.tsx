@@ -11,7 +11,7 @@ export function LogoMark({ className }: { className?: string }) {
       viewBox="-2 -2 124 52"
       fill="none"
       stroke="currentColor"
-      strokeWidth={5.5}
+      strokeWidth={7}
       strokeLinejoin="miter"
       strokeLinecap="butt"
       aria-hidden="true"

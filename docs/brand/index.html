@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NORDKANTE — брендбук</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;900&family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: уверенный, северный, немногословный — как снаряжение, которое просто работает.
+   IDEA: брендбук ведёт себя как полевая карта водоёма: глубокая вода, светлая пена, бирюзовый сигнал.
+   PICTURE: большой знак-рыба над тёмной водой, дальше живые макеты сайта, телефона, мерча.
+   COLOUR and TYPE: abyss #061619 доминирует, foam #EEF6F4 опора, aqua #2EE6C5 сигнал; Roboto Slab 900 + Manrope + JetBrains Mono.
+   LAYOUT: чередование тёмных и светлых полос во всю ширину, контент до 1240px. */
+:root{color-scheme:light dark;--abyss:#061619;--deep:#0C2A30;--tide:#145A5E;--aqua:#2EE6C5;--aqua2:#B9ECE6;--foam:#EEF6F4;--pebble:#94A8A6;--buoy:#FF6B4A;
+--slab:"Roboto Slab",Rockwell,Georgia,serif;--sans:Manrope,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--abyss);color:var(--foam);font:16px/1.55 var(--sans);overflow-x:clip}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.dark{background:var(--abyss);color:var(--foam)}
+.deep{background:var(--deep);color:var(--foam)}
+.light{background:var(--foam);color:var(--abyss)}
+h1,h2,h3{font-family:var(--slab);font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,52px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:62ch}
+.lead{font-size:17px;color:var(--pebble)}
+.light .lead{color:#4b5f5d}
+.nav{position:sticky;top:0;z-index:5;background:rgba(6,22,25,.92);backdrop-filter:blur(8px);border-bottom:1px solid #12333a}
+.nav .in{display:flex;gap:18px;align-items:center;overflow-x:auto;padding:12px max(5vw,16px)}
+.nav a{flex:none;color:var(--pebble);text-decoration:none;font-weight:600;font-size:14px;padding:8px 0}
+.nav a:hover,.nav a:focus-visible{color:var(--aqua)}
+.nav .lg{color:var(--foam);margin-right:auto}
+:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+.mk{fill:none;stroke:currentColor;stroke-width:7;stroke-linejoin:miter;stroke-linecap:butt}
+.logo{display:inline-flex;align-items:center;gap:.5em;white-space:nowrap}
+.logo svg{height:1.15em;width:auto;color:var(--aqua);overflow:visible}
+.logo b{font-family:var(--slab);font-weight:900;letter-spacing:-.01em}
+/* hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 80% at 70% 110%,#0f3f44 0%,var(--abyss) 60%)}
+.hero .in{display:grid;gap:32px;min-height:min(78vh,720px);align-content:center}
+.hero .big{font-size:clamp(40px,9vw,120px)}
+.hero .big svg{height:1.05em}
+.hero p{font-size:clamp(17px,2vw,21px);color:var(--aqua2)}
+.waves{position:absolute;inset:auto 0 0 0;height:38%;opacity:.5;pointer-events:none}
+.meta{display:flex;flex-wrap:wrap;gap:10px}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap;border:2px solid transparent}
+.p-aqua{background:var(--aqua);color:var(--abyss)}
+.p-ghost{border-color:#2a4b51;color:var(--foam)}
+.p-abyss{background:var(--abyss);color:var(--foam)}
+.p-out{border-color:var(--abyss);color:var(--abyss)}
+/* grids */
+.g{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.tile{container-type:inline-size;border-radius:16px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px}
+.tile .logo{font-size:min(30px,8.2cqi)}
+.cap{font-size:14px;opacity:.75}
+.t-ab{background:var(--abyss);color:var(--foam);border:1px solid #17363c}
+.t-fo{background:var(--foam);color:var(--abyss)}.t-fo .logo svg{color:var(--abyss)}
+.t-aq{background:var(--aqua);color:var(--abyss)}.t-aq .logo svg{color:var(--abyss)}
+.t-ph{background:linear-gradient(160deg,#1d4a50,#061619 70%);color:var(--foam)}
+.rules{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.rule{background:#fff;border-radius:16px;padding:24px}
+.rule h3{font-size:19px}
+.clear{position:relative;display:grid;place-items:center;padding:28px;border:2px dashed #9fc9c3;border-radius:12px;color:var(--abyss)}
+.clear{container-type:inline-size}.clear .logo{font-size:min(28px,8cqi)}.clear .logo svg{color:var(--abyss)}
+.dont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dont div{aspect-ratio:1.4;border-radius:10px;display:grid;place-items:center;position:relative;background:var(--abyss)}
+.dont div::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent 48%,var(--buoy) 48% 52%,transparent 52%)}
+.dont svg{height:34%;width:auto}
+/* colours */
+.sw{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.c{border-radius:16px;overflow:hidden;background:#fff;color:var(--abyss);box-shadow:0 1px 0 #d5e5e2}
+.c i{display:block;height:120px}
+.c div{padding:14px 16px}
+.c b{display:block;font-size:16px}
+.c code{font-family:var(--mono);font-size:13px;color:#4b5f5d}
+.c p{font-size:14px;margin:6px 0 0;color:#4b5f5d}
+.ratio{display:flex;height:56px;border-radius:999px;overflow:hidden;margin:28px 0 8px}
+.ratio span{display:grid;place-items:center;font:500 13px var(--mono)}
+/* type */
+.spec{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.font{border:1px solid #17363c;border-radius:16px;padding:28px;background:var(--deep)}
+.font .aa{font-size:clamp(64px,9vw,104px);line-height:1;margin:6px 0 16px;color:var(--aqua)}
+.font small{display:block;font:500 13px var(--mono);color:var(--pebble)}
+.scale{margin-top:32px;border-top:1px solid #17363c}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #17363c}
+.row code{font:13px var(--mono);color:var(--pebble)}
+@media(max-width:600px){.row{grid-template-columns:1fr;gap:4px}}
+/* mockups */
+.mock{display:grid;gap:20px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.m-web{grid-column:span 8}.m-phone{grid-column:span 4}.m-card{grid-column:span 4}.m-biz{grid-column:span 4}.m-bag{grid-column:span 4}
+@media(max-width:900px){.m-web,.m-phone,.m-card,.m-biz,.m-bag{grid-column:span 12}}
+.frame{border-radius:16px;overflow:hidden;background:#0a1f23;border:1px solid #17363c;height:100%}
+.bar{display:flex;gap:6px;padding:10px 14px;background:#0e2a2f}.bar i{width:10px;height:10px;border-radius:50%;background:#2a4b51}
+.site{background:radial-gradient(90% 90% at 80% 100%,#1a4c50,var(--abyss) 65%);padding:18px 22px 34px;min-height:340px}
+.site .top{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--pebble);flex-wrap:wrap}
+.site .top .logo{font-size:18px;color:var(--foam);margin-right:auto}
+.site h4{font:900 clamp(30px,4.4vw,50px)/1.02 var(--slab);letter-spacing:-.02em;margin:44px 0 12px;max-width:12ch}
+.eb{font:500 12px var(--mono);letter-spacing:.14em;color:var(--aqua);text-transform:uppercase}
+.phone{max-width:280px;margin:0 auto;border-radius:34px;padding:10px;background:#0e2a2f;border:1px solid #2a4b51}
+.scr{border-radius:26px;overflow:hidden;background:var(--foam);color:var(--abyss)}
+.scr .hd{background:var(--abyss);color:var(--foam);padding:16px;display:flex;justify-content:space-between;align-items:center}
+.scr .hd .logo{font-size:16px}
+.pimg{height:150px;background:linear-gradient(150deg,#cfe9e4,#9fd5cc);display:grid;place-items:center}
+.pimg svg{width:60%;color:var(--tide)}
+.pb{padding:16px}
+.pb b{font:700 17px var(--sans);display:block}
+.price{font:500 16px var(--mono)}
+.sale{color:var(--buoy)}
+.old{color:var(--pebble);text-decoration:line-through;font-size:13px;margin-left:6px}
+.badge{display:inline-block;background:var(--buoy);color:#fff;font:700 11px var(--sans);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.pcard{background:#fff;color:var(--abyss);border-radius:16px;overflow:hidden;height:100%}
+.biz{display:grid;gap:12px;height:100%}
+.bc{aspect-ratio:1.75;border-radius:12px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -18px #000}
+.bc.f{background:var(--abyss);color:var(--foam)}.bc.f .logo{font-size:20px}
+.bc.b{background:var(--aqua);color:var(--abyss);font-size:13px}.bc.b svg{height:26px;width:auto}
+.bc.b span{font-family:var(--mono)}
+.bag{height:100%;min-height:300px;border-radius:16px;background:linear-gradient(180deg,#d9ebe7,#c5e0da);display:grid;place-items:center;padding:24px}
+.tote{width:min(220px,80%);aspect-ratio:.9;background:#efe9dc;border-radius:6px 6px 14px 14px;position:relative;display:grid;place-items:center;box-shadow:0 24px 30px -20px rgba(6,22,25,.6)}
+.tote::before{content:"";position:absolute;top:-58px;left:26%;width:48%;height:76px;border:10px solid #e2dbc9;border-bottom:0;border-radius:60px 60px 0 0}
+.tote svg{width:62%;color:var(--abyss)}
+.tote b{position:absolute;bottom:22%;font:900 15px var(--slab);color:var(--abyss);letter-spacing:.02em}
+/* voice */
+.voice{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.q{border-left:4px solid var(--aqua);padding:4px 0 4px 18px}
+.q b{font:900 24px/1.15 var(--slab);display:block;margin-bottom:6px}
+.do{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}
+.do ul{margin:0;padding-left:18px}.do li{margin-bottom:6px}
+footer{padding:40px max(5vw,16px);color:var(--pebble);font-size:14px;border-top:1px solid #12333a}
+@media(prefers-reduced-motion:no-preference){.swim{animation:swim 6s ease-in-out infinite}@keyframes swim{50%{transform:translateX(10px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="fish" viewBox="-2 -2 124 52">
+    <path class="mk" d="M25 21L8 12L14 24L8 36L25 27L48 33L54 41L61 35L84 38L104 31L118 24L104 15L84 9L72 9L65 1L59 11Z"/>
+    <path class="mk" d="M88 10L82 24L88 37"/>
+    <path d="M97 19l7 2.5-7 2Z" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<nav class="nav"><div class="in">
+  <a class="lg" href="#top"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span></a>
+  <a href="#logo">Логотип</a><a href="#colour">Цвета</a><a href="#type">Шрифты</a><a href="#ui">Интерфейс</a><a href="#mockups">Макеты</a><a href="#voice">Голос</a>
+</div></nav>
+
+<header id="top" class="band hero">
+  <div class="in">
+    <span class="eb">Брендбук · версия 1.0</span>
+    <div class="logo big swim"><svg viewBox="-2 -2 124 52" role="img" aria-label="Знак NORDKANTE"><use href="#fish"/></svg><b>NORDKANTE</b></div>
+    <p>Снаряжение для рыбалки и походов. Северная вода, острый хищник и ничего лишнего: бренд звучит коротко и выглядит так же.</p>
+    <div class="meta"><span class="pill p-aqua">Shop fishing</span><span class="pill p-ghost">All gear</span></div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 80Q150 40 300 80T600 80T900 80T1200 80V200H0Z" fill="#0c2a30"/><path d="M0 130Q150 95 300 130T600 130T900 130T1200 130V200H0Z" fill="#145a5e" opacity=".6"/></svg>
+</header>
+
+<section id="logo" class="band light"><div class="in">
+  <h2>Логотип</h2>
+  <p class="lead">Знак — гранёная хищная рыба, нарисованная одной линией. Толщина линии равна основному штриху букв Roboto Slab Black, острые углы повторяют рубленые засечки. Знак и надпись читаются как единый набор.</p>
+  <div class="g" style="margin-top:28px">
+    <div class="tile t-ab"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span class="cap">Основной: на abyss, знак в aqua</span></div>
+    <div class="tile t-fo"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span class="cap">Светлый фон: всё в abyss</span></div>
+    <div class="tile t-aq"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span class="cap">Акцентный фон: всё в abyss</span></div>
+    <div class="tile t-ph"><svg viewBox="-2 -2 124 52" style="width:55%;color:var(--aqua)"><use href="#fish"/></svg><span class="cap">Только знак: аватар, фавикон, водяной знак</span></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><h3>Охранное поле</h3><p class="cap">Вокруг логотипа свободно минимум на высоту глаза-треугольника ×4 — на практике на половину высоты знака.</p><div class="clear"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span></div></div>
+    <div class="rule"><h3>Минимальный размер</h3><p class="cap">Знак с надписью — от 20px высоты знака. Только знак — от 16px (фавикон рисуется без глаза).</p><div style="display:flex;gap:24px;align-items:end;color:var(--abyss)"><svg viewBox="-2 -2 124 52" style="height:40px;width:auto"><use href="#fish"/></svg><svg viewBox="-2 -2 124 52" style="height:24px;width:auto"><use href="#fish"/></svg><svg viewBox="-2 -2 124 52" style="height:16px;width:auto"><use href="#fish"/></svg></div></div>
+    <div class="rule"><h3>Нельзя</h3><p class="cap">Не растягивать, не поворачивать, не заливать силуэт, не красить в buoy.</p><div class="dont">
+      <div><svg viewBox="-2 -2 124 52" style="color:var(--aqua);transform:scaleY(1.8)"><use href="#fish"/></svg></div>
+      <div><svg viewBox="-2 -2 124 52" style="color:var(--aqua);transform:rotate(-25deg)"><use href="#fish"/></svg></div>
+      <div><svg viewBox="-2 -2 124 52" style="color:var(--buoy)"><use href="#fish"/></svg></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section id="colour" class="band light" style="background:#fff"><div class="in">
+  <h2>Цвета</h2>
+  <p class="lead">Палитра построена вокруг Pantone 14-4812 Aqua Splash: глубокая вода, пена и один яркий сигнал. Тёмные и светлые секции чередуются; buoy — только для скидок и предупреждений.</p>
+  <div class="ratio" aria-label="Пропорции цветов">
+    <span style="flex:55;background:var(--abyss);color:var(--foam)">abyss 55%</span>
+    <span style="flex:25;background:var(--foam);color:var(--abyss)">foam 25%</span>
+    <span style="flex:10;background:var(--deep);color:var(--foam)">deep</span>
+    <span style="flex:8;background:var(--aqua);color:var(--abyss)">aqua</span>
+    <span style="flex:2;background:var(--buoy)"></span>
+  </div>
+  <div class="sw" id="sw" style="margin-top:24px"></div>
+</div></section>
+
+<section id="type" class="band dark"><div class="in">
+  <h2>Шрифты</h2>
+  <p class="lead">Три гарнитуры с латиницей и кириллицей — сайт работает на английском, немецком и русском.</p>
+  <div class="spec" style="margin-top:28px">
+    <div class="font"><small>Заголовки · логотип</small><div class="aa" style="font:900 1em/1 var(--slab)">Aa</div><b style="font:900 26px var(--slab)">Roboto Slab Black</b><p class="lead" style="margin-top:8px">900 · 700. Тяжёлая брусковая антиква, регистр предложения, трекинг −2%.</p></div>
+    <div class="font"><small>Текст · интерфейс</small><div class="aa" style="font:800 1em/1 var(--sans)">Aa</div><b style="font:800 26px var(--sans)">Manrope</b><p class="lead" style="margin-top:8px">400 · 500 · 700 · 800. Основной текст, кнопки; малые заголовки — 800 капсом.</p></div>
+    <div class="font"><small>Цены · артикулы · метки</small><div class="aa" style="font:500 1em/1 var(--mono)">Aa</div><b style="font:500 24px var(--mono)">JetBrains Mono</b><p class="lead" style="margin-top:8px">400 · 500. Цены, SKU, характеристики, метки над заголовками.</p></div>
+  </div>
+  <div class="scale">
+    <div class="row"><code>heading-xl · 56–96</code><span style="font:900 clamp(36px,6vw,72px)/1 var(--slab);letter-spacing:-.02em">Into the still water</span></div>
+    <div class="row"><code>heading-lg · 36–52</code><span style="font:900 clamp(28px,4vw,44px)/1.05 var(--slab);letter-spacing:-.02em">Camp where the map ends</span></div>
+    <div class="row"><code>heading-sm · 14</code><span style="font:800 14px var(--sans);letter-spacing:.04em;text-transform:uppercase">Gear in focus</span></div>
+    <div class="row"><code>body · 16–17</code><span>Rods, reels and lures for the first light on a quiet lake.</span></div>
+    <div class="row"><code>eyebrow · mono 12</code><span class="eb">Fishing · Dawn</span></div>
+    <div class="row"><code>price · mono 16</code><span class="price">€189.00 <span class="sale">€149.00</span></span></div>
+  </div>
+</div></section>
+
+<section id="ui" class="band light"><div class="in">
+  <h2>Интерфейс</h2>
+  <p class="lead">Карточки — радиус 16px, кнопки и бейджи — пилюли 999px. На тёмном основная кнопка aqua с тёмным текстом; в светлых секциях кнопки инвертируются в abyss.</p>
+  <div class="g" style="margin-top:28px">
+    <div class="tile t-ab" style="justify-content:flex-start"><span class="cap">Тёмная секция</span><div class="meta"><span class="pill p-aqua">Shop fishing</span><span class="pill p-ghost">All gear</span></div></div>
+    <div class="tile" style="background:#fff;justify-content:flex-start"><span class="cap">Светлая секция</span><div class="meta"><span class="pill p-abyss">Add to cart</span><span class="pill p-out">Details</span></div></div>
+    <div class="tile" style="background:#fff;justify-content:flex-start"><span class="cap">Сигналы</span><div class="meta" style="align-items:center"><span class="badge">−20%</span><span class="badge">Only 3 left</span><span class="price"><span class="sale">€149.00</span><span class="old">€189.00</span></span></div></div>
+  </div>
+</div></section>
+
+<section id="mockups" class="band deep"><div class="in">
+  <h2>Макеты</h2>
+  <p class="lead">Как бренд живёт на сайте, в телефоне, на визитке и мерче.</p>
+  <div class="mock" style="margin-top:28px">
+    <div class="m-web"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><div class="site">
+      <div class="top"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span>Fishing</span><span>Camping</span><span>Hiking</span><span style="color:var(--buoy)">Sale</span></div>
+      <h4>Into the still water</h4><span class="eb">Fishing · Dawn</span>
+      <div class="meta" style="margin-top:22px"><span class="pill p-aqua">Shop fishing</span><span class="pill p-ghost">All gear</span></div>
+    </div></div></div>
+    <div class="m-phone"><div class="phone"><div class="scr">
+      <div class="hd"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span>☰</span></div>
+      <div class="pimg"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg></div>
+      <div class="pb"><span class="eb" style="color:var(--tide)">Silverfin</span><b>Stillwater Spin 2.70</b><span class="price">€189.00</span><div style="margin-top:14px"><span class="pill p-abyss" style="width:100%;justify-content:center">Add to cart</span></div></div>
+    </div></div></div>
+    <div class="m-card"><div class="pcard"><div class="pimg" style="height:190px;position:relative"><span class="badge" style="position:absolute;top:14px;left:14px">−20%</span><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg></div><div class="pb"><span class="eb" style="color:var(--tide)">Coldwater</span><b>Summit 2 Tent</b><span class="price"><span class="sale">€349.00</span><span class="old">€429.00</span></span></div></div></div>
+    <div class="m-biz"><div class="biz">
+      <div class="bc f"><span class="logo"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span class="eb">Outdoor &amp; Fishing Supply</span></div>
+      <div class="bc b"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><div><b style="font:900 17px var(--slab)">Имя Фамилия</b><br><span>hello@nordkante.example</span></div></div>
+    </div></div>
+    <div class="m-bag"><div class="bag"><div class="tote"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></div></div></div>
+  </div>
+  <p class="cap" style="margin-top:16px">Товары, цены и контакты на макетах — примеры.</p>
+</div></section>
+
+<section id="voice" class="band dark"><div class="in">
+  <h2>Голос бренда</h2>
+  <p class="lead">Говорим как опытный проводник: коротко, по делу, с картинкой в голове. Глаголы вместо прилагательных, конкретика вместо восторгов.</p>
+  <div class="voice" style="margin-top:28px">
+    <div class="q"><b>Less scrolling. More exploring.</b><span class="cap">Слоган — объявление над шапкой</span></div>
+    <div class="q"><b>Into the still water</b><span class="cap">Заголовок слайда рыбалки</span></div>
+    <div class="q"><b>Camp where the map ends</b><span class="cap">Заголовок слайда кемпинга</span></div>
+  </div>
+  <div class="do">
+    <div><h3 style="color:var(--aqua)">Так</h3><ul><li>Короткие фразы, по одной мысли</li><li>Место и время: рассвет, озеро, перевал</li><li>Характеристики цифрами и моноширинным</li></ul></div>
+    <div><h3 style="color:var(--buoy)">Не так</h3><ul><li>«Лучший», «уникальный», «революционный»</li><li>Восклицательные знаки и эмодзи</li><li>Капс в длинных заголовках</li></ul></div>
+  </div>
+</div></section>
+
+<footer><div class="in" style="display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center"><span class="logo" style="font-size:18px;color:var(--foam)"><svg viewBox="-2 -2 124 52"><use href="#fish"/></svg><b>NORDKANTE</b></span><span>Файлы логотипа: public/brand/logo.svg, logo-mark.svg · токены: app/globals.css</span></div></footer>
+
+<script>
+{
+const C=[["Abyss 950","#061619","Основной тёмный фон — глубокая вода"],["Deep 800","#0C2A30","Тёмные поверхности, карточки на тёмном"],["Tide 600","#145A5E","Вторичные поверхности, полосы прокрутки"],["Aqua 400","#2EE6C5","Сигнал: кнопки, ссылки, фокус, знак"],["Aqua 200","#B9ECE6","Светлый оттенок, подложки"],["Foam 50","#EEF6F4","Светлые секции, текст на тёмном"],["Pebble 400","#94A8A6","Второстепенный текст"],["Buoy 500","#FF6B4A","Только скидки, мало на складе, ошибки"]];
+document.getElementById('sw').innerHTML=C.map(([n,h,d])=>`<div class="c"><i style="background:${h}"></i><div><b>${n}</b><code>${h}</code><p>${d}</p></div></div>`).join('');
+}
+</script>
+</body>
+</html>
