@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 48" fill="none" role="img" aria-label="NORDKANTE">
-  <g stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 24 L14 20 Q40 12 70 16 Q86 18 96 22 L112 10 L106 24 L112 38 L96 26 Q86 32 70 32 Q40 36 14 28 Z"/>
-    <path d="M6 24 L22 25"/>
-    <path d="M64 15 L72 7 L80 17"/>
-    <path d="M74 32 L80 40 L86 30"/>
-  </g>
-  <circle cx="26" cy="21" r="1.6" fill="currentColor"/>
-  <text x="128" y="34" fill="currentColor" font-family="Oswald, Arial Narrow, sans-serif" font-weight="700" font-size="28" letter-spacing="3">NORDKANTE</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 64" role="img" aria-label="NORDKANTE"><path fill="currentColor" fill-rule="evenodd" d="M12 0h40a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H12A12 12 0 0 1 0 52V12A12 12 0 0 1 12 0ZM14 12v40h10V26l16 26h10V12H40v26L24 12Z"/><rect x="8" y="41" width="48" height="4" fill="currentColor"/><text x="80" y="45" fill="currentColor" font-family="Roboto Slab, Rockwell, serif" font-weight="900" font-size="36" letter-spacing="-0.3">NORDKANTE</text></svg>
