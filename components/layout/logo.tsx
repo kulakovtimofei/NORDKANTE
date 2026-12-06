@@ -2,16 +2,16 @@ import { cn } from "@/lib/utils";
 
 /** Faceted line-art predator fish (one closed outline + gill and jaw lines). Uses `currentColor`. */
 const OUTLINE =
-  "M25 21L8 12L14 24L8 36L25 27L48 33L54 41L61 35L84 38L104 31L118 24L104 15L84 9L72 9L65 1L59 11Z";
-const DETAILS = "M88 10L82 24L88 37";
+  "M24 18L5 7L13 20L5 33L24 22L48 27L53 35L59 28L84 30L104 25L121 20L104 14L84 9L71 9L64 0L58 10Z";
+const DETAILS = "M88 10L83 20L88 29";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="-2 -2 124 52"
+      viewBox="-3 -4 127 43"
       fill="none"
       stroke="currentColor"
-      strokeWidth={7}
+      strokeWidth={5}
       strokeLinejoin="miter"
       strokeLinecap="butt"
       aria-hidden="true"
@@ -19,7 +19,7 @@ export function LogoMark({ className }: { className?: string }) {
     >
       <path d={OUTLINE} />
       <path d={DETAILS} />
-      <path d="M97 19l7 2.5-7 2Z" fill="currentColor" stroke="none" />
+      <path d="M97 16.5l7 2-7 1.8Z" fill="currentColor" stroke="none" />
     </svg>
   );
 }
