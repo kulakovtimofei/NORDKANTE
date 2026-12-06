@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 /** Faceted line-art predator fish (one closed outline + gill and jaw lines). Uses `currentColor`. */
 const OUTLINE =
   "M25 21L8 12L14 24L8 36L25 27L48 33L54 41L61 35L84 38L104 31L118 24L104 15L84 9L72 9L65 1L59 11Z";
-const DETAILS = "M88 10L82 24L88 37M116 24L106 25.5";
+const DETAILS = "M88 10L82 24L88 37";
 
 export function LogoMark({ className }: { className?: string }) {
   return (
