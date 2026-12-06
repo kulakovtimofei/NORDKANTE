@@ -95,7 +95,7 @@ export async function Footer() {
         </div>
       </div>
       <div aria-hidden="true" className="pointer-events-none relative z-0 -mb-[2vw] flex items-end justify-center gap-[2vw] px-4 select-none">
-        <LogoMark className="h-[11vw] text-foam-50/[0.04]" />
+        <LogoMark className="h-[7vw] text-foam-50/[0.04]" />
         <span className="font-[family-name:var(--font-slab)] text-[15vw] leading-[0.8] font-black tracking-tight text-foam-50/[0.04]">NORDKANTE</span>
       </div>
     </footer>
