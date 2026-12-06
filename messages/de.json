@@ -267,26 +267,6 @@
           "value": "30 Tage"
         }
       }
-    },
-    "journal": {
-      "eyebrow": "Feldtagebuch",
-      "title": "Notizen vom Wasser",
-      "readTime": "{min} Min. Lesezeit",
-      "a0": {
-        "tag": "Hecht",
-        "title": "Herbsthechte in flachen Buchten",
-        "body": "Warum große Fische bei sinkender Temperatur aufziehen — und welche Köder mitmüssen."
-      },
-      "a1": {
-        "tag": "Camping",
-        "title": "Die Ein-Kilo-Übernachtung",
-        "body": "Eine Packliste für eine Solo-Nacht, die in einen Tagesrucksack passt."
-      },
-      "a2": {
-        "tag": "Karpfen",
-        "title": "Einen neuen See lesen",
-        "body": "Wind, Tiefe und Strukturen: So wählst du am ersten Tag deinen Platz."
-      }
     }
   },
   "errors": {

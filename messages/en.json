@@ -267,26 +267,6 @@
           "value": "30 days"
         }
       }
-    },
-    "journal": {
-      "eyebrow": "Field journal",
-      "title": "Notes from the water",
-      "readTime": "{min} min read",
-      "a0": {
-        "tag": "Pike",
-        "title": "Autumn pike on shallow bays",
-        "body": "Why big fish move up as water cools — and which lures to bring."
-      },
-      "a1": {
-        "tag": "Camping",
-        "title": "The one-kilo overnighter",
-        "body": "A packing list for a solo night out that fits in a daypack."
-      },
-      "a2": {
-        "tag": "Carp",
-        "title": "Reading a new lake",
-        "body": "Wind, depth and features: how to choose your swim on day one."
-      }
     }
   },
   "errors": {
