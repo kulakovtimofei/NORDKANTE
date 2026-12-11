@@ -17,9 +17,9 @@ export async function BrandsSection({ snap }: { snap: CatalogSnapshot }) {
             <li key={b.slug}>
               <Link
                 href={{ pathname: "/catalog", query: { brand: b.slug } }}
-                className="group flex h-full min-h-40 flex-col justify-between rounded-[16px] bg-abyss-950 p-5 text-foam-50 transition-colors hover:bg-tide-600"
+                className="group flex h-full min-h-40 flex-col justify-between rounded-[16px] bg-abyss-950 p-4 sm:p-5 text-foam-50 transition-colors hover:bg-tide-600"
               >
-                <span className="text-display text-[clamp(1.375rem,2vw,1.875rem)] leading-[1.05] [overflow-wrap:normal] [hyphens:none] text-balance transition-colors group-hover:text-aqua-200">
+                <span className="text-display text-[clamp(1.0625rem,2vw,1.875rem)] leading-[1.05] [overflow-wrap:normal] [hyphens:none] text-balance transition-colors group-hover:text-aqua-200">
                   {b.name}
                 </span>
                 <span className="mt-6 space-y-1">

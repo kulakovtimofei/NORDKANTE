@@ -148,11 +148,12 @@
     line-height: 1;
     hyphens: manual;
     overflow-wrap: break-word;
+    @apply text-balance; /* no single word left hanging on the last line */
   }
   /* On light (foam) sections big headings are deep sea-teal, not flat black. */
   .theme-foam :is(.heading-xl, .heading-lg, .heading-md) { color: var(--tide-600); }
   .heading-xl { font-size: clamp(2.5rem, 7vw, 5.5rem); }
-  .heading-lg { font-size: clamp(2rem, 5vw, 3.75rem); }
+  .heading-lg { font-size: clamp(1.625rem, 4vw + 0.75rem, 3.75rem); }
   .heading-md { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.05; }
   .heading-sm {
     font-family: var(--font-manrope);
@@ -161,6 +162,10 @@
     line-height: 1.25;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    /* Long German compounds (FUNKTIONSWÄSCHE) hyphenate instead of spilling out of narrow cards. */
+    hyphens: auto;
+    overflow-wrap: break-word;
+    @apply text-balance;
   }
   .eyebrow {
     font-family: var(--font-manrope);
