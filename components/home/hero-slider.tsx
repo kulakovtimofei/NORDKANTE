@@ -37,7 +37,6 @@ function useReducedMotion() {
 
 export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   const t = useTranslations("home.hero");
-  const tc = useTranslations("common");
   const reduced = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -140,8 +139,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
           aria-label={`${index + 1} / ${n}`}
           className="space-y-7" onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
         >
-          <p className="font-display text-sm tracking-[0.08em] text-aqua-400 uppercase sm:text-base">{tc("slogan")}</p>
-          <p className={cn("font-mono text-xs tracking-[0.3em] text-aqua-200 uppercase", !reduced && "animate-in fade-in duration-700")}>
+          <p className={cn("text-sm font-semibold text-aqua-200 sm:text-base", !reduced && "animate-in fade-in duration-700")}>
             {t(`slides.${slide.key}.eyebrow`)}
           </p>
           <h1 className="text-display max-w-5xl pt-[0.12em] text-[clamp(2.4rem,7.5vw,6.5rem)] md:text-[clamp(2.4rem,5.4vw,6.25rem)]">
@@ -262,7 +260,7 @@ function ProductGlassCard({
         {p.image && <Image src={p.image} alt="" fill sizes="64px" className="object-cover" />}
       </div>
       <div className="min-w-0">
-        <p className="font-mono text-[10px] tracking-[0.2em] text-aqua-400 uppercase">{label}</p>
+        <p className="text-xs font-semibold text-aqua-400">{label}</p>
         <p className="truncate text-sm font-semibold">{p.name}</p>
         <Price price={p.price} compareAt={p.compareAt} className="mt-0.5" />
         <span className="sr-only">{sr}</span>

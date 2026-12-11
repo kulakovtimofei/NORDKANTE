@@ -13,6 +13,7 @@ export async function ProductRail({
   link,
   tone = "dark",
   background,
+  omitBadge,
 }: {
   id: string;
   eyebrow: string;
@@ -22,6 +23,8 @@ export async function ProductRail({
   tone?: "dark" | "light";
   /** Optional atmospheric photo behind a dark rail (darkened so cards stay readable). */
   background?: string;
+  /** Badge every card in this rail would repeat (the section title already says it). */
+  omitBadge?: "new" | "bestseller";
 }) {
   const t = await getTranslations("home.carousel");
   return (
@@ -39,7 +42,7 @@ export async function ProductRail({
         <SectionHeading id={id} eyebrow={eyebrow} title={title} link={link} />
         <Carousel label={title} prevLabel={t("prev")} nextLabel={t("next")} tone={tone}>
           {products.map((p) => (
-            <ProductCard key={p.slug} product={p} />
+            <ProductCard key={p.slug} product={p} omitBadge={omitBadge} />
           ))}
         </Carousel>
       </div>

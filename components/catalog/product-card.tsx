@@ -20,7 +20,7 @@ export type CardProduct = Pick<
   "id" | "slug" | "name" | "brand" | "price" | "compareAt" | "images" | "rating" | "ratingCount" | "badges" | "model3d" | "variants" | "description"
 >;
 
-export function ProductCard({ product, layout = "grid", priority }: { product: CardProduct; layout?: "grid" | "list"; priority?: boolean }) {
+export function ProductCard({ product, layout = "grid", priority, omitBadge }: { product: CardProduct; layout?: "grid" | "list"; priority?: boolean; omitBadge?: "new" | "bestseller" }) {
   const t = useTranslations("product");
   const tb = useTranslations("common.badges");
   const ts = useTranslations("common.stock");
@@ -47,8 +47,8 @@ export function ProductCard({ product, layout = "grid", priority }: { product: C
 
   const badges: { label: string; tone: string }[] = [];
   if (pct > 0) badges.push({ label: t("discount", { percent: pct }), tone: "bg-buoy-500 text-abyss-950" });
-  if (product.badges.includes("new")) badges.push({ label: tb("new"), tone: "bg-aqua-400 text-abyss-950" });
-  if (product.badges.includes("bestseller")) badges.push({ label: tb("bestseller"), tone: "bg-foam-50 text-abyss-950" });
+  if (omitBadge !== "new" && product.badges.includes("new")) badges.push({ label: tb("new"), tone: "bg-aqua-400 text-abyss-950" });
+  if (omitBadge !== "bestseller" && product.badges.includes("bestseller")) badges.push({ label: tb("bestseller"), tone: "bg-foam-50 text-abyss-950" });
   if (stock.state === "out_of_stock") badges.push({ label: ts("out_of_stock"), tone: "bg-abyss-950/80 text-foam-50" });
   else if (stock.state === "low_stock") badges.push({ label: ts("low_stock_short"), tone: "bg-abyss-950/80 text-buoy-500" });
 

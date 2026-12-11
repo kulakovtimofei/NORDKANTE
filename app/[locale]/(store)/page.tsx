@@ -68,6 +68,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         eyebrow={th("bestsellers.eyebrow")}
         title={th("bestsellers.title")}
         products={topSellers}
+        omitBadge="bestseller"
         background="/images/home/dock.webp"
         link={{ href: "/catalog", label: th("featured.cta") }}
       />
@@ -79,6 +80,7 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
         title={th("newArrivals.title")}
         background="/images/home/camp.webp"
         products={newArrivals}
+        omitBadge="new"
         link={{ href: { pathname: "/catalog", query: { sort: "newest" } }, label: th("featured.cta") }}
       />
       <BundlesSection bundles={bundles} />

@@ -163,11 +163,11 @@
     text-transform: uppercase;
   }
   .eyebrow {
-    font-family: var(--font-jetbrains);
-    font-size: 0.75rem;
+    font-family: var(--font-manrope);
+    font-size: 0.875rem;
+    font-weight: 600;
     line-height: 1.4;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   /* Pill tag / filter chip */
   .chip {
