@@ -18,6 +18,8 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
     if (!main) return;
     const sections = [...main.querySelectorAll<HTMLElement>(":scope > section")].slice(skipFirst ? 1 : 0);
     const stops: (() => void)[] = [];
+    // Only elements this effect styled get reset on cleanup (never e.g. Radix's hidden native checkbox, which is opacity 0 by design).
+    const touched = new Set<HTMLElement>();
 
     for (const section of sections) {
       // Already on screen at mount → leave it alone (no flash).
@@ -41,6 +43,8 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
         el.style.transform = "translateY(28px)";
       });
       if (bg) bg.style.transform = "scale(1.08)";
+      [...heads, ...items].forEach((el) => touched.add(el));
+      if (bg) touched.add(bg);
       stops.push(
         inView(
           section,
@@ -57,14 +61,11 @@ export function ScrollReveal({ skipFirst = true }: { skipFirst?: boolean }) {
     }
     return () => {
       stops.forEach((s) => s());
-      for (const section of sections)
-        section.querySelectorAll<HTMLElement>("*").forEach((el) => {
-          if (el.style.opacity === "0" || el.style.transform || el.style.clipPath) {
-            el.style.opacity = "";
-            el.style.transform = "";
-            el.style.clipPath = "";
-          }
-        });
+      touched.forEach((el) => {
+        el.style.opacity = "";
+        el.style.transform = "";
+        el.style.clipPath = "";
+      });
     };
   }, [enabled, skipFirst]);
 
